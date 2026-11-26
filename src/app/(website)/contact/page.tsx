@@ -1,6 +1,9 @@
 import { ContactForm } from "@/components/contact/contact-form";
+import { getFaqs } from "@/lib/content/faqs";
+import { FaqList } from "@/components/faqs/faq-list";
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const faqs = await getFaqs();
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="text-4xl font-bold tracking-tight">Contact</h1>
@@ -11,6 +14,12 @@ export default function ContactPage() {
       <div className="mt-8 max-w-2xl">
         <ContactForm />
       </div>
+      {faqs.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold tracking-tight">Frequently Asked Questions</h2>
+          <FaqList items={faqs} />
+        </section>
+      )}
     </main>
   );
 }

@@ -3,6 +3,8 @@ import { DeptHero } from "@/components/departments/dept-hero";
 import { EmptyState } from "@/components/departments/empty-state";
 import { getUpcomingEvents, getPastEvents } from "@/lib/content/events";
 import { EventGrid } from "@/components/events/event-grid";
+import { getActivePromotions } from "@/lib/content/promotions";
+import { PromotionList } from "@/components/promotions/promotion-list";
 
 export default async function EventsPage() {
   const dept = await getDepartmentBySlug("events");
@@ -10,6 +12,7 @@ export default async function EventsPage() {
   const description = dept?.description ?? "Events and Celebrations";
   const upcoming = await getUpcomingEvents();
   const past = await getPastEvents();
+  const promotions = await getActivePromotions();
   return (
     <main>
       <DeptHero name={name} description={description} department="Events" />
@@ -37,7 +40,14 @@ export default async function EventsPage() {
             <EventGrid items={past} />
           </section>
         )}
+        {promotions.length > 0 && (
+          <section>
+            <h2 className="text-2xl font-semibold tracking-tight">Promotions</h2>
+            <PromotionList items={promotions} />
+          </section>
+        )}
       </div>
     </main>
   );
 }
+
