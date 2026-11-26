@@ -1,0 +1,26 @@
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import Link from "next/link";
+
+export default async function DashboardPage() {
+  const supabase = createServerSupabaseClient();
+  const { count: bookings } = await supabase.from("bookings").select("*", { count: "exact", head: true }).eq("status", "pending");
+  const { count: enquiries } = await supabase.from("enquiries").select("*", { count: "exact", head: true }).eq("status", "new");
+  const { count: menuItems } = await supabase.from("menu_items").select("*", { count: "exact", head: true }).eq("published", true);
+
+  const cards = [
+    { label: "Pending bookings", value: bookings ?? 0, href: "/admin/bookings" },
+    { label: "New enquiries", value: enquiries ?? 0, href: "/admin/enquiries" },
+    { label: "Published menu items", value: menuItems ?? 0, href: "/admin/menus" },
+  ];
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-3">
+      {cards.map((c) => (
+        <Link key={c.label} href={c.href} className="rounded border p-6 hover:shadow">
+          <div className="text-sm text-surface-charcoal/70">{c.label}</div>
+          <div className="mt-2 text-3xl font-semibold">{c.value}</div>
+        </Link>
+      ))}
+    </div>
+  );
+}

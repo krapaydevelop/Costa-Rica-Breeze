@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { EmptyState } from "@/components/departments/empty-state";
 import { getGalleryImages } from "@/lib/content/gallery";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";

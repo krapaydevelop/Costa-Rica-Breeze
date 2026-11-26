@@ -1,76 +1,57 @@
 "use client";
+import { useState, Suspense } from "react";
+import { createClientSupabaseClient as createClient } from "@/lib/supabase/client";
+import { useRouter, useSearchParams } from "next/navigation";
 
-import { useState } from "react";
+function LoginForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const next = searchParams.get("next") || "/admin/dashboard";
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-export default function AdminLoginPage() {
-  const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitting(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        body: new FormData(e.currentTarget),
-      });
-      setError(
-        res.status === 501
-          ? "Administrator login is not yet enabled. This is a Phase 1 placeholder."
-          : "Unexpected response."
-      );
-    } catch {
-      setError("Network error.");
-    } finally {
-      setSubmitting(false);
+    setLoading(true);
+    setError("");
+    const supabase = createClient();
+    const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+    if (signInError) {
+      setError(signInError.message);
+      setLoading(false);
+      return;
     }
+    router.push(next);
+    router.refresh();
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
-      <h1 className="text-2xl font-semibold">Admin sign-in</h1>
-      <p className="mt-2 text-sm text-surface-charcoal/70">
-        Phase 1 placeholder. Real authentication is not enabled yet.
-      </p>
-      <form onSubmit={onSubmit} className="mt-6 space-y-4">
+    <main className="flex min-h-screen items-center justify-center bg-surface-ivory">
+      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 rounded border border-surface-charcoal/10 p-6">
+        <h1 className="text-2xl font-semibold">Admin Login</h1>
+        {error && <p className="text-sm text-red-600">{error}</p>}
         <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-medium">
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            className="block w-full rounded border border-surface-charcoal/20 px-3 py-2 text-sm"
-          />
+          <label className="block text-sm font-medium">Email</label>
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded border px-3 py-2" required />
         </div>
         <div>
-          <label htmlFor="password" className="mb-1 block text-sm font-medium">
-            Password
-          </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            required
-            className="block w-full rounded border border-surface-charcoal/20 px-3 py-2 text-sm"
-          />
+          <label className="block text-sm font-medium">Password</label>
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded border px-3 py-2" required />
         </div>
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded bg-brand-emerald px-4 py-2 text-sm font-medium text-surface-ivory disabled:opacity-60"
-        >
-          {submitting ? "Signing in…" : "Sign in"}
+        <button type="submit" disabled={loading} className="w-full rounded bg-brand-emerald px-4 py-2 text-white disabled:opacity-50">
+          {loading ? "Signing in..." : "Sign in"}
         </button>
-        {error && (
-          <p role="alert" className="text-sm text-red-600">
-            {error}
-          </p>
-        )}
       </form>
     </main>
   );
 }
+
+
+export default function AdminLoginPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}><LoginForm /></Suspense>
+  );
+}
+

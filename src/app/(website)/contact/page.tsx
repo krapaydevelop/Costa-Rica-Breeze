@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { ContactForm } from "@/components/contact/contact-form";
 import { getFaqs } from "@/lib/content/faqs";
 import { FaqList } from "@/components/faqs/faq-list";
