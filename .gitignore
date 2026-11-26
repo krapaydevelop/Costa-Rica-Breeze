@@ -1,0 +1,26 @@
+# Auxly - AI Task Management (internal data)
+.auxly/
+
+# Next.js
+.next/
+out/
+build/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Env
+.env
+.env*.local
+.env.local
+
+# Misc
+.DS_Store
+*.log
+
+# Editor
+.vscode/*
+!.vscode/settings.json
+.idea/
+
