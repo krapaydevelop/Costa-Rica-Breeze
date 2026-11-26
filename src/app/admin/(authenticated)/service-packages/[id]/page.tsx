@@ -1,0 +1,31 @@
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { updateServicePackage } from "../actions";
+import Link from "next/link";
+
+export default async function EditServicePackagePage({ params }: { params: { id: string } }) {
+  const supabase = createServerSupabaseClient();
+  const { data: item } = await supabase.from("service_packages").select("*").eq("id", params.id).single();
+  const { data: departments } = await supabase.from("departments").select("id, name").order("display_order");
+  const action = async (formData: FormData) => { "use server"; await updateServicePackage(params.id, formData); };
+  return (
+    <div className="max-w-2xl">
+      <h1 className="text-2xl font-semibold">Edit Service Package</h1>
+      <form action={action} className="mt-6 space-y-4">
+        <div><label className="block text-sm font-medium">Department</label><select name="department_id" defaultValue={item.department_id} className="mt-1 w-full rounded border px-3 py-2" required>{departments?.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></div>
+        <div><label className="block text-sm font-medium">Name</label><input name="name" defaultValue={item.name} className="mt-1 w-full rounded border px-3 py-2" required /></div>
+        <div><label className="block text-sm font-medium">Description</label><textarea name="description" defaultValue={item.description ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
+        <div><label className="block text-sm font-medium">Price</label><input name="price" type="number" step="0.01" defaultValue={item.price} className="mt-1 w-full rounded border px-3 py-2" required /></div>
+        <div><label className="block text-sm font-medium">Duration (min)</label><input name="duration_minutes" type="number" defaultValue={item.duration_minutes ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
+        <div><label className="block text-sm font-medium">Image URL</label><input name="image_url" defaultValue={item.image_url ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
+        <div className="flex gap-4">
+          <label><input type="checkbox" name="available" defaultChecked={item.available} /> Available</label>
+          <label><input type="checkbox" name="published" defaultChecked={item.published} /> Published</label>
+        </div>
+        <div className="flex gap-2">
+          <button type="submit" className="rounded bg-brand-emerald px-4 py-2 text-white">Save</button>
+          <Link href="/admin/service-packages" className="rounded border px-4 py-2">Cancel</Link>
+        </div>
+      </form>
+    </div>
+  );
+}

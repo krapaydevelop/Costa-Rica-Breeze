@@ -6,7 +6,7 @@ import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { PromotionList } from "@/components/promotions/promotion-list";
 import { FaqList } from "@/components/faqs/faq-list";
 
-function containsText(node: any, text: string): boolean {
+function containsText(node, text: string): boolean {
   if (node == null) return false;
   if (typeof node === "string") return node.includes(text);
   if (Array.isArray(node)) return node.some((n) => containsText(n, text));
