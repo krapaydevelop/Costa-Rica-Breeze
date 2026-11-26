@@ -3,6 +3,7 @@ import { z } from "zod";
 import { createHash } from "node:crypto";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { applyDepartmentPrefix } from "@/lib/enquiry-utils";
 
 const schema = z.object({
   customer_name: z.string().trim().min(2).max(100),
@@ -60,7 +61,7 @@ export async function POST(req: NextRequest) {
       phone: parsed.data.phone,
       email: parsed.data.email || null,
       department_id: departmentId,
-      subject: parsed.data.subject || null,
+      subject: applyDepartmentPrefix(parsed.data.department_id, parsed.data.subject) || null,
       message: parsed.data.message,
       ip_hash: ipHash(req),
     },
