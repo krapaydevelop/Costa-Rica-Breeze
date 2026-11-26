@@ -10,5 +10,14 @@
         "AUXLY_API_URL": "https://auxly.tzamun.com"
       }
     }
+  },
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
   }
 }

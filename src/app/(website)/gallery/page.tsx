@@ -1,4 +1,6 @@
 import { EmptyState } from "@/components/departments/empty-state";
+import { getGalleryImages } from "@/lib/content/gallery";
+import { GalleryGrid } from "@/components/gallery/gallery-grid";
 
 const FILTERS = [
   "All",
@@ -11,7 +13,8 @@ const FILTERS = [
   "General Venue",
 ];
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const images = await getGalleryImages();
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="text-4xl font-bold tracking-tight">Gallery</h1>
@@ -29,7 +32,11 @@ export default function GalleryPage() {
           </button>
         ))}
       </div>
-      <EmptyState>Photographs coming soon. Call +256 774 313 967 to arrange a visit.</EmptyState>
+      {images.length === 0 ? (
+        <EmptyState>Photographs coming soon. Call +256 774 313 967 to arrange a visit.</EmptyState>
+      ) : (
+        <GalleryGrid items={images} />
+      )}
     </main>
   );
 }
