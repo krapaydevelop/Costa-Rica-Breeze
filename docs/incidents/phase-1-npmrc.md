@@ -55,3 +55,8 @@ does not substitute for the global entry.
 - Flag deviations in the report. The `.mjs` -> `.ts` rename, the "in place"
   violation, the `scaffold-tmp` name inheritance should have appeared as explicit
   notes.
+
+## Addendum — supervisor's next.config.ts error
+
+The Phase 1 instruction specified next.config.ts, but Next.js 14.2.35 does not support TypeScript config files (support added in Next 15). The implementation correctly used next.config.mjs instead. The supervisor acknowledged this as their own error; the .mjs file is the intended implementation.
+
