@@ -41,3 +41,15 @@ export async function requireRole(allowed: Role | Role[]) {
   }
   return { user, role };
 }
+
+export async function requireProfileDepartment() {
+  const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
+  const supabase = createServerSupabaseClient();
+  const { data } = await supabase
+    .from("profiles")
+    .select("role, department_id")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (!data) throw new Error("Profile not found for authenticated user.");
+  return { role: data.role as Role, department_id: data.department_id as string | null };
+}

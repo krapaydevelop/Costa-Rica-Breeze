@@ -1,6 +1,7 @@
 "use server";
 import { z } from "zod";
-import { requireRole } from "@/lib/auth/session";
+import { requireRole, requireProfileDepartment } from "@/lib/auth/session";
+import { assertDepartmentOwnership } from "@/lib/auth/department-guard";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
@@ -20,8 +21,10 @@ const schema = z.object({
 });
 
 export async function createMenuItem(formData: FormData) {
-  const { user } = await requireRole(["super_admin", "manager"]);
+  const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
+  const profile = await requireProfileDepartment();
   const parsed = schema.parse(Object.fromEntries(formData));
+  assertDepartmentOwnership(profile.role, profile.department_id, parsed.department_id);
   const supabase = createServerSupabaseClient();
   const { data, error } = await supabase.from("menu_items").insert(parsed).select("id").single();
   if (error) throw new Error(error.message);
@@ -40,10 +43,12 @@ export async function createMenuItem(formData: FormData) {
 }
 
 export async function updateMenuItem(id: string, formData: FormData) {
-  const { user } = await requireRole(["super_admin", "manager"]);
+  const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
+  const profile = await requireProfileDepartment();
   const parsed = schema.parse(Object.fromEntries(formData));
   const supabase = createServerSupabaseClient();
   const { data: old } = await supabase.from("menu_items").select("*").eq("id", id).single();
+  assertDepartmentOwnership(profile.role, profile.department_id, old?.department_id ?? parsed.department_id);
   const { error } = await supabase.from("menu_items").update(parsed).eq("id", id);
   if (error) throw new Error(error.message);
   const admin = createAdminSupabaseClient();
@@ -61,8 +66,11 @@ export async function updateMenuItem(id: string, formData: FormData) {
 }
 
 export async function togglePublished(id: string, published: boolean) {
-  const { user } = await requireRole(["super_admin", "manager"]);
+  const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
+  const profile = await requireProfileDepartment();
   const supabase = createServerSupabaseClient();
+  const { data: row } = await supabase.from("menu_items").select("department_id").eq("id", id).single();
+  assertDepartmentOwnership(profile.role, profile.department_id, row?.department_id);
   const { error } = await supabase.from("menu_items").update({ published }).eq("id", id);
   if (error) throw new Error(error.message);
   const admin = createAdminSupabaseClient();

@@ -47,16 +47,33 @@ describe("auth and RBAC (RLS)", () => {
     const { data, error } = await c.from("services").select("*").eq("department_id", dept.data!.id);
     expect(error !== null || (data ?? []).length === 0).toBe(true);
   }, 30000);
-  it("test-staff-restaurant cannot write services", async () => {
+  it("test-staff-restaurant cannot write services in bar-nightclub department", async () => {
+    const c = createClient(url, anonKey);
+    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
+    const barDept = await c.from("departments").select("id").eq("slug", "bar-nightclub").single();
+    expect(barDept.data).not.toBeNull();
+    const slug = `__test-staff-cross-${Date.now()}`;
+    const { error } = await c.from("services").insert({ department_id: barDept.data!.id, name: "Should Not Insert", slug, price: 1, published: false });
+    expect(error).not.toBeNull();
+    const { data: check } = await c.from("services").select("id").eq("slug", slug);
+    expect((check ?? []).length).toBe(0);
+  }, 30000);
+
+  it("test-staff-restaurant can write a service in restaurant department", async () => {
     const c = createClient(url, anonKey);
     await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const dept = await c.from("departments").select("id").eq("slug", "restaurant").single();
     expect(dept.data).not.toBeNull();
-    const slug = `__test-staff-${Date.now()}`;
-    const { error } = await c.from("services").insert({ department_id: dept.data!.id, name: "Should Not Insert", slug, price: 1, published: false });
-    expect(error).not.toBeNull();
-    const { data: check } = await c.from("services").select("id").eq("slug", slug);
-    expect((check ?? []).length).toBe(0);
+    const slug = `__test-staff-own-${Date.now()}`;
+    let id: string | undefined;
+    try {
+      const { data, error } = await c.from("services").insert({ department_id: dept.data!.id, name: "Staff Own Service", slug, price: 1, published: false }).select("id").single();
+      expect(error).toBeNull();
+      id = data?.id;
+      expect(id).toBeTruthy();
+    } finally {
+      if (id) await c.from("services").delete().eq("id", id);
+    }
   }, 30000);
   it("test-super can write services", async () => {
     const c = createClient(url, anonKey);

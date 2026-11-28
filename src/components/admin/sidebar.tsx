@@ -1,6 +1,7 @@
-import Link from "next/link";
+﻿import Link from "next/link";
+import { currentRole } from "@/lib/auth/session";
 
-const links = [
+const allLinks = [
   { href: "/admin/dashboard", label: "Overview" },
   { href: "/admin/menus", label: "Menus" },
   { href: "/admin/services", label: "Services" },
@@ -16,7 +17,23 @@ const links = [
   { href: "/admin/enquiries", label: "Enquiries" },
 ];
 
-export function Sidebar() {
+const deptStaffLinks = new Set([
+  "/admin/dashboard",
+  "/admin/menus",
+  "/admin/services",
+  "/admin/service-packages",
+  "/admin/events",
+  "/admin/faqs",
+  "/admin/gallery",
+  "/admin/promotions",
+]);
+
+export async function Sidebar() {
+  const role = await currentRole();
+  const links = role === "department_staff"
+    ? allLinks.filter((l) => deptStaffLinks.has(l.href))
+    : allLinks;
+
   return (
     <aside className="w-56 border-r bg-surface-charcoal p-4 text-surface-ivory">
       <nav className="space-y-1">
