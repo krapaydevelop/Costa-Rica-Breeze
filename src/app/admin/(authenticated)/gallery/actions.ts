@@ -1,19 +1,10 @@
 "use server";
-import { z } from "zod";
 import { requireRole } from "@/lib/auth/session";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
-const schema = z.object({
-  title: z.string().optional().nullable(),
-  description: z.string().optional().nullable(),
-  image_url: z.string().min(1),
-  alt_text: z.string().min(1),
-  department_id: z.string().uuid().optional().nullable(),
-  display_order: z.coerce.number().int().default(0),
-  published: z.union([z.literal("on"), z.literal("true"), z.literal(""), z.undefined()]).transform((v) => v === "on" || v === "true"),
-});
+import { schema } from "./schema";
 
 export async function createGalleryImage(formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager"]);
@@ -54,3 +45,5 @@ export async function deleteGalleryImage(id: string) {
   revalidatePath("/gallery");
   revalidatePath("/admin/gallery");
 }
+
+

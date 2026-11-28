@@ -16,7 +16,7 @@ const schema = z.object({
   availability: z.coerce.boolean().default(true),
   featured: z.coerce.boolean().default(false),
   display_order: z.coerce.number().int().default(0),
-  published: z.union([z.literal("on"), z.literal("true"), z.literal(""), z.undefined()]).transform((v) => v === "on" || v === "true"),
+  published: z.preprocess((v) => v === "on" || v === true, z.boolean()).default(false),
 });
 
 export async function createMenuItem(formData: FormData) {
@@ -77,5 +77,6 @@ export async function togglePublished(id: string, published: boolean) {
   revalidatePath("/restaurant");
   revalidatePath("/admin/menus");
 }
+
 
 

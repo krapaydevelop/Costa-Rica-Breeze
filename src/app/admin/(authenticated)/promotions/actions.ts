@@ -1,20 +1,10 @@
 "use server";
-import { z } from "zod";
 import { requireRole } from "@/lib/auth/session";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
-const schema = z.object({
-  title: z.string().min(1),
-  description: z.string().optional().nullable(),
-  image_url: z.string().optional().nullable(),
-  department_id: z.string().uuid().optional().nullable(),
-  start_date: z.string(),
-  end_date: z.string().optional().nullable(),
-  status: z.string().default("active"),
-  published: z.union([z.literal("on"), z.literal("true"), z.literal(""), z.undefined()]).transform((v) => v === "on" || v === "true"),
-});
+import { schema } from "./schema";
 
 export async function createPromotion(formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager"]);
@@ -55,3 +45,5 @@ export async function deletePromotion(id: string) {
   revalidatePath("/events");
   revalidatePath("/admin/promotions");
 }
+
+

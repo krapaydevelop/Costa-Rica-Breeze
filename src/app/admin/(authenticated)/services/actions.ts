@@ -1,24 +1,10 @@
 "use server";
-import { z } from "zod";
 import { requireRole } from "@/lib/auth/session";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
-const schema = z.object({
-  department_id: z.string().uuid(),
-  category_id: z.string().uuid().optional().nullable(),
-  name: z.string().min(1),
-  slug: z.string().min(1),
-  description: z.string().optional().nullable(),
-  price: z.coerce.number().min(0),
-  currency: z.string().default("UGX"),
-  duration_minutes: z.coerce.number().int().optional().nullable(),
-  image_url: z.string().optional().nullable(),
-  availability: z.union([z.literal("on"), z.literal("true"), z.literal(""), z.undefined()]).transform((v) => v === "on" || v === "true"),
-  display_order: z.coerce.number().int().default(0),
-  published: z.union([z.literal("on"), z.literal("true"), z.literal(""), z.undefined()]).transform((v) => v === "on" || v === "true"),
-});
+import { schema } from "./schema";
 
 export async function createService(formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager"]);
@@ -60,3 +46,5 @@ export async function toggleServicePublished(id: string, published: boolean) {
   revalidatePath("/sauna-steam");
   revalidatePath("/admin/services");
 }
+
+

@@ -1,21 +1,10 @@
 "use server";
-import { z } from "zod";
 import { requireRole } from "@/lib/auth/session";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
-const schema = z.object({
-  department_id: z.string().uuid(),
-  name: z.string().min(1),
-  description: z.string().optional().nullable(),
-  price: z.coerce.number().min(0),
-  currency: z.string().default("UGX"),
-  duration_minutes: z.coerce.number().int().optional().nullable(),
-  image_url: z.string().optional().nullable(),
-  available: z.union([z.literal("on"), z.literal("true"), z.literal(""), z.undefined()]).transform((v) => v === "on" || v === "true"),
-  published: z.union([z.literal("on"), z.literal("true"), z.literal(""), z.undefined()]).transform((v) => v === "on" || v === "true"),
-});
+import { schema } from "./schema";
 
 export async function createServicePackage(formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager"]);
@@ -52,3 +41,5 @@ export async function toggleServicePackagePublished(id: string, published: boole
   await (admin.from("audit_logs") as any).insert({ user_id: user.id, action: "toggle_published", entity_type: "service_packages", entity_id: id, new_values: { published } });
   revalidatePath("/admin/service-packages");
 }
+
+
