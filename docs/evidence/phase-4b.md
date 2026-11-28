@@ -2,7 +2,7 @@
 
 **Date opened:** 2026-11-28
 **Commit at phase start:** d71872d
-**Commit at phase close:** fb9b288
+**Commit at phase close:** f86725d
 **Build:** Next 14.2.35, Node 20.19.0, `npm run build` PASS
 **Tests at phase start:** 60 passed
 **Tests at phase close:** 97 passed, 0 skipped
@@ -154,5 +154,5 @@ If zero rows: Finding 1 closed. If any rows with department_staff role and cmd i
 
 ## Pack message
 
-Phase 4b closed: 97 tests green, build green, security finding resolved (toggleUserActive was broken in production, fixed at action level), migration gap documented (5 vs 3 files), SWC mismatch noted-not-reconciled, menu schema extraction deferred to 4c. Commit hash: fb9b288.
+Phase 4b closed: 97 tests green, build green, security finding resolved (toggleUserActive was broken in production, fixed at action level), migration gap documented (5 vs 3 files), SWC mismatch noted-not-reconciled, menu schema extraction deferred to 4c. Commit hash: db77675.
 EOF

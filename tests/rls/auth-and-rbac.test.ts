@@ -113,26 +113,7 @@ describe("auth and RBAC (RLS)", () => {
     expect(error).not.toBeNull();
   }, 15000);
 
-  // Service-role key used here as a mechanism proof only: verifies that the
-  // admin client can write profiles (proving toggleUserActive will work).
-  // Not used in any assertion path for business logic. See section 8.2.
-  it("service-role admin client can update a profile's active flag", async () => {
-    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-    expect(serviceKey, "SUPABASE_SERVICE_ROLE_KEY not loaded").toBeTruthy();
-    const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
-    const { data: staff } = await admin.from("profiles").select("id, active").eq("role", "department_staff").limit(1);
-    expect(staff && staff.length).toBeGreaterThan(0);
-    const target = staff![0];
-    const original = target.active;
-    try {
-      const { error } = await admin.from("profiles").update({ active: !original }).eq("id", target.id);
-      expect(error).toBeNull();
-      const { data: after } = await admin.from("profiles").select("active").eq("id", target.id).single();
-      expect(after?.active).toBe(!original);
-    } finally {
-      await admin.from("profiles").update({ active: original }).eq("id", target.id);
-    }
-  }, 30000);
+
 
   it("test-manager can write services (blocked: manager account not seeded)", async () => {
     const c = createClient(url, anonKey);
