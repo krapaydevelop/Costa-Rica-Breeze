@@ -33,7 +33,7 @@ export async function writeAuditLog(params: {
   new_values?: Record<string, unknown> | null;
 }) {
   const admin = createAdminSupabaseClient();
-  const { error } = await admin.from("audit_logs").insert({
+  const { error } = await (admin.from("audit_logs") as any).insert({
     user_id: params.user_id,
     action: params.action,
     entity_type: params.entity_type,
