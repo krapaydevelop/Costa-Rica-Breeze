@@ -2,7 +2,7 @@
 
 **Date opened:** 2026-11-28
 **Commit at phase start:** d71872d
-**Commit at phase close:** <to be filled>
+**Commit at phase close:** fb9b288
 **Build:** Next 14.2.35, Node 20.19.0, `npm run build` PASS
 **Tests at phase start:** 60 passed
 **Tests at phase close:** 97 passed, 0 skipped
@@ -127,5 +127,5 @@ All 13 steps passed. No failures. The CRUD round-trip (create, list, publish, pu
 
 ## Pack message
 
-Phase 4b closed: 97 tests green, build green, security finding resolved (toggleUserActive was broken in production, fixed at action level), migration gap documented (5 vs 3 files), SWC mismatch noted-not-reconciled, menu schema extraction deferred to 4c. Commit hash: <to be filled>.
+Phase 4b closed: 97 tests green, build green, security finding resolved (toggleUserActive was broken in production, fixed at action level), migration gap documented (5 vs 3 files), SWC mismatch noted-not-reconciled, menu schema extraction deferred to 4c. Commit hash: fb9b288.
 EOF
