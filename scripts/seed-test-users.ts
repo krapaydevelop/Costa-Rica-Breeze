@@ -13,6 +13,7 @@ const users = [
   { email: "test-super@costa-rica-breeze.test", role: "super_admin", department: null },
   { email: "test-staff-restaurant@costa-rica-breeze.test", role: "department_staff", department: "restaurant" },
   { email: "test-staff-bar@costa-rica-breeze.test", role: "department_staff", department: "bar-nightclub" },
+  { email: "test-manager@costa-rica-breeze.test", role: "manager", department: null },
 ];
 
 async function main() {
