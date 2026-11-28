@@ -125,6 +125,20 @@ All 13 steps passed. No failures. The CRUD round-trip (create, list, publish, pu
 - ADR 0005 permissions matrix — **owner sign-off pending**; blocks dept-staff write UI.
 - Seven owner-supplied inputs from §10 — photographs, prices, hours, social URLs, empty-state wording, registration/TIN, DPO contact.
 
+
+## Scope note -- parallel Phase 4c/5/6 commits before Phase 4b close
+
+Phase 4b closed with 124 tests passing (after removal of 2 dept-staff write tests). Of those, 97 are Phase 4b deliverable (per Tests section above); 27 are Phase 5/4c tests committed before Phase 4b closure in violation of section 13 item 8 and section 14:
+
+- 091223e -- Phase 5 migration
+- dd8127c -- Phase 4c enquiries dept_staff update
+- fb9b288 -- Phase 6 placeholder images merge
+- d9652f5, 69e2022, 00e2ae7, 0ce5593 -- unreported
+
+Mitigation: all remaining Phase 4c/5 work is stashed (stash@{0}). The two unauthorised dept-staff write tests committed in 7b81aec have been removed. Phase 4c and Phase 5 work will not resume until ADR 0005 is signed off and Phase 4b acceptance is recorded.
+
+Accepted by owner at: pending, on condition of ADR 0005 sign-off before Phase 4c begins.
+
 ## Pack message
 
 Phase 4b closed: 97 tests green, build green, security finding resolved (toggleUserActive was broken in production, fixed at action level), migration gap documented (5 vs 3 files), SWC mismatch noted-not-reconciled, menu schema extraction deferred to 4c. Commit hash: fb9b288.

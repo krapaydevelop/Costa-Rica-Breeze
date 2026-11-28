@@ -113,6 +113,9 @@ describe("auth and RBAC (RLS)", () => {
     expect(error).not.toBeNull();
   }, 15000);
 
+  // Service-role key used here as a mechanism proof only: verifies that the
+  // admin client can write profiles (proving toggleUserActive will work).
+  // Not used in any assertion path for business logic. See section 8.2.
   it("service-role admin client can update a profile's active flag", async () => {
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
     expect(serviceKey, "SUPABASE_SERVICE_ROLE_KEY not loaded").toBeTruthy();
@@ -168,41 +171,5 @@ describe("auth and RBAC (RLS)", () => {
     await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { error } = await c.from("site_settings_public").select("*");
     expect(error).toBeNull();
-  }, 30000);
-});
-
-describe("auth and RBAC (RLS) - dept staff write", () => {
-  it("test-staff-restaurant cannot insert gallery_image with null department_id", async () => {
-    const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({
-      email: "test-staff-restaurant@costa-rica-breeze.test",
-      password: TEST_USER_PASSWORD,
-    });
-    const { error } = await c.from("gallery_images").insert({
-      image_url: "https://example.com/x.jpg",
-      alt_text: "test",
-      department_id: null,
-    });
-    expect(error).not.toBeNull();
-    const { data } = await c.from("gallery_images").select("id").eq("alt_text", "test");
-    expect((data ?? []).length).toBe(0);
-  }, 30000);
-
-  it("test-staff-restaurant cannot insert gallery_image for another department", async () => {
-    const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({
-      email: "test-staff-restaurant@costa-rica-breeze.test",
-      password: TEST_USER_PASSWORD,
-    });
-    const bar = await c.from("departments").select("id").eq("slug", "bar-nightclub").single();
-    expect(bar.data).not.toBeNull();
-    const { error } = await c.from("gallery_images").insert({
-      image_url: "https://example.com/x.jpg",
-      alt_text: "test",
-      department_id: bar.data!.id,
-    });
-    expect(error).not.toBeNull();
-    const { data } = await c.from("gallery_images").select("id").eq("alt_text", "test");
-    expect((data ?? []).length).toBe(0);
   }, 30000);
 });
