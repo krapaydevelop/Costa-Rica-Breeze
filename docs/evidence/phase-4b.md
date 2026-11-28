@@ -97,7 +97,7 @@ Hmm, let me just list the actual test files and counts.
 | test-staff-bar@costa-rica-breeze.test | department_staff | bar-nightclub | Cross-department RLS tests |
 | test-manager@costa-rica-breeze.test | manager | none | Manager RLS boundary tests |
 
-All four created with password `TestPass123!` via `scripts/seed-test-users.ts` with `TEST_USERS_ALLOWED=true`. To remove: delete from `auth.users` (cascades to `profiles`).
+All four created via `scripts/seed-test-users.ts` with `TEST_USERS_ALLOWED=true`. Password value: [REDACTED — rotated 2026-11-28].. To remove: delete from `auth.users` (cascades to `profiles`).
 
 ## Services CRUD end-to-end trace
 
