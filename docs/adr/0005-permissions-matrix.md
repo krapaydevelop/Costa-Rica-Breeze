@@ -1,6 +1,8 @@
 # ADR 0005 — Permissions matrix
 
-**Status:** proposed, **pending owner sign-off** · **Phase:** 4 (blocks Phase 4, not Phase 1)
+**Status:** accepted 2026-11-28 -- owner-approved as-written, Editor role reserved unused
+
+Accepted by the venue owner on 2026-11-28. Department staff are granted write access to bookings and enquiries scoped to their own department, effective Phase 5. Editor role remains reserved and unused; if a future ADR introduces editor-only capabilities, no enum migration is required. · **Phase:** 4 (blocks Phase 4, not Phase 1)
 
 ## Context
 
