@@ -1,17 +1,10 @@
 "use server";
-import { z } from "zod";
 import { requireRole } from "@/lib/auth/session";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
-const schema = z.object({
-  question: z.string().min(1),
-  answer: z.string().min(1),
-  department_id: z.string().uuid().optional().nullable(),
-  display_order: z.coerce.number().int().default(0),
-  published: z.union([z.literal("on"), z.literal("true"), z.literal(""), z.undefined()]).transform((v) => v === "on" || v === "true"),
-});
+import { schema } from "./schema";
 
 export async function createFaq(formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager"]);
@@ -52,3 +45,5 @@ export async function deleteFaq(id: string) {
   revalidatePath("/contact");
   revalidatePath("/admin/faqs");
 }
+
+

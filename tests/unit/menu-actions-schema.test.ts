@@ -5,7 +5,7 @@ const schema = z.object({
   name: z.string().min(1),
   slug: z.string().min(1),
   price: z.coerce.number().min(0),
-  published: z.union([z.literal("on"), z.literal("true"), z.literal(""), z.undefined()]).transform((v) => v === "on" || v === "true"),
+  published: z.preprocess((v) => v === "on" || v === true, z.boolean()).default(false),
 });
 
 describe("menu actions schema", () => {
@@ -25,3 +25,4 @@ describe("menu actions schema", () => {
     expect(schema.parse({ name: "x", slug: "x", price: "1", published: "on" }).published).toBe(true);
   });
 });
+

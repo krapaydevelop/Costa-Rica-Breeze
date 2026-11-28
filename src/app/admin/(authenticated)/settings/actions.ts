@@ -1,22 +1,10 @@
 "use server";
-import { z } from "zod";
 import { requireRole } from "@/lib/auth/session";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
-const schema = z.object({
-  display_name: z.string().optional().nullable(),
-  description: z.string().optional().nullable(),
-  phone: z.string().optional().nullable(),
-  whatsapp: z.string().optional().nullable(),
-  address: z.string().optional().nullable(),
-  maps_url: z.string().optional().nullable(),
-  hero_heading: z.string().optional().nullable(),
-  hero_description: z.string().optional().nullable(),
-  logo_url: z.string().optional().nullable(),
-  favicon_url: z.string().optional().nullable(),
-});
+import { schema } from "./schema";
 
 export async function updateSiteSettings(formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager"]);
@@ -32,3 +20,5 @@ export async function updateSiteSettings(formData: FormData) {
   revalidatePath("/", "layout");
   revalidatePath("/admin/settings");
 }
+
+
