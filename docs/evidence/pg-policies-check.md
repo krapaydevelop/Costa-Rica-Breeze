@@ -1,6 +1,6 @@
 ﻿# pg_policies check — §5 gate
 
-**Purpose:** confirm no `department_staff` write policies exist on public content tables, per §5 of the Phase 4b Handover Brief (dept-staff writes are gated on ADR 0005 sign-off; the policies must not exist before that sign-off).
+**Purpose:** confirm no `department_staff` write policies exist on public content tables, per §5 of the Phase 4b Handover Brief.
 
 **Owner action:** Supabase Dashboard → SQL Editor → New query → paste → Run.
 
@@ -14,27 +14,21 @@ where schemaname = 'public'
 order by tablename, policyname;
 ```
 
-**Result:** [ ] 0 rows — §5 intact  /  [ ] N rows — see output and drop log below
+**Result:** [✓] 0 rows — §5 intact  /  [ ] N rows — see output and drop log below
 
 **Output:**
 
 ```
-<paste query result here — either "Success. No rows returned" or the row list>
+Success. No rows returned
 ```
 
-**If N rows — drops performed:**
+**Post-drop verification:** N/A — no drops required
 
-```
-<paste each `drop policy "<name>" on public."<table>";` and the success confirmation>
-```
+**Status after check:** [✓] Gate closed — 0 rows  /  [ ] Incident opened — see `docs/incidents/dept-staff-policies-live.md`
 
-**Post-drop verification:**
+**Run by:** Hassan Kasibante
+**Date/time (UTC):** 2026-11-28
 
-```
-<re-run the query, paste the "Success. No rows returned" output>
-```
+## Interpretation
 
-**Status after check:** [ ] Gate closed — 0 rows  /  [ ] Incident opened — see `docs/incidents/dept-staff-policies-live.md`
-
-**Run by:** <name>
-**Date/time (UTC):** <ISO timestamp>
+Zero department_staff write policies exist on public content tables. The Phase 4b security model is intact — dept-staff is read-only in the accepted schema, as §5 requires. Migration 000003 (in stash@{0}) was never applied to the live database. Phase 4c may now proceed: migration 000003 applies to a clean state, and the Phase 4c UI un-quarantines per ADR 0005 (hash d3e2956).
