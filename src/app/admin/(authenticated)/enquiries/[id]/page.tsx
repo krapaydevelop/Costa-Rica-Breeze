@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth/session";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { saveEnquiryNotes, markEnquirySeen } from "../actions";
+import { markEnquirySeen, addEnquiryNote } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +16,8 @@ export default async function EnquiryDetailPage({ params }: { params: { id: stri
     .single();
 
   if (error || !enquiry) notFound();
+
+  const markSeen = markEnquirySeen.bind(null, enquiry.id);
 
   return (
     <div className="p-6 max-w-3xl">
@@ -38,8 +40,7 @@ export default async function EnquiryDetailPage({ params }: { params: { id: stri
           <dd>{new Date(enquiry.created_at).toLocaleString("en-UG")}</dd></div>
       </dl>
 
-      <form action={markEnquirySeen} className="mb-4">
-        <input type="hidden" name="id" value={enquiry.id} />
+      <form action={markSeen} className="mb-4">
         {!enquiry.seen && (
           <button type="submit" className="px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
             Mark as seen
@@ -47,19 +48,35 @@ export default async function EnquiryDetailPage({ params }: { params: { id: stri
         )}
       </form>
 
-      <form action={saveEnquiryNotes} className="space-y-2">
+      <form action={addEnquiryNote} className="space-y-2">
         <input type="hidden" name="id" value={enquiry.id} />
-        <label className="block text-sm font-medium">Internal notes (not visible to customer)</label>
+        <label className="block text-sm font-medium">Add internal note</label>
         <textarea
-          name="internal_notes"
-          defaultValue={enquiry.internal_notes ?? ""}
-          rows={5}
+          name="note"
+          rows={3}
           className="w-full border rounded p-2"
+          required
         />
         <button type="submit" className="px-3 py-2 bg-gray-900 text-white rounded hover:bg-gray-800">
-          Save notes
+          Add note
         </button>
       </form>
+
+      {Array.isArray(enquiry.internal_notes) && enquiry.internal_notes.length > 0 && (
+        <div className="mt-6">
+          <h2 className="text-lg font-semibold mb-2">Notes</h2>
+          <ul className="space-y-3">
+            {enquiry.internal_notes.map((n: { id: string; user_name: string; created_at: string; note: string }) => (
+              <li key={n.id} className="border rounded p-3">
+                <div className="text-xs text-gray-500 mb-1">
+                  {n.user_name} — {new Date(n.created_at).toLocaleString("en-UG")}
+                </div>
+                <div className="whitespace-pre-wrap">{n.note}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import { currentRole } from "@/lib/auth/session";
+import { getUnseenCounts } from "@/lib/notifications";
 
 const allLinks = [
   { href: "/admin/dashboard", label: "Overview" },
@@ -34,14 +35,30 @@ export async function Sidebar() {
     ? allLinks.filter((l) => deptStaffLinks.has(l.href))
     : allLinks;
 
+  let unseenBookings = 0;
+  let unseenEnquiries = 0;
+  if (role !== "department_staff") {
+    const counts = await getUnseenCounts();
+    unseenBookings = counts.unseenBookings;
+    unseenEnquiries = counts.unseenEnquiries;
+  }
+
   return (
     <aside className="w-56 border-r bg-surface-charcoal p-4 text-surface-ivory">
       <nav className="space-y-1">
-        {links.map((l) => (
-          <Link key={l.href} href={l.href} className="block rounded px-3 py-2 text-sm hover:bg-surface-charcoal/80">
-            {l.label}
-          </Link>
-        ))}
+        {links.map((l) => {
+          const badge =
+            l.href === "/admin/bookings" ? unseenBookings :
+            l.href === "/admin/enquiries" ? unseenEnquiries : 0;
+          return (
+            <Link key={l.href} href={l.href} className="flex items-center justify-between rounded px-3 py-2 text-sm hover:bg-surface-charcoal/80">
+              <span>{l.label}</span>
+              {badge > 0 && (
+                <span className="ml-2 bg-red-500 text-white text-xs rounded-full px-2 py-0.5">{badge}</span>
+              )}
+            </Link>
+          );
+        })}
       </nav>
     </aside>
   );

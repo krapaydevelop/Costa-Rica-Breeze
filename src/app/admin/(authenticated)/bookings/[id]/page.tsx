@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth/session";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { saveBookingNotes, markBookingSeen } from "../actions";
+import { markBookingSeen, addBookingNote } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +16,8 @@ export default async function BookingDetailPage({ params }: { params: { id: stri
     .single();
 
   if (error || !booking) notFound();
+
+  const markSeen = markBookingSeen.bind(null, booking.id);
 
   return (
     <div className="p-6 max-w-3xl">
@@ -39,8 +41,7 @@ export default async function BookingDetailPage({ params }: { params: { id: stri
           <dd className="whitespace-pre-wrap">{booking.customer_message ?? "—"}</dd></div>
       </dl>
 
-      <form action={markBookingSeen} className="mb-4">
-        <input type="hidden" name="id" value={booking.id} />
+      <form action={markSeen} className="mb-4">
         {!booking.seen && (
           <button type="submit" className="px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
             Mark as seen
@@ -48,19 +49,35 @@ export default async function BookingDetailPage({ params }: { params: { id: stri
         )}
       </form>
 
-      <form action={saveBookingNotes} className="space-y-2">
+      <form action={addBookingNote} className="space-y-2">
         <input type="hidden" name="id" value={booking.id} />
-        <label className="block text-sm font-medium">Internal notes (not visible to customer)</label>
+        <label className="block text-sm font-medium">Add internal note</label>
         <textarea
-          name="internal_notes"
-          defaultValue={booking.internal_notes ?? ""}
-          rows={5}
+          name="note"
+          rows={3}
           className="w-full border rounded p-2"
+          required
         />
         <button type="submit" className="px-3 py-2 bg-gray-900 text-white rounded hover:bg-gray-800">
-          Save notes
+          Add note
         </button>
       </form>
+
+      {Array.isArray(booking.internal_notes) && booking.internal_notes.length > 0 && (
+        <div className="mt-6">
+          <h2 className="text-lg font-semibold mb-2">Notes</h2>
+          <ul className="space-y-3">
+            {booking.internal_notes.map((n: { id: string; user_name: string; created_at: string; note: string }) => (
+              <li key={n.id} className="border rounded p-3">
+                <div className="text-xs text-gray-500 mb-1">
+                  {n.user_name} — {new Date(n.created_at).toLocaleString("en-UG")}
+                </div>
+                <div className="whitespace-pre-wrap">{n.note}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import React from "react";
 import { MenuList } from "@/components/menu/menu-list";
 import { ServiceList, PackageList } from "@/components/services/service-list";
 import { EventGrid } from "@/components/events/event-grid";
@@ -6,12 +7,16 @@ import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { PromotionList } from "@/components/promotions/promotion-list";
 import { FaqList } from "@/components/faqs/faq-list";
 
-function containsText(node: any, text: string): boolean {
+function containsText(node: React.ReactNode, text: string): boolean {
   if (node == null) return false;
   if (typeof node === "string") return node.includes(text);
   if (Array.isArray(node)) return node.some((n) => containsText(n, text));
-  if (node.children) return containsText(node.children, text);
-  if (node.props?.children) return containsText(node.props.children, text);
+  if (typeof node === "object" && "children" in node) {
+    return containsText((node as { children?: React.ReactNode }).children, text);
+  }
+  if (typeof node === "object" && "props" in node) {
+    return containsText((node as { props?: { children?: React.ReactNode } }).props?.children, text);
+  }
   return false;
 }
 
