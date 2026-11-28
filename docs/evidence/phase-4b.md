@@ -139,6 +139,19 @@ Mitigation: all remaining Phase 4c/5 work is stashed (stash@{0}). The two unauth
 
 Accepted by owner at: pending, on condition of ADR 0005 sign-off before Phase 4c begins.
 
+## pg_policies verification (Blocker 2)
+
+Could not execute via CLI -- no Supabase CLI, no management API token. Owner must run in Dashboard SQL Editor:
+
+``sql
+select schemaname, tablename, policyname, roles, cmd, qual, with_check
+from pg_policies
+where schemaname = 'public'
+  and (policyname ilike '%staff%' or policyname ilike '%department%')
+order by tablename, policyname;
+``n
+If zero rows: Finding 1 closed. If any rows with department_staff role and cmd in (insert, update, delete, all) on content tables: drop via SQL Editor and record in docs/incidents/dept-staff-policies-live.md.
+
 ## Pack message
 
 Phase 4b closed: 97 tests green, build green, security finding resolved (toggleUserActive was broken in production, fixed at action level), migration gap documented (5 vs 3 files), SWC mismatch noted-not-reconciled, menu schema extraction deferred to 4c. Commit hash: fb9b288.

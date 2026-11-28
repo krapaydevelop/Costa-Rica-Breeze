@@ -20,7 +20,7 @@ const schema = z.object({
 });
 
 export async function createMenuItem(formData: FormData) {
-  const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
+  const { user } = await requireRole(["super_admin", "manager"]);
   const parsed = schema.parse(Object.fromEntries(formData));
   const supabase = createServerSupabaseClient();
   const { data, error } = await supabase.from("menu_items").insert(parsed).select("id").single();
@@ -40,7 +40,7 @@ export async function createMenuItem(formData: FormData) {
 }
 
 export async function updateMenuItem(id: string, formData: FormData) {
-  const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
+  const { user } = await requireRole(["super_admin", "manager"]);
   const parsed = schema.parse(Object.fromEntries(formData));
   const supabase = createServerSupabaseClient();
   const { data: old } = await supabase.from("menu_items").select("*").eq("id", id).single();
@@ -61,7 +61,7 @@ export async function updateMenuItem(id: string, formData: FormData) {
 }
 
 export async function togglePublished(id: string, published: boolean) {
-  const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
+  const { user } = await requireRole(["super_admin", "manager"]);
   const supabase = createServerSupabaseClient();
   const { error } = await supabase.from("menu_items").update({ published }).eq("id", id);
   if (error) throw new Error(error.message);
