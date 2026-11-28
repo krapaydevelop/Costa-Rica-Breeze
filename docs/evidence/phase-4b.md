@@ -19,7 +19,7 @@
 - `published` / `availability` / `available` were `z.boolean()` (required) across seven extracted schemas plus the menu test. Corrected to `z.preprocess((v) => v === "on" || v === true, z.boolean()).default(false)`. Schema fixed, test unchanged (§8.2).
 - 5 RLS tests went red after Node switch / schema extraction: `process.env` undefined under Vitest. Repaired by adding `loadEnv` to `vitest.config.ts`. `.env.local` confirmed gitignored. This is a regression and its repair, not new work.
 - `assertCanToggleActive` extracted from `toggleUserActive` (`users/guards.ts`) so the guards are unit-testable without a Next request context. Action behaviour unchanged; import added.
-- Menu schema remains inline in `menus/actions.ts` (not extracted). Its test is tautological (defines its own schema copy). Recommended for extraction in Phase 4c.
+- auth hook misbinding — see `docs/incidents/auth-hook-misbinding.md`
 
 ## Security-model findings
 

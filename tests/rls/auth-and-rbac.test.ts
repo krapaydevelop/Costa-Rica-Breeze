@@ -3,6 +3,8 @@ import { createClient } from "@supabase/supabase-js";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const TEST_USER_PASSWORD = process.env.TEST_USER_PASSWORD;
+if (!TEST_USER_PASSWORD) throw new Error("TEST_USER_PASSWORD not set");
 
 describe("auth and RBAC (RLS)", () => {
   it("anon cannot select profiles", async () => {
@@ -17,21 +19,21 @@ describe("auth and RBAC (RLS)", () => {
   }, 15000);
   it("test-staff-restaurant cannot see bar-nightclub menu_items", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data: depts } = await c.from("departments").select("id").eq("slug", "bar-nightclub").single();
     const { data } = await c.from("menu_items").select("*").eq("department_id", depts?.id);
     expect((data ?? []).length).toBe(0);
   }, 30000);
   it("test-staff-restaurant can read restaurant menu_items", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data: depts } = await c.from("departments").select("id").eq("slug", "restaurant").single();
     const { data } = await c.from("menu_items").select("*").eq("department_id", depts?.id);
     expect((data ?? []).length).toBeGreaterThanOrEqual(0);
   }, 30000);
   it("test-staff-restaurant can read restaurant services", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const dept = await c.from("departments").select("id").eq("slug", "restaurant").single();
     expect(dept.data).not.toBeNull();
     const { error } = await c.from("services").select("*").eq("department_id", dept.data!.id);
@@ -39,7 +41,7 @@ describe("auth and RBAC (RLS)", () => {
   }, 30000);
   it("test-staff-restaurant cannot read bar-nightclub services", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const dept = await c.from("departments").select("id").eq("slug", "bar-nightclub").single();
     expect(dept.data).not.toBeNull();
     const { data, error } = await c.from("services").select("*").eq("department_id", dept.data!.id);
@@ -47,7 +49,7 @@ describe("auth and RBAC (RLS)", () => {
   }, 30000);
   it("test-staff-restaurant cannot write services", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const dept = await c.from("departments").select("id").eq("slug", "restaurant").single();
     expect(dept.data).not.toBeNull();
     const slug = `__test-staff-${Date.now()}`;
@@ -58,7 +60,7 @@ describe("auth and RBAC (RLS)", () => {
   }, 30000);
   it("test-super can write services", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-super@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-super@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const dept = await c.from("departments").select("id").eq("slug", "restaurant").single();
     expect(dept.data).not.toBeNull();
     const slug = `__test-super-${Date.now()}`;
@@ -75,7 +77,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-staff-restaurant cannot update another profile's active flag", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data: supers } = await c.from("profiles").select("id, active").eq("role", "super_admin").limit(1);
     if (!supers || supers.length === 0) {
       expect(supers ?? []).toHaveLength(0);
@@ -92,7 +94,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-super can read all profiles", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-super@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-super@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data, error } = await c.from("profiles").select("id, role, active");
     expect(error).toBeNull();
     expect((data ?? []).length).toBeGreaterThanOrEqual(3);
@@ -100,7 +102,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-staff-restaurant cannot update profiles", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data, error } = await c.from("profiles").update({ active: false }).eq("role", "super_admin").select();
     expect(error !== null || (data ?? []).length === 0).toBe(true);
   }, 30000);
@@ -131,7 +133,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-manager can write services (blocked: manager account not seeded)", async () => {
     const c = createClient(url, anonKey);
-    const signIn = await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: "TestPass123!" });
+    const signIn = await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     expect(signIn.error).toBeNull();
     const dept = await c.from("departments").select("id").eq("slug", "restaurant").single();
     expect(dept.data).not.toBeNull();
@@ -149,26 +151,58 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-manager cannot update profiles (blocked: manager account not seeded)", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data, error } = await c.from("profiles").update({ active: false }).eq("role", "super_admin").select();
     expect(error !== null || (data ?? []).length === 0).toBe(true);
   }, 30000);
 
   it("test-manager cannot read site_settings_private (blocked: manager account not seeded)", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data, error } = await c.from("site_settings_private").select("*");
     expect(error !== null || (data ?? []).length === 0).toBe(true);
   }, 30000);
 
   it("test-manager can read site_settings_public (blocked: manager account not seeded)", async () => {
     const c = createClient(url, anonKey);
-    await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: "TestPass123!" });
+    await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { error } = await c.from("site_settings_public").select("*");
     expect(error).toBeNull();
   }, 30000);
 });
 
+describe("auth and RBAC (RLS) - dept staff write", () => {
+  it("test-staff-restaurant cannot insert gallery_image with null department_id", async () => {
+    const c = createClient(url, anonKey);
+    await c.auth.signInWithPassword({
+      email: "test-staff-restaurant@costa-rica-breeze.test",
+      password: TEST_USER_PASSWORD,
+    });
+    const { error } = await c.from("gallery_images").insert({
+      image_url: "https://example.com/x.jpg",
+      alt_text: "test",
+      department_id: null,
+    });
+    expect(error).not.toBeNull();
+    const { data } = await c.from("gallery_images").select("id").eq("alt_text", "test");
+    expect((data ?? []).length).toBe(0);
+  }, 30000);
 
-
-
+  it("test-staff-restaurant cannot insert gallery_image for another department", async () => {
+    const c = createClient(url, anonKey);
+    await c.auth.signInWithPassword({
+      email: "test-staff-restaurant@costa-rica-breeze.test",
+      password: TEST_USER_PASSWORD,
+    });
+    const bar = await c.from("departments").select("id").eq("slug", "bar-nightclub").single();
+    expect(bar.data).not.toBeNull();
+    const { error } = await c.from("gallery_images").insert({
+      image_url: "https://example.com/x.jpg",
+      alt_text: "test",
+      department_id: bar.data!.id,
+    });
+    expect(error).not.toBeNull();
+    const { data } = await c.from("gallery_images").select("id").eq("alt_text", "test");
+    expect((data ?? []).length).toBe(0);
+  }, 30000);
+});
