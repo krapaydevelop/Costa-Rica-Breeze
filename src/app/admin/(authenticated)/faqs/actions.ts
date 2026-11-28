@@ -11,7 +11,7 @@ export async function createFaq(formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
   const profile = await requireProfileDepartment();
   const parsed = schema.parse(Object.fromEntries(formData));
-  assertDepartmentOwnership(profile.role, profile.department_id, parsed.department_id);
+  assertDepartmentOwnership(profile.role, profile.department_id, parsed.department_id ?? null);
   const supabase = createServerSupabaseClient();
   const { data, error } = await supabase.from("faqs").insert(parsed).select("id").single();
   if (error) throw new Error(error.message);

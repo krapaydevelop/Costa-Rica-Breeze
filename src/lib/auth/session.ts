@@ -51,5 +51,5 @@ export async function requireProfileDepartment() {
     .eq("id", user.id)
     .maybeSingle();
   if (!data) throw new Error("Profile not found for authenticated user.");
-  return { role: data.role as Role, department_id: data.department_id as string | null };
+  return { role: data.role as Role, department_id: (data.department_id ?? null) as string | null };
 }
