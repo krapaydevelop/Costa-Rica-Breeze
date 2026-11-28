@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { PLACEHOLDER_IMAGES } from "@/lib/images";
 
 export function Hero({
   heading,
@@ -19,6 +21,13 @@ export function Hero({
         <p className="mt-6 max-w-2xl text-lg text-surface-ivory/80">
           {description}
         </p>
+        <Image
+          src={PLACEHOLDER_IMAGES.hero}
+          alt="[placeholder] Venue exterior"
+          width={1600}
+          height={600}
+          className="mt-8 w-full h-auto object-cover rounded-md border border-surface-ivory/20"
+        />
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="#experiences"
