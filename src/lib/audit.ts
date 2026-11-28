@@ -33,7 +33,7 @@ export async function writeAuditLog(params: {
   new_values?: Record<string, unknown> | null;
 }) {
   const admin = createAdminSupabaseClient();
-  const { error } = await (admin.from("audit_logs") as any).insert({
+  const { error } = await (admin.from("audit_logs") as any).insert({ // eslint-disable-line @typescript-eslint/no-explicit-any
     user_id: params.user_id,
     action: params.action,
     entity_type: params.entity_type,
