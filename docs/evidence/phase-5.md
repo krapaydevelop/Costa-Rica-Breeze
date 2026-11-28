@@ -56,6 +56,6 @@ Dept staff see notes only; SA/Manager see merged timeline (notes + audit entries
 
 ## 11. Known Gaps
 - RLS tests flaky under parallel execution (session not established before query in some runs; 42501 TO anon). Individual files pass 6/6 + 6/6 + 17/17 in isolation.
-- Action-level cross-department tests require Next.js server action context (not available in vitest without mocking requireUser and createServerSupabaseClient).
+- F2 action-level cross-department tests deferred to Phase 6 as Playwright flow tests; Phase-5 proof is the grep check, criterion 6.
 - Evidence file sections 6-11 written from code review and design docs, not from live walkthrough screenshots.
 - test-manager and test-super accounts may not be seeded (TEST_USERS_ALLOWED=false in .env.local).
