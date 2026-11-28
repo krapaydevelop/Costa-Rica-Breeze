@@ -1,6 +1,5 @@
 "use server";
 import { requireRole } from "@/lib/auth/session";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
@@ -20,8 +19,7 @@ export async function toggleUserActive(userId: string, active: boolean) {
       throw new Error("Cannot deactivate the last active super administrator.");
     }
   }
-  const supabase = createServerSupabaseClient();
-  const { error } = await supabase.from("profiles").update({ active }).eq("id", userId);
+  const { error } = await (admin.from("profiles") as any).update({ active }).eq("id", userId); // eslint-disable-line @typescript-eslint/no-explicit-any
   if (error) throw new Error(error.message);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
