@@ -1,4 +1,4 @@
-﻿import { defineConfig } from "vitest/config";
+import { defineConfig } from "vitest/config";
 import path from "node:path";
 import { loadEnv } from "vite";
 
@@ -11,6 +11,9 @@ export default defineConfig({
   test: {
     env: env,
     environment: "node",
+    pool: "forks",
+    singleFork: true,
     include: ["tests/unit/**/*.test.ts", "tests/rls/**/*.test.ts"],
   },
 });
+
