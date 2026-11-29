@@ -13,7 +13,7 @@ export function MobileDrawer() {
         aria-label="Open menu"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="inline-flex items-center justify-center rounded p-2 text-surface-ivory md:hidden"
+        className="inline-flex items-center justify-center rounded p-2 text-surface-charcoal xl:hidden"
       >
         <span aria-hidden="true" className="text-xl leading-none">☰</span>
       </button>
@@ -21,7 +21,7 @@ export function MobileDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
-        className={`fixed inset-y-0 right-0 z-50 w-72 transform bg-brand-emerald text-surface-ivory shadow-xl transition-transform duration-200 ease-out md:hidden ${
+        className={`fixed inset-y-0 right-0 z-50 w-72 transform bg-brand-emerald text-surface-ivory shadow-xl transition-transform duration-200 ease-out xl:hidden ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -66,7 +66,7 @@ export function MobileDrawer() {
           type="button"
           aria-label="Close menu overlay"
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-40 bg-surface-charcoal/50 md:hidden"
+          className="fixed inset-0 z-40 bg-surface-charcoal/50 xl:hidden"
         />
       )}
     </>

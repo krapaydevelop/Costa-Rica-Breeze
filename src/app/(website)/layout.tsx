@@ -1,4 +1,3 @@
-import { SiteNav } from "@/components/layout/site-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 
 export default function WebsiteLayout({
@@ -8,7 +7,6 @@ export default function WebsiteLayout({
 }) {
   return (
     <div className="min-h-screen">
-      <SiteNav />
       {children}
       <SiteFooter />
     </div>

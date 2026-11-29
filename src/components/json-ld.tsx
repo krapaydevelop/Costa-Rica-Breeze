@@ -1,0 +1,34 @@
+import { socialSameAs } from "@/lib/social";
+
+export function JsonLd() {
+  const url = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const logo = new URL("/images/brand/costa-rica-breeze-logo.jpg", url).toString();
+  const obj = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    name: "Costa Rica Breeze Leisure Restaurant & Bar",
+    url,
+    logo,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Makerere Kavule, Bombo Road, next to Tosha Petrol Station",
+      addressLocality: "Kampala",
+      addressCountry: "UG",
+    },
+    telephone: "+256774313967",
+    openingHoursSpecification: [
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" },
+    ],
+    servesCuisine: ["Ugandan", "Continental"],
+    amenityFeature: [
+      { "@type": "LocationFeatureSpecification", name: "Indoor seating" },
+      { "@type": "LocationFeatureSpecification", name: "Outdoor seating" },
+      { "@type": "LocationFeatureSpecification", name: "Live entertainment" },
+      { "@type": "LocationFeatureSpecification", name: "Sports screenings" },
+    ],
+    sameAs: socialSameAs(),
+  };
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
+  );
+}
