@@ -19,6 +19,7 @@ describe("auth and RBAC (RLS)", () => {
   }, 15000);
   it("test-staff-restaurant cannot see bar-nightclub menu_items", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data: depts } = await c.from("departments").select("id").eq("slug", "bar-nightclub").single();
     const { data } = await c.from("menu_items").select("*").eq("department_id", depts?.id);
@@ -26,6 +27,7 @@ describe("auth and RBAC (RLS)", () => {
   }, 30000);
   it("test-staff-restaurant can read restaurant menu_items", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data: depts } = await c.from("departments").select("id").eq("slug", "restaurant").single();
     const { data } = await c.from("menu_items").select("*").eq("department_id", depts?.id);
@@ -33,6 +35,7 @@ describe("auth and RBAC (RLS)", () => {
   }, 30000);
   it("test-staff-restaurant can read restaurant services", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const dept = await c.from("departments").select("id").eq("slug", "restaurant").single();
     expect(dept.data).not.toBeNull();
@@ -41,6 +44,7 @@ describe("auth and RBAC (RLS)", () => {
   }, 30000);
   it("test-staff-restaurant cannot read bar-nightclub services", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const dept = await c.from("departments").select("id").eq("slug", "bar-nightclub").single();
     expect(dept.data).not.toBeNull();
@@ -49,6 +53,7 @@ describe("auth and RBAC (RLS)", () => {
   }, 30000);
   it("test-staff-restaurant cannot write services in bar-nightclub department", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const barDept = await c.from("departments").select("id").eq("slug", "bar-nightclub").single();
     expect(barDept.data).not.toBeNull();
@@ -61,6 +66,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-staff-restaurant can write a service in restaurant department", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const dept = await c.from("departments").select("id").eq("slug", "restaurant").single();
     expect(dept.data).not.toBeNull();
@@ -77,6 +83,7 @@ describe("auth and RBAC (RLS)", () => {
   }, 30000);
   it("test-super can write services", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-super@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const dept = await c.from("departments").select("id").eq("slug", "restaurant").single();
     expect(dept.data).not.toBeNull();
@@ -94,6 +101,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-staff-restaurant cannot update another profile's active flag", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data: supers } = await c.from("profiles").select("id, active").eq("role", "super_admin").limit(1);
     if (!supers || supers.length === 0) {
@@ -111,6 +119,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-super can read all profiles", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-super@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data, error } = await c.from("profiles").select("id, role, active");
     expect(error).toBeNull();
@@ -119,6 +128,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-staff-restaurant cannot update profiles", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-staff-restaurant@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data, error } = await c.from("profiles").update({ active: false }).eq("role", "super_admin").select();
     expect(error !== null || (data ?? []).length === 0).toBe(true);
@@ -152,6 +162,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-manager cannot update profiles (blocked: manager account not seeded)", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data, error } = await c.from("profiles").update({ active: false }).eq("role", "super_admin").select();
     expect(error !== null || (data ?? []).length === 0).toBe(true);
@@ -159,6 +170,7 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-manager cannot read site_settings_private (blocked: manager account not seeded)", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { data, error } = await c.from("site_settings_private").select("*");
     expect(error !== null || (data ?? []).length === 0).toBe(true);
@@ -166,8 +178,10 @@ describe("auth and RBAC (RLS)", () => {
 
   it("test-manager can read site_settings_public (blocked: manager account not seeded)", async () => {
     const c = createClient(url, anonKey);
+    await new Promise(r => setTimeout(r, 500));
     await c.auth.signInWithPassword({ email: "test-manager@costa-rica-breeze.test", password: TEST_USER_PASSWORD });
     const { error } = await c.from("site_settings_public").select("*");
     expect(error).toBeNull();
   }, 30000);
 });
+
