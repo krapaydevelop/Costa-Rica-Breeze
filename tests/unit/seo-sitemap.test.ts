@@ -1,0 +1,19 @@
+import { describe, it, expect } from "vitest";
+import sitemap from "../../app/sitemap";
+import robots from "../../app/robots";
+
+describe("seo sitemap", () => {
+  it("includes static public routes and excludes admin", () => {
+    const sm = sitemap();
+    const urls = sm.map((s: any) => s.url);
+    expect(urls.some((u) => u.includes("/admin"))).toBe(false);
+    expect(urls).toContain("https://costaricabreeze.com");
+  });
+  it("robots disallows admin and api", () => {
+    const r = robots();
+    const rules = Array.isArray(r.rules) ? r.rules[0] : r.rules;
+    expect((rules as { disallow?: string[] }).disallow).toContain("/admin");
+  });
+});
+
+

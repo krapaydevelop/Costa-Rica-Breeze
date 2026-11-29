@@ -11,6 +11,7 @@ export default defineConfig({
   test: {
     env: env,
     environment: "node",
+    globalSetup: "./tests/global-setup.ts",
     pool: "forks",
     singleFork: true,
     include: ["tests/unit/**/*.test.ts", "tests/rls/**/*.test.ts"],
