@@ -1,0 +1,213 @@
+﻿node.exe : [33mThe CJS build of Vite's Node API is deprecated. See 
+https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/joey/Desktop/Costa Rica Breeze[39m
+
+(node:18500) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and 
+HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12336) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and 
+HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22manon cannot select profiles[33m 326[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22manon cannot select bookings
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-staff-restaurant cannot see bar-nightclub menu_items[33m 1265[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-staff-restaurant can read restaurant menu_items[33m 1208[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-staff-restaurant can read restaurant services[33m 1210[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-staff-restaurant cannot read bar-nightclub services[33m 1210[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-staff-restaurant cannot write services in bar-nightclub department[33m 1465[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-staff-restaurant can write a service in restaurant department[33m 1454[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-super can write services[33m 1432[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-staff-restaurant cannot update another profile's active flag[33m 1030[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-super can read all profiles[33m 1013[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-staff-restaurant cannot update profiles[33m 1032[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22manon cannot update profiles
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-manager can write services (blocked: manager account not seeded)[33m 902[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-manager cannot update profiles (blocked: manager account not seeded)[33m 998[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-manager cannot read site_settings_private (blocked: manager account not seeded)[33m 1038[2mms[22m[39m
+ [32m✓[39m tests/rls/auth-and-rbac.test.ts[2m > [22mauth and RBAC (RLS)[2m > [22mtest-manager can read site_settings_public (blocked: manager account not seeded)[33m 991[2mms[22m[39m
+(node:23068) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and 
+HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/rls/bookings.test.ts[2m > [22mbookings RLS[2m > [22mtest-staff-restaurant can read own-department booking
+ [32m✓[39m tests/rls/bookings.test.ts[2m > [22mbookings RLS[2m > [22mtest-staff-bar cannot read restaurant-department booking[33m 468[2mms[22m[39m
+ [32m✓[39m tests/rls/bookings.test.ts[2m > [22mbookings RLS[2m > [22mtest-staff-restaurant can UPDATE own-department booking status[33m 481[2mms[22m[39m
+ [32m✓[39m tests/rls/bookings.test.ts[2m > [22mbookings RLS[2m > [22mtest-staff-restaurant UPDATE on Bar-department booking affects 0 rows
+ [32m✓[39m tests/rls/bookings.test.ts[2m > [22mbookings RLS[2m > [22mtest-super can UPDATE any booking status[33m 697[2mms[22m[39m
+ [32m✓[39m tests/rls/bookings.test.ts[2m > [22mbookings RLS[2m > [22manon cannot SELECT any booking
+(node:20188) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and 
+HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/rls/enquiries.test.ts[2m > [22menquiries RLS[2m > [22mtest-staff-restaurant can read own-department enquiry
+ [32m✓[39m tests/rls/enquiries.test.ts[2m > [22menquiries RLS[2m > [22mtest-staff-bar cannot read restaurant-department enquiry
+ [32m✓[39m tests/rls/enquiries.test.ts[2m > [22menquiries RLS[2m > [22mtest-staff-restaurant can UPDATE own-department enquiry status[33m 414[2mms[22m[39m
+ [32m✓[39m tests/rls/enquiries.test.ts[2m > [22menquiries RLS[2m > [22mtest-staff-restaurant UPDATE on Bar-department enquiry affects 0 rows
+ [32m✓[39m tests/rls/enquiries.test.ts[2m > [22menquiries RLS[2m > [22mtest-super can UPDATE any enquiry status[33m 598[2mms[22m[39m
+ [32m✓[39m tests/rls/enquiries.test.ts[2m > [22menquiries RLS[2m > [22manon cannot SELECT any enquiry
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (empty)[2m > [22mMenuList returns null on empty
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (empty)[2m > [22mServiceList returns null on empty
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (empty)[2m > [22mPackageList returns null on empty
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (empty)[2m > [22mEventGrid returns null on empty
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (empty)[2m > [22mGalleryGrid returns null on empty
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (empty)[2m > [22mPromotionList returns null on empty
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (empty)[2m > [22mFaqList returns null on empty
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (populated)[2m > [22mMenuList renders item name
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (populated)[2m > [22mServiceList renders item name
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (populated)[2m > [22mPackageList renders item name
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (populated)[2m > [22mEventGrid renders item title
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (populated)[2m > [22mGalleryGrid renders item alt
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (populated)[2m > [22mPromotionList renders item title
+ [32m✓[39m tests/unit/render-components.test.ts[2m > [22mrender components (populated)[2m > [22mFaqList renders item question
+ [32m✓[39m tests/unit/action-cross-dept.test.ts[2m > [22maction-level cross-department[2m > [22maddBookingNote throws for Bar-department booking (RLS deny)
+ [32m✓[39m tests/unit/action-cross-dept.test.ts[2m > [22maction-level cross-department[2m > [22mupdateBookingStatus throws for Bar-department booking (RLS deny)
+ [32m✓[39m tests/unit/action-cross-dept.test.ts[2m > [22maction-level cross-department[2m > [22massignBooking throws for department_staff (role gate)
+ [32m✓[39m tests/unit/action-cross-dept.test.ts[2m > [22maction-level cross-department[2m > [22maddEnquiryNote throws for Bar-department enquiry (RLS deny)
+ [32m✓[39m tests/unit/action-cross-dept.test.ts[2m > [22maction-level cross-department[2m > [22mupdateEnquiryStatus throws for Bar-department enquiry (RLS deny)
+ [32m✓[39m tests/unit/action-cross-dept.test.ts[2m > [22maction-level cross-department[2m > [22massignEnquiry throws for department_staff (role gate)
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22mbooking status transitions[2m > [22mcanTransition('Pending', 'Confirmed') -> true
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22mbooking status transitions[2m > [22mcanTransition('Pending', 'Completed') -> false (must go through Confirmed)
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22mbooking status transitions[2m > [22mcanTransition('Confirmed', 'Completed') -> true
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22mbooking status transitions[2m > [22mcanTransition('Completed', 'Pending') -> false (terminal)
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22mbooking status transitions[2m > [22mcanTransition('Cancelled', anything) -> false
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22mbooking status transitions[2m > [22mterminal states are terminal
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22menquiry status transitions[2m > [22mcanTransition('New', 'Open') -> true
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22menquiry status transitions[2m > [22mcanTransition('New', 'Resolved') -> true (per spec)
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22menquiry status transitions[2m > [22mcanTransition('Contacted', 'Resolved') -> true
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22menquiry status transitions[2m > [22mcanTransition('Resolved', 'New') -> false (terminal)
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22menquiry status transitions[2m > [22mcanTransition('Closed', anything) -> false
+ [32m✓[39m tests/unit/booking-status.test.ts[2m > [22menquiry status transitions[2m > [22mterminal states are terminal
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetMenuCategories returns []
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetMenuItems returns []
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetServices returns []
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetServicePackages returns []
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetUpcomingEvents returns []
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetPastEvents returns []
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetEventBySlug returns null
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetGalleryImages returns []
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetActivePromotions returns []
+ [32m✓[39m tests/unit/content-readers.test.ts[2m > [22mcontent readers (no Supabase)[2m > [22mgetFaqs returns []
+ [32m✓[39m tests/unit/booking.test.ts[2m > [22mPOST /api/bookings[2m > [22mreturns 503 when Supabase is not configured
+ [32m✓[39m tests/unit/booking.test.ts[2m > [22mPOST /api/bookings[2m > [22mreturns 400 when honeypot is filled
+ [32m✓[39m tests/unit/booking.test.ts[2m > [22mPOST /api/bookings[2m > [22mreturns 400 when phone is missing
+ [32m✓[39m tests/unit/booking.test.ts[2m > [22mPOST /api/bookings[2m > [22mreturns 400 when body is not valid JSON
+ [32m✓[39m tests/unit/enquiries.test.ts[2m > [22mPOST /api/enquiries[2m > [22mreturns 503 when Supabase is not configured
+ [32m✓[39m tests/unit/enquiries.test.ts[2m > [22mPOST /api/enquiries[2m > [22mreturns 400 when honeypot is filled
+ [32m✓[39m tests/unit/enquiries.test.ts[2m > [22mPOST /api/enquiries[2m > [22mreturns 400 when message is missing
+ [32m✓[39m tests/unit/enquiries.test.ts[2m > [22mPOST /api/enquiries[2m > [22mreturns 400 when body is not valid JSON
+ [32m✓[39m tests/unit/seo-jsonld.test.ts[2m > [22mseo jsonld[2m > [22memits openingHoursSpecification from 24/7 input
+ [32m✓[39m tests/unit/seo-jsonld.test.ts[2m > [22mseo jsonld[2m > [22memits sameAs array
+ [32m✓[39m tests/unit/seo-jsonld.test.ts[2m > [22mseo jsonld[2m > [22momits openingHoursSpecification when undefined
+ [32m✓[39m tests/unit/seo-jsonld.test.ts[2m > [22mseo jsonld[2m > [22momits sameAs when undefined
+ [32m✓[39m tests/unit/seo-jsonld.test.ts[2m > [22mseo jsonld[2m > [22mrejects review at compile time
+ [32m✓[39m tests/unit/seo-jsonld.test.ts[2m > [22mseo jsonld[2m > [22mBreadcrumbList emits itemListElement with position starting at 1
+ [32m✓[39m tests/unit/enquiry-utils.test.ts[2m > [22mapplyDepartmentPrefix[2m > [22mreturns subject unchanged when slug is unknown
+ [32m✓[39m tests/unit/enquiry-utils.test.ts[2m > [22mapplyDepartmentPrefix[2m > [22mreturns subject unchanged when slug is empty
+ [32m✓[39m tests/unit/enquiry-utils.test.ts[2m > [22mapplyDepartmentPrefix[2m > [22mprefixes subject with department name for a known slug
+ [32m✓[39m tests/unit/enquiry-utils.test.ts[2m > [22mapplyDepartmentPrefix[2m > [22mreturns just the department name when subject is empty
+ [32m✓[39m tests/unit/enquiry-utils.test.ts[2m > [22mapplyDepartmentPrefix[2m > [22mhandles all six department slugs
+ [32m✓[39m tests/unit/enquiry-utils.test.ts[2m > [22mapplyDepartmentPrefix[2m > [22mdepartmentNameFromSlug returns null for unknown
+ [32m✓[39m tests/unit/bookings-schema.test.ts[2m > [22mbookings schema[2m > [22mstatusChangeSchema accepts valid input
+ [32m✓[39m tests/unit/bookings-schema.test.ts[2m > [22mbookings schema[2m > [22mstatusChangeSchema rejects invalid status
+ [32m✓[39m tests/unit/bookings-schema.test.ts[2m > [22mbookings schema[2m > [22mnoteSchema rejects empty note
+ [32m✓[39m tests/unit/bookings-schema.test.ts[2m > [22mbookings schema[2m > [22mnoteSchema accepts valid note
+ [32m✓[39m tests/unit/bookings-schema.test.ts[2m > [22mbookings schema[2m > [22massignSchema accepts null assigned_to
+ [32m✓[39m tests/unit/bookings-schema.test.ts[2m > [22mbookings schema[2m > [22massignSchema rejects invalid uuid
+ [32m✓[39m tests/unit/enquiries-schema.test.ts[2m > [22menquiries schema[2m > [22mstatusChangeSchema accepts valid input
+ [32m✓[39m tests/unit/enquiries-schema.test.ts[2m > [22menquiries schema[2m > [22mstatusChangeSchema rejects invalid status
+ [32m✓[39m tests/unit/enquiries-schema.test.ts[2m > [22menquiries schema[2m > [22mnoteSchema rejects empty note
+ [32m✓[39m tests/unit/enquiries-schema.test.ts[2m > [22menquiries schema[2m > [22mnoteSchema accepts valid note
+ [32m✓[39m tests/unit/enquiries-schema.test.ts[2m > [22menquiries schema[2m > [22massignSchema accepts null assigned_to
+ [32m✓[39m tests/unit/enquiries-schema.test.ts[2m > [22menquiries schema[2m > [22massignSchema rejects invalid uuid
+ [32m✓[39m tests/unit/storage-validate.test.ts[2m > [22mstorage validate[2m > [22maccepts JPEG signature
+ [32m✓[39m tests/unit/storage-validate.test.ts[2m > [22mstorage validate[2m > [22maccepts PNG signature
+ [32m✓[39m tests/unit/storage-validate.test.ts[2m > [22mstorage validate[2m > [22maccepts WebP signature
+ [32m✓[39m tests/unit/storage-validate.test.ts[2m > [22mstorage validate[2m > [22mrejects renamed non-image (PE header)
+ [32m✓[39m tests/unit/storage-validate.test.ts[2m > [22mstorage validate[2m > [22mrejects oversize before decode
+ [32m✓[39m tests/unit/notifications.test.ts[2m > [22mgetUnseenCounts[2m > [22mreturns zeros when no rows
+ [32m✓[39m tests/unit/notifications.test.ts[2m > [22mgetUnseenCounts[2m > [22mreturns count from supabase
+ [32m✓[39m tests/unit/notifications.test.ts[2m > [22mgetUnseenCounts[2m > [22mcalls createServerSupabaseClient
+ [32m✓[39m tests/unit/notifications.test.ts[2m > [22mgetUnseenCounts[2m > [22mdoes not throw on error
+ [32m✓[39m tests/unit/schemas/services.test.ts[2m > [22mservices schema[2m > [22maccepts a valid payload
+ [32m✓[39m tests/unit/schemas/services.test.ts[2m > [22mservices schema[2m > [22mrejects a missing name
+ [32m✓[39m tests/unit/schemas/services.test.ts[2m > [22mservices schema[2m > [22mcoerces absent published to false
+ [32m✓[39m tests/unit/schemas/services.test.ts[2m > [22mservices schema[2m > [22mcoerces published='on' to true
+ [32m✓[39m tests/unit/storage-reencode.test.ts[2m > [22mstorage reencode[2m > [22mstrips EXIF from image with GPS
+ [32m✓[39m tests/unit/storage-reencode.test.ts[2m > [22mstorage reencode[2m > [22mapplies long-edge cap without upscaling[33m 410[2mms[22m[39m
+ [32m✓[39m tests/unit/dept-staff-guards.test.ts[2m > [22massertDepartmentOwnership[2m > [22mthrows when department_staff targets a different department
+ [32m✓[39m tests/unit/dept-staff-guards.test.ts[2m > [22massertDepartmentOwnership[2m > [22mpasses when department_staff targets own department
+ [32m✓[39m tests/unit/dept-staff-guards.test.ts[2m > [22massertDepartmentOwnership[2m > [22mthrows when department_staff has no department_id
+ [32m✓[39m tests/unit/dept-staff-guards.test.ts[2m > [22massertDepartmentOwnership[2m > [22mpasses for manager regardless of department
+ [32m✓[39m tests/unit/dept-staff-guards.test.ts[2m > [22massertDepartmentOwnership[2m > [22mpasses for super_admin regardless of department
+ [32m✓[39m tests/unit/audit-redaction.test.ts[2m > [22maudit redaction[2m > [22mredacts phone, email, customer_message, internal_notes
+ [32m✓[39m tests/unit/audit-redaction.test.ts[2m > [22maudit redaction[2m > [22mreturns null for null input
+ [32m✓[39m tests/unit/audit-redaction.test.ts[2m > [22maudit redaction[2m > [22mpasses through non-sensitive fields unchanged
+ [32m✓[39m tests/unit/users-guards.test.ts[2m > [22mtoggleUserActive guards[2m > [22mblocks self-deactivation
+ [32m✓[39m tests/unit/users-guards.test.ts[2m > [22mtoggleUserActive guards[2m > [22mblocks deactivating the last active super administrator
+ [32m✓[39m tests/unit/users-guards.test.ts[2m > [22mtoggleUserActive guards[2m > [22mallows deactivating a super_admin when another active SA exists
+ [32m✓[39m tests/unit/users-guards.test.ts[2m > [22mtoggleUserActive guards[2m > [22mallows deactivating a non-SA regardless of SA count
+ [32m✓[39m tests/unit/menu-actions-schema.test.ts[2m > [22mmenu actions schema[2m > [22maccepts valid input
+ [32m✓[39m tests/unit/menu-actions-schema.test.ts[2m > [22mmenu actions schema[2m > [22mrejects empty name
+ [32m✓[39m tests/unit/menu-actions-schema.test.ts[2m > [22mmenu actions schema[2m > [22mrejects negative price
+ [32m✓[39m tests/unit/menu-actions-schema.test.ts[2m > [22mmenu actions schema[2m > [22mpublished absent -> false
+ [32m✓[39m tests/unit/menu-actions-schema.test.ts[2m > [22mmenu actions schema[2m > [22mpublished on -> true
+ [32m✓[39m tests/unit/schemas/service-packages.test.ts[2m > [22mservice_packages schema[2m > [22maccepts a valid payload
+ [32m✓[39m tests/unit/schemas/service-packages.test.ts[2m > [22mservice_packages schema[2m > [22mrejects a missing name
+ [32m✓[39m tests/unit/schemas/service-packages.test.ts[2m > [22mservice_packages schema[2m > [22mcoerces absent published to false
+ [32m✓[39m tests/unit/schemas/service-packages.test.ts[2m > [22mservice_packages schema[2m > [22mcoerces published='on' to true
+ [32m✓[39m tests/unit/schemas/faqs.test.ts[2m > [22mfaqs schema[2m > [22maccepts a valid payload
+ [32m✓[39m tests/unit/schemas/faqs.test.ts[2m > [22mfaqs schema[2m > [22mrejects a missing question
+ [32m✓[39m tests/unit/schemas/faqs.test.ts[2m > [22mfaqs schema[2m > [22mcoerces absent published to false
+ [32m✓[39m tests/unit/schemas/faqs.test.ts[2m > [22mfaqs schema[2m > [22mcoerces published='on' to true
+ [32m✓[39m tests/unit/schemas/gallery.test.ts[2m > [22mgallery schema[2m > [22maccepts a valid payload
+ [32m✓[39m tests/unit/schemas/gallery.test.ts[2m > [22mgallery schema[2m > [22mrejects a missing image_url
+ [32m✓[39m tests/unit/schemas/gallery.test.ts[2m > [22mgallery schema[2m > [22mcoerces absent published to false
+ [32m✓[39m tests/unit/schemas/gallery.test.ts[2m > [22mgallery schema[2m > [22mcoerces published='on' to true
+ [32m✓[39m tests/unit/schemas/events.test.ts[2m > [22mevents schema[2m > [22maccepts a valid payload
+ [32m✓[39m tests/unit/schemas/events.test.ts[2m > [22mevents schema[2m > [22mrejects a missing title
+ [32m✓[39m tests/unit/schemas/events.test.ts[2m > [22mevents schema[2m > [22mcoerces absent published to false
+ [32m✓[39m tests/unit/schemas/events.test.ts[2m > [22mevents schema[2m > [22mcoerces published='on' to true
+ [32m✓[39m tests/unit/schemas/promotions.test.ts[2m > [22mpromotions schema[2m > [22maccepts a valid payload
+ [32m✓[39m tests/unit/schemas/promotions.test.ts[2m > [22mpromotions schema[2m > [22mrejects a missing title
+ [32m✓[39m tests/unit/schemas/promotions.test.ts[2m > [22mpromotions schema[2m > [22mcoerces absent published to false
+ [32m✓[39m tests/unit/schemas/promotions.test.ts[2m > [22mpromotions schema[2m > [22mcoerces published='on' to true
+ [32m✓[39m tests/unit/seo-metadata.test.ts[2m > [22mseo metadata[2m > [22memits title, description, canonical from input
+ [32m✓[39m tests/unit/seo-metadata.test.ts[2m > [22mseo metadata[2m > [22muses site_settings for OG image when path non-empty
+ [32m✓[39m tests/unit/seo-metadata.test.ts[2m > [22mseo metadata[2m > [22memits no OG images when no image
+ [32m✓[39m tests/unit/staging-noindex.test.ts[2m > [22mstaging noindex[2m > [22mrobots disallows all on staging
+ [32m✓[39m tests/unit/staging-noindex.test.ts[2m > [22mstaging noindex[2m > [22mrobots allows public on production
+ [32m✓[39m tests/unit/seo-sitemap.test.ts[2m > [22mseo sitemap[2m > [22mincludes static public routes and excludes admin
+ [32m✓[39m tests/unit/seo-sitemap.test.ts[2m > [22mseo sitemap[2m > [22mrobots disallows admin and api
+ [32m✓[39m tests/unit/storage-upload.test.ts[2m > [22mstorage upload[2m > [22mrejects department_staff writing to private-media
+ [32m✓[39m tests/unit/schemas/settings.test.ts[2m > [22msettings schema[2m > [22maccepts a valid payload
+ [32m✓[39m tests/unit/schemas/settings.test.ts[2m > [22msettings schema[2m > [22maccepts empty payload (all optional)
+ [32m✓[39m tests/unit/schemas/settings.test.ts[2m > [22msettings schema[2m > [22maccepts a payload with all fields
+ [32m✓[39m tests/unit/schemas/settings.test.ts[2m > [22msettings schema[2m > [22mrejects non-string phone
+ [32m✓[39m tests/unit/csv.test.ts[2m > [22msafeCsv[2m > [22mguards formula injection with =
+ [32m✓[39m tests/unit/csv.test.ts[2m > [22msafeCsv[2m > [22mguards formula injection with +
+ [32m✓[39m tests/unit/csv.test.ts[2m > [22msafeCsv[2m > [22mquotes cells with commas
+ [32m✓[39m tests/unit/csv.test.ts[2m > [22msafeCsv[2m > [22mdoubles embedded quotes
+ [32m✓[39m tests/unit/csv.test.ts[2m > [22msafeCsv[2m > [22mincludes BOM
+ [32m✓[39m tests/unit/csv.test.ts[2m > [22msafeCsv[2m > [22muses CRLF line endings
+ [32m✓[39m tests/unit/storage-paths.test.ts[2m > [22mstorage paths[2m > [22mproduces UUID filename and month-partitioned path
+ [32m✓[39m tests/unit/storage-paths.test.ts[2m > [22mstorage paths[2m > [22mtwo calls produce different paths
+ [32m✓[39m tests/unit/storage-paths.test.ts[2m > [22mstorage paths[2m > [22mroutes private to private-media
+ [32m✓[39m tests/unit/storage-paths.test.ts[2m > [22mstorage paths[2m > [22mroutes gallery to public-media
+ [32m✓[39m tests/unit/health.test.ts[2m > [22mGET /api/health[2m > [22mreturns 200 with ok=true and expected check keys
+ [32m✓[39m tests/unit/analytics-events.test.ts[2m > [22manalytics events[2m > [22mno-ops without GA ID
+ [32m✓[39m tests/unit/analytics-events.test.ts[2m > [22manalytics events[2m > [22mrejects unknown events at compile time
+ [32m✓[39m tests/unit/auth-roles.test.ts[2m > [22mauth roles[2m > [22msuper_admin is admin
+ [32m✓[39m tests/unit/auth-roles.test.ts[2m > [22mauth roles[2m > [22mmanager is admin
+ [32m✓[39m tests/unit/auth-roles.test.ts[2m > [22mauth roles[2m > [22mdepartment_staff is not admin
+ [32m✓[39m tests/unit/auth-roles.test.ts[2m > [22mauth roles[2m > [22mnull is not admin
+
+[2m Test Files [22m [1m[32m36 passed[39m[22m[90m (36)[39m
+[2m      Tests [22m [1m[32m184 passed[39m[22m[90m (184)[39m
+[2m   Start at [22m 12:43:56
+[2m   Duration [22m 36.44s[2m (transform 498ms, setup 0ms, collect 2.80s, tests 23.27s, environment 6ms, prepare 2.96s)[22m
+
