@@ -50,6 +50,7 @@ supabase/.temp/
 # generated test/report artifacts
 playwright-report/
 test-results/
+evidence/
 
 # Local-only deployment and agent scratch files
 .github/prompts/reconcile-vercel-production.prompt.md
