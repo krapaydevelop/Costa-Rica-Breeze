@@ -34,23 +34,25 @@ Status: PENDING owner input. No values or policy claims are inferred below.
 - No public-bucket ingestion, environment-value changes, deployment, migration application, or fabricated business/policy content was performed.
 ## v1.0.0 release record (2026-11-30)
 
-- Tag: `v1.0.0` (points to commit `5fbe3104cde5012ceedabbd15f429b97a711f8eb`).
+- Tag: `v1.0.0` (points to release commit `5fbe3104cde5012ceedabbd15f429b97a711f8eb`).
 - Release commit: `5fbe3104cde5012ceedabbd15f429b97a711f8eb`; pushed to `origin/main`.
-- Production alias: https://costa-rica-breeze.vercel.app
-- Deployed SHA: unavailable. Two authorized Vercel CLI deployment attempts returned `fetch failed`; the public alias also timed out from this runner. Production promotion and live content remain pending.
+- Production deployment: READY at `costa-rica-breeze-ay93wedck-krapay.vercel.app`; deployed Git SHA `0ea5e0da94ebe7af3be43b6db744caf70b42ce40` (the post-tag handoff documentation commit).
+- Production alias: https://costa-rica-breeze.vercel.app (Vercel inspection confirms the alias is attached).
 - Production environment variables: previously configured (4 names: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`); values are not recorded here.
 - Preview environment variables: previously configured (2 names: `TEST_USER_PASSWORD`, `TEST_USERS_ALLOWED`); values are not recorded here.
 - Test accounts: 4 were seeded and sign-in verified in the prior deployment pass.
 - Map: Leaflet pin at `0.344596, 32.568965` with the venue popup.
 - WhatsApp float: https://wa.me/256774313967 on all routes.
-- Security headers: implemented and verified against the local production server: X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS.
-- `robots.txt` and `sitemap.xml`: locally verified as HTTP 200; sitemap contains all 8 public routes. Production robots output was built with the production site URL.
-- Open Graph and Twitter metadata: implemented with the existing 1080x1080 JPG; declared dimensions match the asset.
+- Security headers: all 5 verified on the live alias: X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS.
+- `robots.txt`: live HTTP 200; permits normal public crawling, blocks `/admin` and `/api`, and disallows GPTBot, CCBot, and Google-Extended.
+- `sitemap.xml`: live HTTP 200 and lists all 8 public routes.
+- Open Graph and Twitter metadata: live; 15 matching tags. The existing JPG is 1080x1080 and the declared dimensions match.
 - Owner images: 61 photos copied unchanged into category folders plus the TripAdvisor QR image; `docs/image-asset-map.md` records source and destination names. The original `Costa Rica Pic` folder was left intact.
 - Logo: automated cutout failed its gate (bottom corners differ from the sampled teal background; transparent area 69.77%, over the 65% limit). The original JPG remains in the header against the requested teal background.
-- Lighthouse: skipped because the Lighthouse CLI is not installed locally; the production alias was unreachable from this runner.
-- Regression gates: `npm ci` completed; unit tests 185/185; production build completed; responsive Playwright tests 14/14. Local production checks returned 200 for all 8 routes.
-- Remaining immediate action: retry `vercel --prod --force --yes` when the Vercel API is reachable, then verify the live alias, security headers, robots, sitemap, and all public routes.
+- Lighthouse: skipped because the Lighthouse CLI is not installed locally.
+- Regression gates: `npm ci` completed; unit tests 185/185; production build completed; responsive Playwright tests 14/14.
+- Live routes: all 8 return HTTP 200 with titles and brand content; no application-error strings. Homepage includes the logo, map coordinates, WhatsApp link, photo hero, and TripAdvisor QR. Direct checks for the hero, Luwombo photo, and TripAdvisor QR returned 200.
+- Vercel CLI's two manual `--prod` attempts returned `fetch failed`; the Git integration then deployed the pushed documentation commit automatically. No dashboard or protection changes were made.
 
 ### Remaining owner actions
 
