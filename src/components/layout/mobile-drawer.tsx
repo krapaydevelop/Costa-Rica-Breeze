@@ -14,9 +14,9 @@ export function MobileDrawer() {
         aria-label="Open menu"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="inline-flex items-center justify-center rounded p-2 text-surface-charcoal xl:hidden"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-gray-200 bg-white text-gray-900 shadow-sm transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold focus-visible:ring-offset-2 xl:hidden"
       >
-        <span aria-hidden="true" className="text-xl leading-none">☰</span>
+        <span aria-hidden="true" className="text-xl leading-none text-gray-900">☰</span>
       </button>
       <div
         role="dialog"
