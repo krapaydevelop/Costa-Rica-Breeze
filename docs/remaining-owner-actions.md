@@ -12,6 +12,8 @@ Status: PENDING owner input. No values or policy claims are inferred below.
 - **Facebook, X, and YouTube:** Supply the canonical profile URLs for each active account. Add confirmed URLs to `src/lib/social.ts`; the footer links and JSON-LD `sameAs` are derived from that configuration.
 - **Privacy policy:** Supply approved policy text, including data collected and purposes, retention periods, user rights, and the scope/contact responsibilities of the Data Protection Officer. Replace the visible `/privacy` placeholder only after review; no retention or DPO-scope claim is currently made.
 - **Open Graph image:** Supply an approved 1200x630 image, or approve a composed design using the Costa Rica Breeze logo and the tagline "Eat. Unwind. Celebrate." No OG composition is created from the logo alone.
+- **Terms page official domain:** Confirm whether costaricabreezeleisurehub.com is registered and DNS-pointed to Vercel. The Terms page names it as the official website; until confirmed, the live site remains costa-rica-breeze.vercel.app.
+- **Terms page management email:** Confirm that manager@costaricabreezeleisurehub.com is provisioned and receives mail, and whether it is the same contact as the DPO address infofizokratel@gmail.com or a separate address.
 
 ## Brand Assets
 
@@ -59,4 +61,3 @@ Status: PENDING owner input. No values or policy claims are inferred below.
 - Deploy Hook: in Vercel project settings, delete the hook whose Branch contains `.vercel.app/`, or change its Branch to `main`.
 - Node.js version: set the Vercel project version to 22.x.
 - Dedicated 1200x630 Open Graph image, transparent logo, approved privacy policy, TIN/menu/prices/social profile URLs, and verified venue photography remain owner supplied.
-- Custom domain `costaricabreezeleisurehub.com` remains blocked on the existing DNS state; this pass made no DNS or domain changes.
