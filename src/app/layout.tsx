@@ -5,6 +5,9 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { SiteHeader } from "@/components/layout/site-header";
 
 export const metadata: Metadata = {
+  authors: [{ name: "Amiine Faisal", url: "https://www.instagram.com/fizokratelity/" }],
+  creator: "Amiine Faisal",
+  publisher: "Amiine Faisal",
   title: "Costa Rica Breeze Leisure Restaurant & Bar",
   description:
     "Discover Costa Rica Breeze Leisure Restaurant & Bar, your destination for dining, drinks, entertainment and leisure in Makerere Kavule, Kampala.",

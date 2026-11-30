@@ -87,6 +87,17 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+        <p className="mx-auto mt-0 max-w-6xl px-6 pb-5 text-sm text-surface-ivory/70">
+          Designed &amp; Engineered by{" "}
+          <a
+            href="https://www.instagram.com/fizokratelity/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-surface-ivory/80 underline decoration-surface-ivory/40 underline-offset-4 hover:text-white"
+          >
+            Amiine Faisal
+          </a>
+        </p>
       </div>
     </footer>
   );

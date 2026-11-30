@@ -1,6 +1,7 @@
 {
   "name": "costa-rica-breeze",
   "version": "0.1.0",
+  "author": "Amiine Faisal (https://www.instagram.com/fizokratelity/)",
   "private": true,
   "engines": {
     "node": ">=22 <25"
