@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 import Image from "next/image";
 import { getGalleryImages } from "@/lib/content/gallery";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
-import { PLACEHOLDER_IMAGES } from "@/lib/images";
+import { OWNER_PHOTOS } from "@/lib/owner-photos";
 
 const FILTERS = [
   "All",
@@ -36,25 +36,21 @@ export default async function GalleryPage() {
       </div>
       {images.length === 0 ? (
         <section className="mt-8">
-          <h2 className="text-2xl font-semibold tracking-tight mb-4">Gallery (placeholder)</h2>
+          <h2 className="text-2xl font-semibold tracking-tight mb-4">Photos by experience</h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[PLACEHOLDER_IMAGES.gallery1, PLACEHOLDER_IMAGES.gallery2, PLACEHOLDER_IMAGES.gallery3].map(
-              (src, i) => (
-                <li key={i} className="rounded border border-surface-charcoal/10 overflow-hidden">
-                  <Image
-                    src={src}
-                    alt={`[placeholder] Gallery image ${i + 1}`}
-                    width={600}
-                    height={400}
-                    className="w-full h-auto object-cover"
-                  />
-                </li>
-              )
-            )}
+            {OWNER_PHOTOS.map((photo) => (
+              <li key={photo.src} className="overflow-hidden rounded-lg">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="h-full w-full rounded-lg object-cover"
+                />
+              </li>
+            ))}
           </ul>
-          <p className="mt-4 text-sm text-surface-charcoal/60">
-            Photographs coming soon. Call +256 774 313 967 to arrange a visit.
-          </p>
         </section>
       ) : (
         <GalleryGrid items={images} />

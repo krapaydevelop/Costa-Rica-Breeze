@@ -7,7 +7,8 @@ describe("seo sitemap", () => {
     const sm = sitemap();
     const urls = sm.map((s: any) => s.url);
     expect(urls.some((u) => u.includes("/admin"))).toBe(false);
-    expect(urls).toContain("https://costaricabreeze.com");
+    expect(urls).toContain("https://costa-rica-breeze.vercel.app");
+    expect(urls).toHaveLength(8);
   });
   it("robots disallows admin and api", () => {
     const orig = process.env.NEXT_PUBLIC_SITE_URL;

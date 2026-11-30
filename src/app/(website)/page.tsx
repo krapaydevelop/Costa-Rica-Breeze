@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { TikTokSection } from "@/components/homepage/tiktok-section";
 import { LocationSection } from "@/components/location/location-section";
-import { PLACEHOLDER_IMAGES } from "@/lib/images";
 import { tokens } from "@/lib/tokens";
+import { getOwnerPhoto, OWNER_PHOTOS } from "@/lib/owner-photos";
 
 type HomeExperience = {
   title: string;
@@ -19,49 +19,54 @@ const experiences: HomeExperience[] = [
     title: "Restaurant",
     category: "Dining",
     href: "/restaurant",
-    image: PLACEHOLDER_IMAGES.restaurant,
-    alt: "[placeholder] Restaurant dining room; venue photo pending",
+    image: getOwnerPhoto("restaurant")?.src,
+    alt: getOwnerPhoto("restaurant")?.alt,
     tone: tokens.colors.forest,
   },
   {
     title: "Bar & Nightclub",
     category: "After dark",
     href: "/bar-nightclub",
-    image: PLACEHOLDER_IMAGES.barNightclub,
-    alt: "[placeholder] Bar and nightclub scene; venue photo pending",
+    image: getOwnerPhoto("bar")?.src,
+    alt: getOwnerPhoto("bar")?.alt,
     tone: tokens.colors.charcoal,
   },
   {
     title: "Sauna & Steam",
     category: "Wellness",
     href: "/sauna-steam",
-    image: PLACEHOLDER_IMAGES.saunaSteam,
-    alt: "[placeholder] Sauna and steam room; venue photo pending",
+    image: getOwnerPhoto("sauna")?.src,
+    alt: getOwnerPhoto("sauna")?.alt,
     tone: tokens.colors.forest,
   },
   {
     title: "Salon & Barbershop",
     category: "Personal care",
     href: "/salon-barbershop",
-    image: PLACEHOLDER_IMAGES.salonBarbershop,
-    alt: "[placeholder] Salon and barbershop interior; venue photo pending",
+    image: getOwnerPhoto("salon")?.src,
+    alt: getOwnerPhoto("salon")?.alt,
     tone: tokens.colors.charcoal,
   },
   {
     title: "Car Wash",
     category: "On the move",
     href: "/car-wash",
-    image: PLACEHOLDER_IMAGES.carWash,
-    alt: "[placeholder] Car wash bay; venue photo pending",
+    image: getOwnerPhoto("carWash")?.src,
+    alt: getOwnerPhoto("carWash")?.alt,
     tone: tokens.colors.forest,
   },
   {
     title: "Events",
     category: "Gatherings",
     href: "/events",
+    image: getOwnerPhoto("events")?.src,
+    alt: getOwnerPhoto("events")?.alt,
     tone: tokens.colors.charcoal,
   },
 ];
+
+const heroPhoto = OWNER_PHOTOS.find((photo) => photo.source === "download (31).jpg");
+const tripAdvisorPhoto = OWNER_PHOTOS.find((photo) => photo.group === "trust");
 
 export default function HomePage() {
   return (
@@ -102,8 +107,8 @@ export default function HomePage() {
           </div>
           <figure className="relative min-h-[280px] overflow-hidden border border-white/20 md:min-h-[440px]">
             <Image
-              src={PLACEHOLDER_IMAGES.hero}
-              alt="[placeholder] Costa Rica Breeze venue exterior; venue photography pending"
+              src={heroPhoto?.src ?? "/images/bar-nightclub/bar-nightclub-vip-lights-kampala.jpg"}
+              alt={heroPhoto?.alt ?? "VIP nightclub lighting at Costa Rica Breeze Kampala"}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -187,7 +192,7 @@ export default function HomePage() {
                       />
                     )}
                     <figcaption className="absolute bottom-0 right-0 bg-brand-emerald px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-white">
-                      {experience.image ? "Venue photo pending" : "Event photo pending"}
+                      {experience.image ? experience.category : "Event photo pending"}
                     </figcaption>
                   </figure>
                   <div className="flex min-h-32 items-start justify-between gap-4 p-5">
@@ -215,6 +220,27 @@ export default function HomePage() {
 
       <TikTokSection />
       <LocationSection />
+      {tripAdvisorPhoto && (
+        <section className="bg-white py-12 sm:py-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-[1fr_auto]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-forest">TripAdvisor</p>
+              <h2 className="mt-3 text-3xl font-semibold text-brand-emerald">Share your experience</h2>
+              <p className="mt-3 max-w-2xl text-base leading-7 text-surface-charcoal/80">
+                Scan the review QR code to find Costa Rica Breeze on TripAdvisor.
+              </p>
+            </div>
+            <Image
+              src={tripAdvisorPhoto.src}
+              alt={tripAdvisorPhoto.alt}
+              width={tripAdvisorPhoto.width}
+              height={tripAdvisorPhoto.height}
+              sizes="(max-width: 768px) 50vw, 220px"
+              className="h-auto w-44 rounded-lg object-contain"
+            />
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -1,5 +1,5 @@
-import { PLACEHOLDER_IMAGES } from "@/lib/images";
 import type { DepartmentExperienceConfig } from "@/components/department-experience-page";
+import { getOwnerPhoto } from "@/lib/owner-photos";
 
 export const departmentPages = {
   restaurant: {
@@ -8,8 +8,8 @@ export const departmentPages = {
     title: "A table for every kind of day.",
     description:
       "Explore Ugandan and Continental cuisine at Costa Rica Breeze, with indoor and outdoor seating in Makerere Kavule. Our venue operates 24 hours.",
-    image: PLACEHOLDER_IMAGES.restaurant,
-    imageAlt: "[placeholder] Restaurant dining room; Costa Rica Breeze venue photo pending",
+    image: getOwnerPhoto("restaurant")?.src,
+    imageAlt: getOwnerPhoto("restaurant")?.alt,
     imageLabel: "Restaurant",
     detailHeading: "A relaxed place to dine",
     detail:
@@ -27,8 +27,8 @@ export const departmentPages = {
     title: "Make room for a night out.",
     description:
       "Meet up for drinks, live entertainment and sports screenings at Costa Rica Breeze in Makerere Kavule. The venue is open 24 hours.",
-    image: PLACEHOLDER_IMAGES.barNightclub,
-    imageAlt: "[placeholder] Bar and nightclub scene; Costa Rica Breeze venue photo pending",
+    image: getOwnerPhoto("bar")?.src,
+    imageAlt: getOwnerPhoto("bar")?.alt,
     imageLabel: "Bar & Nightclub",
     detailHeading: "Drinks, entertainment and sports",
     detail:
@@ -47,8 +47,8 @@ export const departmentPages = {
     title: "A pause in your day.",
     description:
       "Unwind with the Sauna & Steam experience at Costa Rica Breeze in Makerere Kavule. Contact us to confirm current availability.",
-    image: PLACEHOLDER_IMAGES.saunaSteam,
-    imageAlt: "[placeholder] Sauna and steam room; Costa Rica Breeze venue photo pending",
+    image: getOwnerPhoto("sauna")?.src,
+    imageAlt: getOwnerPhoto("sauna")?.alt,
     imageLabel: "Sauna & Steam",
     detailHeading: "Make time to unwind",
     detail:
@@ -67,8 +67,8 @@ export const departmentPages = {
     title: "Time for a freshen-up.",
     description:
       "Salon and barbershop services are available at Costa Rica Breeze in Makerere Kavule. Contact us to confirm what is currently offered.",
-    image: PLACEHOLDER_IMAGES.salonBarbershop,
-    imageAlt: "[placeholder] Salon and barbershop interior; Costa Rica Breeze venue photo pending",
+    image: getOwnerPhoto("salon")?.src,
+    imageAlt: getOwnerPhoto("salon")?.alt,
     imageLabel: "Salon & Barbershop",
     detailHeading: "Personal care at the venue",
     detail:
@@ -87,8 +87,8 @@ export const departmentPages = {
     title: "A cleaner stop along your route.",
     description:
       "Visit the Car Wash at Costa Rica Breeze on Bombo Road in Makerere Kavule. Contact us to check current availability.",
-    image: PLACEHOLDER_IMAGES.carWash,
-    imageAlt: "[placeholder] Car wash bay; Costa Rica Breeze venue photo pending",
+    image: getOwnerPhoto("carWash")?.src,
+    imageAlt: getOwnerPhoto("carWash")?.alt,
     imageLabel: "Car Wash",
     detailHeading: "A convenient stop on Bombo Road",
     detail:
@@ -107,6 +107,8 @@ export const departmentPages = {
     title: "Bring your gathering to Costa Rica Breeze.",
     description:
       "Contact our team about event and venue enquiries in Makerere Kavule. Dates, availability and event details are confirmed directly.",
+    image: getOwnerPhoto("events")?.src,
+    imageAlt: getOwnerPhoto("events")?.alt,
     imageLabel: "Events",
     detailHeading: "A venue for your enquiry",
     detail:

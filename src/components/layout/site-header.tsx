@@ -18,16 +18,16 @@ const nav = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-white shadow" style={{ color: tokens.colors.charcoal }}>
+    <header className="sticky top-0 z-40 bg-[#033337] shadow" style={{ color: "white" }}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="shrink-0" aria-label="Costa Rica Breeze home">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Costa Rica Breeze — Home">
           <Image
             src="/images/brand/costa-rica-breeze-logo.jpg"
-            alt="Costa Rica Breeze - Leisure Restaurant & Bar"
+            alt="Costa Rica Breeze"
             width={1080}
             height={1080}
             priority
-            className="h-11 w-11 object-contain"
+            className="h-8 w-auto object-contain md:h-10"
           />
         </Link>
         <nav className="hidden gap-4 xl:flex">
@@ -41,7 +41,7 @@ export function SiteHeader() {
           <Link href="/contact" className="rounded px-3 py-2 text-sm text-white" style={{ backgroundColor: tokens.colors.gold }}>
             Book Now
           </Link>
-          <a href="tel:+256774313967" className="hidden rounded px-3 py-2 text-sm sm:inline-flex" style={{ color: tokens.colors.forest }}>
+          <a href="tel:+256774313967" className="hidden rounded px-3 py-2 text-sm text-white sm:inline-flex">
             Call
           </a>
         </div>

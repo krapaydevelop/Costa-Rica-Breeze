@@ -1,16 +1,17 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "https://costaricabreeze.com";
+const BASE = "https://costa-rica-breeze.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
-    "", "/restaurant", "/bar-nightclub", "/sauna-steam", "/salon-barbershop",
-    "/car-wash", "/events", "/gallery", "/about", "/contact", "/privacy", "/terms",
+    "", "/privacy", "/restaurant", "/events", "/bar-nightclub",
+    "/car-wash", "/salon-barbershop", "/sauna-steam",
   ];
+  const now = new Date();
   return staticRoutes.map((route) => ({
     url: `${BASE}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1 : 0.8,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: route === "" ? 1.0 : 0.7,
   }));
 }

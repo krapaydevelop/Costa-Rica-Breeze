@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getTelLink, getWhatsAppLink, type Department } from "@/lib/whatsapp";
 import { tokens } from "@/lib/tokens";
+import { OwnerPhotoGallery } from "@/components/owner-photo-gallery";
 
 export type DepartmentExperienceConfig = {
   department: Department;
@@ -94,7 +95,9 @@ export function DepartmentExperiencePage({
             )}
             <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white sm:px-6">
               <span>{experience.imageLabel}</span>
-              <span className="bg-brand-emerald px-3 py-2">Venue photo pending</span>
+              {experience.imageAlt?.startsWith("[placeholder]") && (
+                <span className="bg-brand-emerald px-3 py-2">Venue photo pending</span>
+              )}
             </figcaption>
           </figure>
         </div>
@@ -128,6 +131,13 @@ export function DepartmentExperiencePage({
           </p>
         </aside>
       </section>
+
+      {experience.department === "Restaurant" && <OwnerPhotoGallery group="restaurant" excludeSrc={experience.image} />}
+      {experience.department === "Bar & Nightclub" && <OwnerPhotoGallery group="bar" excludeSrc={experience.image} />}
+      {experience.department === "Sauna & Steam" && <OwnerPhotoGallery group="sauna" excludeSrc={experience.image} />}
+      {experience.department === "Salon & Barbershop" && <OwnerPhotoGallery group="salon" excludeSrc={experience.image} />}
+      {experience.department === "Car Wash" && <OwnerPhotoGallery group="carWash" excludeSrc={experience.image} />}
+      {experience.department === "Events" && <OwnerPhotoGallery group="events" excludeSrc={experience.image} />}
 
       <section className="border-t border-surface-charcoal/10 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-12">

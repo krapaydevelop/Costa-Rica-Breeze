@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { NAV_LINKS } from "@/lib/nav-links";
 
@@ -21,14 +22,20 @@ export function MobileDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
-        className={`fixed inset-y-0 right-0 z-50 w-72 transform bg-brand-emerald text-surface-ivory shadow-xl transition-transform duration-200 ease-out xl:hidden ${
+        className={`fixed inset-y-0 right-0 z-50 w-72 transform bg-[#033337] text-surface-ivory shadow-xl transition-transform duration-200 ease-out xl:hidden ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex items-center justify-between px-6 py-4">
-          <span className="text-lg font-semibold tracking-tight">
-            Costa Rica Breeze
-          </span>
+          <Link href="/" aria-label="Costa Rica Breeze — Home" className="flex items-center gap-2">
+            <Image
+              src="/images/brand/costa-rica-breeze-logo.jpg"
+              alt="Costa Rica Breeze"
+              width={1080}
+              height={1080}
+              className="h-8 w-auto md:h-10"
+            />
+          </Link>
           <button
             type="button"
             aria-label="Close menu"
