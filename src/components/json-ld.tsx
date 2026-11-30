@@ -11,11 +11,17 @@ export function JsonLd() {
     logo,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Makerere Kavule, Bombo Road, next to Tosha Petrol Station",
+      streetAddress:
+        "Makerere Kavule, After Bombo Road Roundabout, Next to Tosha Petrol Station",
       addressLocality: "Kampala",
       addressCountry: "UG",
     },
     telephone: "+256774313967",
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 0.344596,
+      longitude: 32.568965,
+    },
     openingHoursSpecification: [
       { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" },
     ],

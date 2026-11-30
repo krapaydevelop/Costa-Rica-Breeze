@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TikTokSection } from "@/components/homepage/tiktok-section";
+import { LocationSection } from "@/components/location/location-section";
 import { PLACEHOLDER_IMAGES } from "@/lib/images";
 import { tokens } from "@/lib/tokens";
 
@@ -213,6 +214,7 @@ export default function HomePage() {
       </section>
 
       <TikTokSection />
+      <LocationSection />
     </main>
   );
 }

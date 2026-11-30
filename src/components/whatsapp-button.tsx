@@ -3,7 +3,7 @@
 export function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/256774313967?text=Hello%20Costa%20Rica%20Breeze"
+      href="https://wa.me/256774313967"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Costa Rica Breeze on WhatsApp"
