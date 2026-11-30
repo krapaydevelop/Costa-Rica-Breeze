@@ -1,35 +1,218 @@
-import { getSiteSettings } from "@/lib/site-settings";
-import { Hero } from "@/components/homepage/hero";
-import { Intro } from "@/components/homepage/intro";
-import { ExperiencesGrid } from "@/components/homepage/experiences-grid";
-import { RestaurantHighlights } from "@/components/homepage/restaurant-highlights";
-import { BarEntertainment } from "@/components/homepage/bar-entertainment";
-import { LeisureWellness } from "@/components/homepage/leisure-wellness";
-import { UpcomingEvents } from "@/components/homepage/upcoming-events";
-import { GalleryPreview } from "@/components/homepage/gallery-preview";
-import { Location } from "@/components/homepage/location";
-import { ContactCta } from "@/components/homepage/contact-cta";
+import Image from "next/image";
+import Link from "next/link";
+import { TikTokSection } from "@/components/homepage/tiktok-section";
+import { PLACEHOLDER_IMAGES } from "@/lib/images";
+import { tokens } from "@/lib/tokens";
 
-export const revalidate = 0;
+type HomeExperience = {
+  title: string;
+  category: string;
+  href: string;
+  image?: string;
+  alt?: string;
+  tone: string;
+};
 
-export default async function HomePage() {
-  const settings = await getSiteSettings();
+const experiences: HomeExperience[] = [
+  {
+    title: "Restaurant",
+    category: "Dining",
+    href: "/restaurant",
+    image: PLACEHOLDER_IMAGES.restaurant,
+    alt: "[placeholder] Restaurant dining room; venue photo pending",
+    tone: tokens.colors.forest,
+  },
+  {
+    title: "Bar & Nightclub",
+    category: "After dark",
+    href: "/bar-nightclub",
+    image: PLACEHOLDER_IMAGES.barNightclub,
+    alt: "[placeholder] Bar and nightclub scene; venue photo pending",
+    tone: tokens.colors.charcoal,
+  },
+  {
+    title: "Sauna & Steam",
+    category: "Wellness",
+    href: "/sauna-steam",
+    image: PLACEHOLDER_IMAGES.saunaSteam,
+    alt: "[placeholder] Sauna and steam room; venue photo pending",
+    tone: tokens.colors.forest,
+  },
+  {
+    title: "Salon & Barbershop",
+    category: "Personal care",
+    href: "/salon-barbershop",
+    image: PLACEHOLDER_IMAGES.salonBarbershop,
+    alt: "[placeholder] Salon and barbershop interior; venue photo pending",
+    tone: tokens.colors.charcoal,
+  },
+  {
+    title: "Car Wash",
+    category: "On the move",
+    href: "/car-wash",
+    image: PLACEHOLDER_IMAGES.carWash,
+    alt: "[placeholder] Car wash bay; venue photo pending",
+    tone: tokens.colors.forest,
+  },
+  {
+    title: "Events",
+    category: "Gatherings",
+    href: "/events",
+    tone: tokens.colors.charcoal,
+  },
+];
+
+export default function HomePage() {
   return (
-    <main>
-      <Hero heading={settings.hero_heading} description={settings.hero_description} />
-      <Intro
-        brandName={settings.display_name}
-        description={settings.description}
-        address={settings.address}
-      />
-      <ExperiencesGrid />
-      <RestaurantHighlights />
-      <BarEntertainment />
-      <LeisureWellness />
-      <UpcomingEvents />
-      <GalleryPreview />
-      <Location address={settings.address} />
-      <ContactCta phone={settings.phone} />
+    <main className="overflow-hidden">
+      <section
+        className="text-surface-ivory"
+        style={{ backgroundColor: tokens.colors.forest, color: tokens.colors.ivory }}
+      >
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-2 md:items-center md:gap-14 md:py-20">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold">
+              Makerere Kavule / Bombo Road
+            </p>
+            <h1 className="mt-5 max-w-2xl text-5xl font-semibold leading-[1.02] sm:text-6xl">
+              EAT. UNWIND. CELEBRATE.
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-7 text-surface-ivory/85 sm:text-lg">
+              A 24-hour place for good food, leisure and time together in Kampala.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href={{ pathname: "/", hash: "experiences" }}
+                className="inline-flex min-h-12 items-center justify-center bg-accent-gold px-5 py-3 text-sm font-bold text-brand-emerald hover:bg-accent-amber"
+              >
+                EXPLORE OUR EXPERIENCES
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex min-h-12 items-center justify-center border px-5 py-3 text-sm font-semibold text-surface-ivory hover:bg-white/10"
+                style={{ borderColor: tokens.colors.ivory }}
+              >
+                MAKE A RESERVATION
+              </Link>
+            </div>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-accent-gold">
+              Open 24 hours / every day
+            </p>
+          </div>
+          <figure className="relative min-h-[280px] overflow-hidden border border-white/20 md:min-h-[440px]">
+            <Image
+              src={PLACEHOLDER_IMAGES.hero}
+              alt="[placeholder] Costa Rica Breeze venue exterior; venue photography pending"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div
+              className="absolute inset-0"
+              style={{ backgroundColor: `${tokens.colors.forest}33` }}
+            />
+            <figcaption className="absolute bottom-0 left-0 bg-brand-emerald px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white">
+              Venue photograph pending
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-5 px-5 py-12 sm:px-8 md:grid-cols-[0.7fr_1.3fr] md:items-end md:py-16">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-forest">
+            Welcome to Costa Rica Breeze
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold leading-tight text-brand-emerald">
+            Kampala, with room for every kind of visit.
+          </h2>
+        </div>
+        <p className="max-w-3xl text-base leading-7 text-surface-charcoal/80">
+          Find us in Makerere Kavule on Bombo Road, next to Tosha Petrol Station. We
+          are open 24 hours, with Ugandan and Continental cuisine, indoor and outdoor
+          seating, live entertainment and sports screenings.
+        </p>
+      </section>
+
+      <section id="experiences" className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-forest">
+                Six ways to spend your time
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold text-brand-emerald">
+                Explore our experiences
+              </h2>
+            </div>
+            <Link
+              href="/contact"
+              className="text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4"
+            >
+              Plan your visit
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {experiences.map((experience, index) => (
+              <article key={experience.href} className="min-w-0 border border-surface-charcoal/10">
+                <Link href={experience.href} className="group block h-full">
+                  <figure className="relative aspect-[4/3] overflow-hidden">
+                    {experience.image ? (
+                      <Image
+                        src={experience.image}
+                        alt={experience.alt ?? `[placeholder] ${experience.title} photo pending`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div
+                        role="img"
+                        aria-label="Costa Rica Breeze events artwork placeholder; event photography pending"
+                        className="flex h-full flex-col justify-between p-5 text-surface-ivory"
+                        style={{ backgroundColor: experience.tone }}
+                      >
+                        <span className="text-xs font-semibold uppercase tracking-[0.2em]">
+                          Costa Rica Breeze
+                        </span>
+                        <span className="text-4xl font-semibold uppercase">Events</span>
+                      </div>
+                    )}
+                    {experience.image && (
+                      <div
+                        className="absolute inset-0"
+                        style={{ backgroundColor: `${experience.tone}22` }}
+                      />
+                    )}
+                    <figcaption className="absolute bottom-0 right-0 bg-brand-emerald px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-white">
+                      {experience.image ? "Venue photo pending" : "Event photo pending"}
+                    </figcaption>
+                  </figure>
+                  <div className="flex min-h-32 items-start justify-between gap-4 p-5">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-forest">
+                        {experience.category}
+                      </p>
+                      <h3 className="mt-2 text-xl font-semibold text-surface-charcoal">
+                        {experience.title}
+                      </h3>
+                    </div>
+                    <span
+                      className="pt-1 text-sm font-bold"
+                      style={{ color: index % 2 === 0 ? tokens.colors.gold : tokens.colors.forest }}
+                    >
+                      0{index + 1}
+                    </span>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <TikTokSection />
     </main>
   );
 }

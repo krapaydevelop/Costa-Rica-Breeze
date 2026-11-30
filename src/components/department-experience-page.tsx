@@ -1,0 +1,152 @@
+import Image from "next/image";
+import Link from "next/link";
+import { getTelLink, getWhatsAppLink, type Department } from "@/lib/whatsapp";
+import { tokens } from "@/lib/tokens";
+
+export type DepartmentExperienceConfig = {
+  department: Department;
+  eyebrow: string;
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  imageLabel: string;
+  detailHeading: string;
+  detail: string;
+  pendingLabel: string;
+  pendingCopy: string;
+  related: { label: string; href: string }[];
+};
+
+export function DepartmentExperiencePage({
+  experience,
+  colors,
+}: {
+  experience: DepartmentExperienceConfig;
+  colors: typeof tokens.colors;
+}) {
+  return (
+    <main className="overflow-hidden">
+      <section
+        className="text-surface-ivory"
+        style={{ backgroundColor: colors.forest, color: colors.ivory }}
+      >
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-2 md:items-center md:gap-12 md:py-20">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-gold">
+              {experience.eyebrow}
+            </p>
+            <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-tight sm:text-5xl">
+              {experience.title}
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-7 text-surface-ivory/85 sm:text-lg">
+              {experience.description}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={getWhatsAppLink(experience.department)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center bg-accent-gold px-5 py-3 text-sm font-semibold text-brand-emerald hover:bg-accent-amber"
+              >
+                WhatsApp about {experience.department}
+              </a>
+              <a
+                href={getTelLink()}
+                className="inline-flex min-h-12 items-center justify-center border px-5 py-3 text-sm font-semibold hover:bg-white/10"
+                style={{ borderColor: colors.ivory, color: colors.ivory }}
+              >
+                Call +256 774 313 967
+              </a>
+            </div>
+          </div>
+
+          <figure className="relative min-h-[280px] overflow-hidden border border-white/20 md:min-h-[420px]">
+            {experience.image ? (
+              <Image
+                src={experience.image}
+                alt={experience.imageAlt ?? `[placeholder] ${experience.department} venue photograph`}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={`${experience.department} branded artwork placeholder; venue photography pending`}
+                className="flex min-h-[280px] flex-col justify-between p-6 md:min-h-[420px] md:p-8"
+                style={{ backgroundColor: colors.charcoal, color: colors.ivory }}
+              >
+                <span className="text-sm font-semibold uppercase tracking-[0.2em]">
+                  Costa Rica Breeze
+                </span>
+                <span className="text-5xl font-semibold uppercase sm:text-6xl">
+                  {experience.department}
+                </span>
+              </div>
+            )}
+            {experience.image && (
+              <div
+                className="absolute inset-0"
+                style={{ backgroundColor: `${colors.forest}33` }}
+              />
+            )}
+            <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white sm:px-6">
+              <span>{experience.imageLabel}</span>
+              <span className="bg-brand-emerald px-3 py-2">Venue photo pending</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.1fr_0.9fr] md:gap-16 md:py-16">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-forest">
+            Costa Rica Breeze / Makerere Kavule
+          </p>
+          <h2 className="mt-3 text-2xl font-semibold text-brand-emerald sm:text-3xl">
+            {experience.detailHeading}
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-surface-charcoal/80">
+            {experience.detail}
+          </p>
+        </div>
+        <aside
+          className="border-l-4 bg-white p-5 sm:p-6"
+          style={{ borderColor: colors.gold }}
+          aria-labelledby="owner-pending-heading"
+        >
+          <p
+            id="owner-pending-heading"
+            className="text-xs font-bold uppercase tracking-[0.16em] text-brand-emerald"
+          >
+            {experience.pendingLabel}
+          </p>
+          <p className="mt-3 text-sm leading-6 text-surface-charcoal/80" data-owner-pending="true">
+            <strong>Owner update pending:</strong> {experience.pendingCopy}
+          </p>
+        </aside>
+      </section>
+
+      <section className="border-t border-surface-charcoal/10 bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-12">
+          <h2 className="text-xl font-semibold text-brand-emerald sm:text-2xl">
+            Explore more at Costa Rica Breeze
+          </h2>
+          <nav aria-label="Related experiences" className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+            {experience.related.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="font-medium text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4 hover:text-brand-forest"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+    </main>
+  );
+}
