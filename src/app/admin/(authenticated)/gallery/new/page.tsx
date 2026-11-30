@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createGalleryImage } from "../actions";
 import Link from "next/link";

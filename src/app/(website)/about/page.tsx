@@ -1,5 +1,6 @@
 import { getSiteSettings } from "@/lib/site-settings";
 import Link from "next/link";
+import { DpoLink } from "@/components/dpo-link";
 
 export default async function AboutPage() {
   const settings = await getSiteSettings();
@@ -26,7 +27,7 @@ export default async function AboutPage() {
           {departments.map((d) => (
             <li key={d.href}>
               <Link href={d.href} className="text-brand-emerald hover:text-brand-forest">
-                {d.name} →
+                {d.name}
               </Link>
             </li>
           ))}
@@ -36,6 +37,7 @@ export default async function AboutPage() {
         <h2 className="text-2xl font-semibold tracking-tight">Visit us</h2>
         <p className="mt-4">{settings.address}</p>
         <p className="mt-2">Phone: {settings.phone}</p>
+        <p className="mt-4"><DpoLink /></p>
       </section>
     </main>
   );

@@ -1,3 +1,5 @@
+import { assignBooking } from "@/app/admin/(authenticated)/bookings/actions";
+
 export function AssigneeSelect({
   bookingId,
   assignedTo,
@@ -8,7 +10,7 @@ export function AssigneeSelect({
   staffList: { id: string; name: string }[];
 }) {
   return (
-    <form action="/admin/bookings" className="flex gap-2 items-center">
+    <form action={assignBooking} className="flex gap-2 items-center">
       <input type="hidden" name="id" value={bookingId} />
       <select name="assigned_to" defaultValue={assignedTo ?? ""} className="border rounded px-2 py-1 text-sm">
         <option value="">Unassigned</option>

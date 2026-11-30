@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { createEvent } from "../actions";
 import Link from "next/link";
 

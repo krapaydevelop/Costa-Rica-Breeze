@@ -1,15 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import {
+  assertSupabaseConfigured,
   getSupabaseUrl,
   getSupabaseAnonKey,
-  isSupabaseConfigured,
 } from "@/lib/env";
 
 export function createServerSupabaseClient() {
-  if (!isSupabaseConfigured()) {
-    throw new Error("Supabase not configured");
-  }
+  assertSupabaseConfigured("server");
   const cookieStore = cookies();
   return createServerClient(getSupabaseUrl(), getSupabaseAnonKey(), {
     cookies: {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NAV_LINKS } from "@/lib/nav-links";
 import { getTelLink, getWhatsAppLink } from "@/lib/whatsapp";
+import { activeSocialLinks } from "@/lib/social";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -64,6 +65,13 @@ export function SiteFooter() {
                 WhatsApp us
               </a>
             </li>
+            {activeSocialLinks().map((s) => (
+              <li key={s.platform}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-accent-gold">
+                  {s.platform}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

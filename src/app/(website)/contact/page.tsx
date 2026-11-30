@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 import { ContactForm } from "@/components/contact/contact-form";
 import { getFaqs } from "@/lib/content/faqs";
 import { FaqList } from "@/components/faqs/faq-list";
+import { DpoLink } from "@/components/dpo-link";
 
 export default async function ContactPage() {
   const faqs = await getFaqs();
@@ -21,6 +22,7 @@ export default async function ContactPage() {
           <FaqList items={faqs} />
         </section>
       )}
+      <p className="mt-4"><DpoLink /></p>
     </main>
   );
 }

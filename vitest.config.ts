@@ -13,7 +13,8 @@ export default defineConfig({
     environment: "node",
     globalSetup: "./tests/global-setup.ts",
     pool: "forks",
-    singleFork: true,
+    maxWorkers: 1,
+    minWorkers: 1,
     include: ["tests/unit/**/*.test.ts", "tests/rls/**/*.test.ts"],
   },
 });

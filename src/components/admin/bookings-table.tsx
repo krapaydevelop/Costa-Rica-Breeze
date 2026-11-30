@@ -39,7 +39,9 @@ export function BookingsTable({ rows }: { rows: Booking[] }) {
       <tbody>
         {rows.map((b) => (
           <tr key={b.id} className="border-b hover:bg-gray-50">
-            <td className="py-2 px-3 font-mono text-xs">{b.reference_number}</td>
+            <td className="py-2 px-3 font-mono text-xs">
+              <a href={`/admin/bookings/${b.id}`} className="text-blue-600 hover:underline">{b.reference_number}</a>
+            </td>
             <td className="py-2 px-3">{b.customer_name}</td>
             <td className="py-2 px-3">{b.department_id ?? "—"}</td>
             <td className="py-2 px-3">{b.booking_type ?? "—"}</td>

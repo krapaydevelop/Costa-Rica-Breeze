@@ -1,6 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getSupabaseUrl, getSupabaseAnonKey } from "@/lib/env";
+import {
+  assertSupabaseConfigured,
+  getSupabaseUrl,
+  getSupabaseAnonKey,
+} from "@/lib/env";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -12,6 +16,9 @@ export async function middleware(request: NextRequest) {
   }
   if (!pathname.startsWith("/admin")) return NextResponse.next();
 
+  // Session refresh needs a Supabase client; guard first so a missing env
+  // throws the named error before any client is built.
+  assertSupabaseConfigured("middleware");
   const response = NextResponse.next();
   const supabase = createServerClient(getSupabaseUrl(), getSupabaseAnonKey(), {
     cookies: {

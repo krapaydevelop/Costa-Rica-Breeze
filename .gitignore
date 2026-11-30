@@ -41,3 +41,8 @@ next-env.d.ts
 
 supabase/.temp/
 
+.env*
+
+# generated test/report artifacts
+playwright-report/
+test-results/
