@@ -43,6 +43,19 @@ supabase/.temp/
 
 .env*
 
+# Local deployment secrets (never commit)
+.secrets.production.env
+.secrets.preview.env
+
 # generated test/report artifacts
 playwright-report/
 test-results/
+
+# Local-only deployment and agent scratch files
+.github/prompts/reconcile-vercel-production.prompt.md
+.useclient.txt
+.vd.err
+.vd.json
+.vercel-deployments.json
+.vercel-inspect-64gf.json
+.vercel-inspect-64gf2.json
