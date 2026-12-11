@@ -227,8 +227,16 @@ export default function HomePage() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-forest">TripAdvisor</p>
               <h2 className="mt-3 text-3xl font-semibold text-brand-emerald">Share your experience</h2>
               <p className="mt-3 max-w-2xl text-base leading-7 text-surface-charcoal/80">
-                Scan the review QR code to find Costa Rica Breeze on TripAdvisor.
+                Scan the review QR code or open TripAdvisor to share your experience.
               </p>
+              <a
+                href="https://www.tripadvisor.com/Restaurant_Review-g293841-d34681960-Reviews-Costa_Rica_Breeze_Leisure_Restaurant_Bar-Kampala_Central_Region.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 items-center rounded bg-brand-emerald px-5 py-3 text-sm font-semibold text-white hover:bg-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold focus-visible:ring-offset-2"
+              >
+                Write a review on TripAdvisor
+              </a>
             </div>
             <Image
               src={tripAdvisorPhoto.src}
