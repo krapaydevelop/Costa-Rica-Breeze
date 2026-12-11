@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   description:
     "Discover Costa Rica Breeze Leisure Restaurant & Bar, your destination for dining, drinks, entertainment and leisure in Makerere Kavule, Kampala.",
   metadataBase: new URL("https://costa-rica-breeze.vercel.app"),
+  verification: {
+    google: "wmYiK5BuwAv0k87_aNhGMKtkuJ7v5uvJLVg1H-esTHY",
+  },
   openGraph: {
     title: "Costa Rica Breeze Leisure Restaurant & Bar",
     description: "Restaurant, bar, sauna, salon, car wash and events in Makerere Kavule, Kampala.",
