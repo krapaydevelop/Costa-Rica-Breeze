@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://costa-rica-breeze.vercel.app"),
   verification: {
     google: "wmYiK5BuwAv0k87_aNhGMKtkuJ7v5uvJLVg1H-esTHY",
+    other: {
+      "msvalidate.01": "4F4809BCF9329104820B894A42C8DB35",
+    },
   },
   openGraph: {
     title: "Costa Rica Breeze Leisure Restaurant & Bar",
