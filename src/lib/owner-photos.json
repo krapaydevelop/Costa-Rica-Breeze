@@ -580,5 +580,74 @@
     "height": 1600,
     "bytes": 65134,
     "source": "TripAdvisor-Write-A-Review-www.tripadvisor.com_UserReviewEdit-d34681960_m=68676.png"
+  },
+  {
+    "group": "bar",
+    "src": "/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.webp",
+    "alt": "Warmly lit bar counter and guest seating at Costa Rica Breeze Leisure Restaurant & Bar in Makerere Kavule, Kampala",
+    "width": 1280,
+    "height": 960,
+    "source": "70046.jpg",
+    "bytes": 258192,
+    "section": "Bar counter",
+    "caption": "Bar counter and seating at Costa Rica Breeze in Makerere Kavule."
+  },
+  {
+    "group": "bar",
+    "src": "/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.webp",
+    "alt": "Warm illuminated bar shelves, counter and seating at Costa Rica Breeze in Makerere Kavule, Kampala",
+    "width": 1280,
+    "height": 960,
+    "source": "70048.jpg",
+    "bytes": 236424,
+    "section": "Bar counter",
+    "caption": "A warm view of the bar counter and seating."
+  },
+  {
+    "group": "bar",
+    "src": "/images/bar-nightclub/costa-rica-breeze-bar-counter-blue-accent-makerere.webp",
+    "alt": "Bar counter with blue accent lighting at Costa Rica Breeze in Makerere Kavule, Kampala",
+    "width": 1280,
+    "height": 960,
+    "source": "70050.jpg",
+    "bytes": 270586,
+    "section": "Bar counter",
+    "caption": "Bar counter with blue accent lighting at Costa Rica Breeze."
+  },
+  {
+    "group": "sauna",
+    "src": "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.webp",
+    "alt": "Sauna and steam promotional poster for Costa Rica Breeze in Makerere Kavule, Kampala",
+    "width": 957,
+    "height": 1280,
+    "source": "68543.jpg",
+    "bytes": 320626,
+    "section": "Sauna and steam poster",
+    "caption": "Sauna and steam offer poster. Contact the venue to confirm current details.",
+    "fit": "contain"
+  },
+  {
+    "group": "events",
+    "src": "/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.webp",
+    "alt": "Live-music poster featuring Bizzy Band and DJ Beats at Costa Rica Breeze in Kampala",
+    "width": 1109,
+    "height": 1419,
+    "source": "70500.png",
+    "bytes": 423654,
+    "section": "Live music poster",
+    "caption": "Bizzy Band and DJ Beats poster. Contact the venue to confirm upcoming listings.",
+    "fit": "contain"
+  },
+  {
+    "group": "events",
+    "src": "/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.webp",
+    "alt": "Saturday live-band poster for Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala",
+    "width": 1055,
+    "height": 1491,
+    "source": "70504.png",
+    "bytes": 418468,
+    "section": "Live music poster",
+    "caption": "Saturday live-band poster. Contact the venue to confirm the current lineup.",
+    "fit": "contain"
   }
 ]

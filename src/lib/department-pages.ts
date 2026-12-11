@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { DepartmentExperienceConfig } from "@/components/department-experience-page";
 import { getOwnerPhoto } from "@/lib/owner-photos";
 
@@ -27,9 +28,10 @@ export const departmentPages = {
     title: "Make room for a night out.",
     description:
       "Meet up for drinks, live entertainment and sports screenings at Costa Rica Breeze in Makerere Kavule. The venue is open 24 hours.",
-    image: getOwnerPhoto("bar")?.src,
-    imageAlt: getOwnerPhoto("bar")?.alt,
-    imageLabel: "Bar & Nightclub",
+    image: "/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.webp",
+    imageAlt:
+      "Warmly lit bar counter, illuminated bottle shelves and guest seating at Costa Rica Breeze in Makerere Kavule, Kampala",
+    imageLabel: "Warmly lit bar counter",
     detailHeading: "Drinks, entertainment and sports",
     detail:
       "Costa Rica Breeze brings bar service together with live entertainment and sports screenings. Contact us for current information.",
@@ -121,3 +123,50 @@ export const departmentPages = {
     ],
   },
 } satisfies Record<string, DepartmentExperienceConfig>;
+
+const departmentRoutes = {
+  restaurant: "restaurant",
+  barNightclub: "bar-nightclub",
+  saunaSteam: "sauna-steam",
+  salonBarbershop: "salon-barbershop",
+  carWash: "car-wash",
+  events: "events",
+} as const;
+
+const departmentTitles = {
+  restaurant: "Restaurant in Makerere Kavule, Kampala | Costa Rica Breeze",
+  barNightclub: "Bar & Nightclub in Makerere Kavule, Kampala | Costa Rica Breeze",
+  saunaSteam: "Sauna & Steam in Makerere Kavule, Kampala | Costa Rica Breeze",
+  salonBarbershop: "Salon & Barbershop in Makerere Kavule, Kampala | Costa Rica Breeze",
+  carWash: "Car Wash on Bombo Road, Kampala | Costa Rica Breeze",
+  events: "Events Venue in Makerere Kavule, Kampala | Costa Rica Breeze",
+} as const;
+
+export function getDepartmentMetadata(
+  key: keyof typeof departmentPages
+): Metadata {
+  const experience = departmentPages[key];
+  const route = `/${departmentRoutes[key]}`;
+  const title = departmentTitles[key];
+
+  return {
+    title,
+    description: experience.description,
+    alternates: { canonical: route },
+    openGraph: {
+      title,
+      description: experience.description,
+      url: route,
+      ...(experience.image
+        ? {
+            images: [
+              {
+                url: experience.image,
+                alt: experience.imageAlt ?? experience.department,
+              },
+            ],
+          }
+        : {}),
+    },
+  };
+}

@@ -41,14 +41,25 @@ export function OwnerPhotoGallery({
             <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {sectionPhotos.map((photo) => (
                 <li key={photo.src} className="overflow-hidden rounded-lg">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="h-full w-full rounded-lg object-cover"
-                  />
+                  <figure className="flex h-full flex-col">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className={
+                        photo.fit === "contain"
+                          ? "h-auto max-h-[540px] w-full rounded-lg bg-surface-ivory object-contain"
+                          : "h-full w-full rounded-lg object-cover"
+                      }
+                    />
+                    {photo.caption && (
+                      <figcaption className="px-3 py-3 text-sm leading-5 text-surface-charcoal/80">
+                        {photo.caption}
+                      </figcaption>
+                    )}
+                  </figure>
                 </li>
               ))}
             </ul>

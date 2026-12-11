@@ -41,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en-UG">
       <body className="bg-surface-ivory text-surface-charcoal antialiased">
         <JsonLd />
         <SiteHeader />

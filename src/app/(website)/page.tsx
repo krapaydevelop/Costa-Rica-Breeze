@@ -1,9 +1,37 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { TikTokSection } from "@/components/homepage/tiktok-section";
 import { LocationSection } from "@/components/location/location-section";
 import { tokens } from "@/lib/tokens";
-import { getOwnerPhoto, OWNER_PHOTOS } from "@/lib/owner-photos";
+import {
+  getOwnerPhoto,
+  getOwnerPhotoBySource,
+  OWNER_PHOTOS,
+} from "@/lib/owner-photos";
+
+const homeTitle = "Restaurant & Bar in Makerere Kavule, Kampala | Costa Rica Breeze";
+const homeDescription =
+  "Visit Costa Rica Breeze Leisure Restaurant & Bar in Makerere Kavule, Kampala. Explore Ugandan and Continental dining, a bar, sauna and steam, salon, car wash, and event enquiries on Bombo Road.";
+
+export const metadata: Metadata = {
+  title: homeTitle,
+  description: homeDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: "/",
+    images: [
+      {
+        url: "/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.webp",
+        width: 1280,
+        height: 960,
+        alt: "Welcoming bar counter and seating at Costa Rica Breeze in Makerere Kavule, Kampala",
+      },
+    ],
+  },
+};
 
 type HomeExperience = {
   title: string;
@@ -11,61 +39,70 @@ type HomeExperience = {
   href: string;
   image?: string;
   alt?: string;
+  imageCaption?: string;
   tone: string;
+  summary: string;
 };
 
 const experiences: HomeExperience[] = [
   {
     title: "Restaurant",
-    category: "Dining",
+    category: "Dining · Makerere Kavule",
     href: "/restaurant",
     image: getOwnerPhoto("restaurant")?.src,
     alt: getOwnerPhoto("restaurant")?.alt,
     tone: tokens.colors.forest,
+    summary: "Ugandan and Continental cuisine with indoor and outdoor seating.",
   },
   {
     title: "Bar & Nightclub",
-    category: "After dark",
+    category: "Bar · Kampala",
     href: "/bar-nightclub",
-    image: getOwnerPhoto("bar")?.src,
-    alt: getOwnerPhoto("bar")?.alt,
+    image: getOwnerPhotoBySource("70050.jpg")?.src,
+    alt: getOwnerPhotoBySource("70050.jpg")?.alt,
+    imageCaption: "Bar counter with blue accent lighting · Makerere Kavule",
     tone: tokens.colors.charcoal,
+    summary: "Drinks, live entertainment and sports screenings at the venue.",
   },
   {
     title: "Sauna & Steam",
-    category: "Wellness",
+    category: "Sauna & steam · Makerere",
     href: "/sauna-steam",
     image: getOwnerPhoto("sauna")?.src,
     alt: getOwnerPhoto("sauna")?.alt,
     tone: tokens.colors.forest,
+    summary: "Sauna and steam are part of the leisure offering. Contact us to confirm current availability.",
   },
   {
     title: "Salon & Barbershop",
-    category: "Personal care",
+    category: "Salon & barbershop · Bombo Road",
     href: "/salon-barbershop",
     image: getOwnerPhoto("salon")?.src,
     alt: getOwnerPhoto("salon")?.alt,
     tone: tokens.colors.charcoal,
+    summary: "Salon and barbershop services; ask the team to confirm current availability.",
   },
   {
     title: "Car Wash",
-    category: "On the move",
+    category: "Car wash · Bombo Road",
     href: "/car-wash",
     image: getOwnerPhoto("carWash")?.src,
     alt: getOwnerPhoto("carWash")?.alt,
     tone: tokens.colors.forest,
+    summary: "The car wash is at the Bombo Road venue. Call ahead to check availability.",
   },
   {
     title: "Events",
-    category: "Gatherings",
+    category: "Events · Kampala",
     href: "/events",
     image: getOwnerPhoto("events")?.src,
     alt: getOwnerPhoto("events")?.alt,
     tone: tokens.colors.charcoal,
+    summary: "Contact the team about venue enquiries, dates and event arrangements.",
   },
 ];
 
-const heroPhoto = OWNER_PHOTOS.find((photo) => photo.source === "download (31).jpg");
+const heroPhoto = getOwnerPhotoBySource("70046.jpg");
 const tripAdvisorPhoto = OWNER_PHOTOS.find((photo) => photo.group === "trust");
 
 export default function HomePage() {
@@ -119,7 +156,7 @@ export default function HomePage() {
               style={{ backgroundColor: `${tokens.colors.forest}33` }}
             />
             <figcaption className="absolute bottom-0 left-0 bg-brand-emerald px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white">
-              Venue photograph pending
+              {heroPhoto?.caption ?? "Bar counter and seating in Makerere Kavule, Kampala"}
             </figcaption>
           </figure>
         </div>
@@ -192,10 +229,12 @@ export default function HomePage() {
                       />
                     )}
                     <figcaption className="absolute bottom-0 right-0 bg-brand-emerald px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-white">
-                      {experience.image ? experience.category : "Event photo pending"}
+                      {experience.image
+                        ? experience.imageCaption ?? experience.category
+                        : "Event photo pending"}
                     </figcaption>
                   </figure>
-                  <div className="flex min-h-32 items-start justify-between gap-4 p-5">
+                  <div className="flex min-h-44 items-start justify-between gap-4 p-5">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-forest">
                         {experience.category}
@@ -203,6 +242,9 @@ export default function HomePage() {
                       <h3 className="mt-2 text-xl font-semibold text-surface-charcoal">
                         {experience.title}
                       </h3>
+                      <p className="mt-2 max-w-sm text-sm leading-6 text-surface-charcoal/75">
+                        {experience.summary}
+                      </p>
                     </div>
                     <span
                       className="pt-1 text-sm font-bold"
