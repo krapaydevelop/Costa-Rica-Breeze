@@ -4,6 +4,7 @@
 
 - Installed Next.js: `14.2.35` (`npm.cmd list next`). The official Next.js December 2025 advisory lists `14.2.35` as the fixed 14.x release for CVE-2025-55184. CVE-2025-55183 affects Next.js 15.x and 16.x App Router versions; stable Next.js 14.x is not listed as affected. See the [Next.js security update](https://nextjs.org/blog/security-update-2025-12-11).
 - `next.config.mjs` sets `productionBrowserSourceMaps: false`.
+- `package.json` explicitly targets Safari 12 and iOS Safari 12, matching the Next.js 14 browser baseline.
 - Vercel project setting `protectedSourcemaps` is enabled.
 - A public request to `/_next/static/chunks/main.js.map` returned HTTP `403`; the request was denied. The requested `main.js.map` path did not return source-map content.
 - Next.js 14 is outside the currently supported versions listed in the [Next.js support policy](https://nextjs.org/support-policy). The requested CVE patch level is present; a major-version upgrade should be planned separately because it changes the app runtime and React compatibility.
@@ -35,8 +36,8 @@ The Vercel production environment has these `NEXT_PUBLIC_` names:
 
 ## Image review
 
-- Added the user-supplied Free Style Night poster (`80693.png`) as optimized WebP at `public/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp`. The Events hero displays the full poster without cropping.
-- No older image files were deleted. Existing image assets are referenced by site data, page source, or the asset map; deleting them solely by age would remove content the site still uses.
+- Added the user-supplied Free Style Night poster (`80693.png`) as a Safari-compatible JPEG at `public/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.jpg` (with WebP retained). The Events hero displays the full poster without cropping.
+- Existing WebP files were retained; JPEG copies are now used as compatible fallbacks for older Safari releases. No older image files were deleted. Existing image assets are referenced by site data, page source, or the asset map; deleting them solely by age would remove content the site still uses.
 - The remaining supplied ZIP contents were reviewed for duplicates, service relevance, and image quality. Unrelated product images and duplicates were not added.
 
 ## Monitoring

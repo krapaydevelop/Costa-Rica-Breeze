@@ -77,7 +77,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-surface-ivory/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-surface-ivory/60 sm:flex-row">
-          <p>© {year} Costa Rica Breeze Leisure Restaurant &amp; Bar</p>
+          <p>© {year} Costa Rica Breeze Leisure Hub</p>
           <div className="flex gap-4">
             <Link href="/privacy" className="hover:text-accent-gold">
               Privacy Policy
@@ -88,15 +88,7 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="mx-auto mt-0 max-w-6xl px-6 pb-5 text-sm text-surface-ivory/70">
-          Designed &amp; Engineered by{" "}
-          <a
-            href="https://www.instagram.com/fizokratelity/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-surface-ivory/80 underline decoration-surface-ivory/40 underline-offset-4 hover:text-white"
-          >
-            Amiine Faisal
-          </a>
+          Designed &amp; Engineered by <span className="font-semibold text-surface-ivory">Krapay Tech</span>
         </p>
       </div>
     </footer>

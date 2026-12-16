@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     description: homeDescription,
     url: "/",
     images: [{
-      url: "/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.webp",
+      url: "/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.jpg",
       width: 1280,
       height: 960,
       alt: "Bar counter and guest seating at Costa Rica Breeze in Makerere Kavule, Kampala",

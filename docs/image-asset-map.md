@@ -75,9 +75,9 @@ The following website image assets were refreshed from `C:\Users\joey\Downloads\
 
 | Archive file | Website asset |
 |---|---|
-| `70046.jpg` | `public/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.webp` |
-| `70048.jpg` | `public/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.webp` |
-| `70050.jpg` | `public/images/bar-nightclub/costa-rica-breeze-bar-counter-blue-accent-makerere.webp` |
-| `68543.jpg` | `public/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.webp` |
-| `70500.png` | `public/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.webp` |
-| `70504.png` | `public/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.webp` |
+| `70046.jpg` | `public/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.jpg` |
+| `70048.jpg` | `public/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.jpg` |
+| `70050.jpg` | `public/images/bar-nightclub/costa-rica-breeze-bar-counter-blue-accent-makerere.jpg` |
+| `68543.jpg` | `public/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.jpg` |
+| `70500.png` | `public/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.jpg` |
+| `70504.png` | `public/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.jpg` |

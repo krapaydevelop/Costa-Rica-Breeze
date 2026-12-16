@@ -73,7 +73,7 @@ export default async function AboutPage() {
           {experiences.map((item) => {
             const photo = item.group === "events"
               ? {
-                  src: "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp",
+                  src: "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.jpg",
                   alt: "Free Style Night entertainment poster at Costa Rica Breeze",
                 }
               : getOwnerPhoto(item.group);

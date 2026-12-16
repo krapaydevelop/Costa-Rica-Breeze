@@ -28,7 +28,7 @@ export const departmentPages = {
     title: "Bar and nightlife",
     description:
       "The Makerere Kavule venue includes bar and nightlife services, live entertainment and sports screenings. Current schedules and service details should be confirmed directly.",
-    image: "/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.webp",
+    image: "/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.jpg",
     imageAlt:
       "Warmly lit bar counter, illuminated bottle shelves and guest seating at Costa Rica Breeze in Makerere Kavule, Kampala",
     imageLabel: "Warmly lit bar counter",
@@ -109,7 +109,7 @@ export const departmentPages = {
     title: "Events and venue enquiries",
     description:
       "Discover the live entertainment poster and ask Costa Rica Breeze Leisure Hub about current event dates, availability and arrangements in Makerere Kavule, Kampala.",
-    image: "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp",
+    image: "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.jpg",
     imageAlt: "Free Style Night event poster featuring Shirtless Boss and Tendo Fad at Costa Rica Breeze in Makerere Kavule, Kampala",
     imageLabel: "Free Style Night",
     imageFit: "contain",
