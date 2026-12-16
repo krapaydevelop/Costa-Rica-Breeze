@@ -1,6 +1,7 @@
 import { devices, expect, webkit } from "@playwright/test";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 
 const baseUrl = process.env.SCREENSHOT_BASE_URL ?? "https://costa-rica-breeze.vercel.app";
 const screenshotDirectory = path.join(process.cwd(), "evidence", "iphone17-pages");
@@ -18,17 +19,60 @@ const routes = [
   { path: "/privacy", name: "privacy" },
   { path: "/terms", name: "terms" },
 ];
+const selectedRoutes = process.env.SCREENSHOT_ROUTE_FILTER
+  ? routes.filter(({ name, path: routePath }) => name === process.env.SCREENSHOT_ROUTE_FILTER || routePath === process.env.SCREENSHOT_ROUTE_FILTER)
+  : routes;
 
 const { defaultBrowserType: _defaultBrowserType, ...iphone17 } = devices["iPhone 17"];
 const browser = await webkit.launch({ headless: true });
 const results = [];
+
+async function captureFullPage(page, outputPath) {
+  const dimensions = await page.evaluate(() => ({
+    pageHeight: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight),
+    viewportWidth: window.innerWidth,
+    viewportHeight: window.innerHeight,
+  }));
+
+  if (dimensions.pageHeight <= 30_000) {
+    await page.screenshot({ path: outputPath, fullPage: true, type: "jpeg", quality: 88, scale: "css", animations: "disabled", timeout: 90_000 });
+    return;
+  }
+
+  // WebKit limits any single screenshot dimension to 32,767 pixels.
+  // Capture viewport-height strips and assemble one full-page image for very long galleries.
+  await page.addStyleTag({
+    content: `header { position: static !important; } [aria-label="Chat with Costa Rica Breeze Leisure Hub on WhatsApp"] { display: none !important; }`,
+  });
+  const strips = [];
+  for (let top = 0; top < dimensions.pageHeight; top += dimensions.viewportHeight) {
+    await page.evaluate((scrollTop) => window.scrollTo(0, scrollTop), top);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const viewport = await page.screenshot({ fullPage: false, type: "jpeg", quality: 88, scale: "css", animations: "disabled" });
+    const height = Math.min(dimensions.viewportHeight, dimensions.pageHeight - top);
+    strips.push({
+      input: await sharp(viewport).extract({ left: 0, top: 0, width: dimensions.viewportWidth, height }).png().toBuffer(),
+      left: 0,
+      top,
+    });
+  }
+  await sharp({
+    create: {
+      width: dimensions.viewportWidth,
+      height: dimensions.pageHeight,
+      channels: 3,
+      background: "#ffffff",
+    },
+  }).composite(strips).jpeg({ quality: 88, mozjpeg: true }).toFile(outputPath);
+  await page.evaluate(() => window.scrollTo(0, 0));
+}
 
 try {
   await mkdir(screenshotDirectory, { recursive: true });
 
   // WebKit desktop coverage represents Safari on macOS; captures below use iPhone 17.
   const desktopContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  for (const route of routes) {
+  for (const route of selectedRoutes) {
     const page = await desktopContext.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -60,7 +104,7 @@ try {
   await desktopContext.close();
 
   const context = await browser.newContext(iphone17);
-  for (const route of routes) {
+  for (const route of selectedRoutes) {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -79,11 +123,13 @@ try {
       throw new Error(`iPhone 17 Safari ${route.path} returned ${response?.status() ?? "no response"}`);
     }
     await expect(page.locator("main")).toBeVisible();
-    await expect(page.locator("header")).toBeVisible();
+    await expect(page.getByRole("banner")).toBeVisible();
     await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Chat with Costa Rica Breeze Leisure Hub on WhatsApp" }),
     ).toBeVisible();
+    await expect(page.locator("footer")).toContainText("Costa Rica Breeze Leisure Hub");
+    await expect(page.locator("footer")).toContainText("Krapay Tech");
 
     // Force lazy imagery to load before capturing the long page.
     const imageFailures = await page.evaluate(async () => {
@@ -104,9 +150,9 @@ try {
     if (errors.length) throw new Error(`iPhone 17 Safari ${route.path}: ${errors.join(" | ")}`);
 
     const screenPath = path.join(screenshotDirectory, `iphone17-${route.name}-screen.png`);
-    const fullPath = path.join(screenshotDirectory, `iphone17-${route.name}-full-page.png`);
+    const fullPath = path.join(screenshotDirectory, `iphone17-${route.name}-full-page.jpg`);
     await page.screenshot({ path: screenPath, fullPage: false, scale: "device", animations: "disabled" });
-    await page.screenshot({ path: fullPath, fullPage: true, scale: "device", animations: "disabled", timeout: 90_000 });
+    await captureFullPage(page, fullPath);
 
     const { viewport, deviceScaleFactor } = iphone17;
     const screenBuffer = await readFile(screenPath);
@@ -134,7 +180,7 @@ try {
     browser: "WebKit (Playwright iPhone 17 device profile)",
     viewport: iphone17.viewport,
     deviceScaleFactor: iphone17.deviceScaleFactor,
-    pages: routes.map(({ path: routePath, name }) => ({
+    pages: selectedRoutes.map(({ path: routePath, name }) => ({
       path: routePath,
       screenshots: [`iphone17-${name}-screen.png`, `iphone17-${name}-full-page.png`],
     })),
@@ -143,7 +189,7 @@ try {
   };
   await writeFile(path.join(screenshotDirectory, "manifest.json"), JSON.stringify(manifest, null, 2));
   console.log(`Saved ${results.length} iPhone 17 screenshots to ${screenshotDirectory}`);
-  console.log("All 12 public pages passed iPhone 17 and desktop WebKit navigation, image, and layout checks.");
+  console.log(`All ${selectedRoutes.length} selected public pages passed iPhone 17 and desktop WebKit navigation, image, and layout checks.`);
 } finally {
   await browser.close();
 }
