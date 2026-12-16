@@ -12,6 +12,7 @@ export type DepartmentExperienceConfig = {
   image?: string;
   imageAlt?: string;
   imageLabel: string;
+  imageFit?: "cover" | "contain";
   detailHeading: string;
   detail: string;
   pendingLabel: string;
@@ -62,7 +63,7 @@ export function DepartmentExperiencePage({
             </div>
           </div>
 
-          <figure className="relative min-h-[280px] overflow-hidden border border-white/20 md:min-h-[420px]">
+          <figure className="relative min-h-[280px] overflow-hidden border border-white/20 bg-brand-forest md:min-h-[420px]">
             {experience.image ? (
               <Image
                 src={experience.image}
@@ -70,7 +71,7 @@ export function DepartmentExperiencePage({
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
+                className={experience.imageFit === "contain" ? "object-contain p-2" : "object-cover"}
               />
             ) : (
               <div
@@ -87,7 +88,7 @@ export function DepartmentExperiencePage({
                 </span>
               </div>
             )}
-            {experience.image && (
+            {experience.image && experience.imageFit !== "contain" && (
               <div
                 className="absolute inset-0"
                 style={{ backgroundColor: `${colors.forest}33` }}

@@ -108,10 +108,11 @@ export const departmentPages = {
     eyebrow: "Gatherings / Makerere Kavule",
     title: "Events and venue enquiries",
     description:
-      "Costa Rica Breeze accepts event and venue enquiries in Makerere Kavule, Kampala. Dates, availability and event arrangements are confirmed directly with the establishment.",
-    image: getOwnerPhoto("events")?.src,
-    imageAlt: getOwnerPhoto("events")?.alt,
-    imageLabel: "Events",
+      "Discover the live entertainment poster and ask Costa Rica Breeze Leisure Hub about current event dates, availability and arrangements in Makerere Kavule, Kampala.",
+    image: "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp",
+    imageAlt: "Free Style Night event poster featuring Shirtless Boss and Tendo Fad at Costa Rica Breeze in Makerere Kavule, Kampala",
+    imageLabel: "Free Style Night",
+    imageFit: "contain",
     detailHeading: "Event information",
     detail:
       "Event dates, availability and arrangements are not listed here and should be confirmed directly with the venue.",

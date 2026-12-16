@@ -799,5 +799,17 @@
     "section": "Live music poster",
     "caption": "Saturday live-band poster. Contact the venue to confirm the current lineup.",
     "fit": "contain"
+  },
+  {
+    "group": "events",
+    "src": "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp",
+    "alt": "Free Style Night poster with live entertainment at Costa Rica Breeze in Makerere Kavule, Kampala",
+    "width": 1080,
+    "height": 1350,
+    "source": "80693.png",
+    "bytes": 145844,
+    "section": "Free Style Night poster",
+    "caption": "Free Style Night poster. Contact the venue to confirm current event details.",
+    "fit": "contain"
   }
 ]
