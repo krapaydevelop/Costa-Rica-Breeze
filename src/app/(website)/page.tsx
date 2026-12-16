@@ -38,7 +38,7 @@ type Experience = {
 
 const experiences: Experience[] = [
   { title: "Restaurant", category: "Dining", href: "/restaurant", image: getOwnerPhoto("restaurant")?.src, alt: getOwnerPhoto("restaurant")?.alt, summary: "The restaurant serves Ugandan and Continental cuisine, with indoor and outdoor seating.", index: "01" },
-  { title: "Bar & Nightclub", category: "Drinks and nightlife", href: "/bar-nightclub", image: getOwnerPhotoBySource("70050.jpg")?.src, alt: getOwnerPhotoBySource("70050.jpg")?.alt, summary: "The bar and nightlife facilities host drinks, live entertainment and sports screenings.", index: "02" },
+  { title: "Bar & Nightclub", category: "Drinks and nightlife", href: "/bar-nightclub", image: getOwnerPhoto("bar")?.src, alt: getOwnerPhoto("bar")?.alt, summary: "The bar and nightlife facilities host drinks, live entertainment and sports screenings.", index: "02" },
   { title: "Sauna & Steam", category: "Wellness", href: "/sauna-steam", image: getOwnerPhoto("sauna")?.src, alt: getOwnerPhoto("sauna")?.alt, summary: "Sauna and steam facilities form part of the venue's wellness offering. Availability should be confirmed.", index: "03" },
   { title: "Salon & Barbershop", category: "Personal care", href: "/salon-barbershop", image: getOwnerPhoto("salon")?.src, alt: getOwnerPhoto("salon")?.alt, summary: "Salon and barbershop services add a personal-care component to the venue.", index: "04" },
   { title: "Car Wash", category: "Vehicle care", href: "/car-wash", image: getOwnerPhoto("carWash")?.src, alt: getOwnerPhoto("carWash")?.alt, summary: "A car-washing service is listed among the venue's facilities. Current availability should be confirmed.", index: "05" },
@@ -46,7 +46,7 @@ const experiences: Experience[] = [
 ];
 
 const heroPhoto = getOwnerPhotoBySource("70046.jpg");
-const barPhoto = getOwnerPhotoBySource("70048.jpg");
+const barPhoto = getOwnerPhoto("bar");
 const foodPhoto = getOwnerPhoto("restaurant");
 const reviewPhoto = OWNER_PHOTOS.find((photo) => photo.group === "trust");
 
@@ -133,7 +133,7 @@ export default function HomePage() {
             <p className="mt-5 max-w-xl text-base leading-7 text-surface-charcoal/75">Located on Bombo Road near Tosha Petrol Station, Costa Rica Breeze Leisure Hub brings several service categories together at one Kampala address. Its facilities include dining, bar services, wellness, personal care, vehicle care and entertainment.</p>
             <div className="mt-7 flex flex-wrap gap-3"><Link href="/gallery" className="inline-flex min-h-11 items-center border border-brand-emerald px-5 py-3 text-sm font-semibold text-brand-emerald hover:bg-brand-emerald hover:text-white">View photographs</Link><Link href="/about" className="inline-flex min-h-11 items-center px-3 py-3 text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">About the venue ↗</Link></div>
           </div>
-          {foodPhoto && <div className="hidden md:block md:col-span-2"><div className="flex items-center gap-5 border-t border-surface-charcoal/10 pt-6"><span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-forest/60">From the kitchen</span><Image src={foodPhoto.src} alt={foodPhoto.alt} width={96} height={128} sizes="96px" className="h-20 w-16 rounded object-cover"/><span className="max-w-sm text-sm leading-6 text-surface-charcoal/70">Ugandan favourites and relaxed dining are part of the Costa Rica Breeze experience.</span><Link href="/restaurant" className="ml-auto text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Explore dining ↗</Link></div></div>}
+            {foodPhoto && <div className="hidden md:block md:col-span-2"><div className="flex items-center gap-5 border-t border-surface-charcoal/10 pt-6"><span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-forest/60">From the kitchen</span><Image src={foodPhoto.src} alt={foodPhoto.alt} width={96} height={128} sizes="96px" className="h-20 w-16 rounded object-cover"/><span className="max-w-sm text-sm leading-6 text-surface-charcoal/70">Fresh flavours and relaxed dining are part of the Costa Rica Breeze experience.</span><Link href="/restaurant" className="ml-auto text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Explore dining ↗</Link></div></div>}
         </div>
       </section>
 

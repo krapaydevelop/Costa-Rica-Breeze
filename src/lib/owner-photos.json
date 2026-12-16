@@ -80,411 +80,6 @@
     "section": "Sauna"
   },
   {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-lounge-illuminated-drinks-display.jpg",
-    "alt": "Illuminated bar lounge and drinks display at Costa Rica Breeze, Makerere Kavule, Kampala",
-    "width": 1280,
-    "height": 960,
-    "source": "Owner-provided ZIP photo 79529.jpg",
-    "bytes": 266946,
-    "section": "Bar interior"
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-bottles-chilling-for-service.jpg",
-    "alt": "Bottles chilling for bar service at Costa Rica Breeze, Makerere Kavule, Kampala",
-    "width": 736,
-    "height": 1103,
-    "source": "Owner-provided ZIP photo 80073.jpg",
-    "bytes": 142346,
-    "section": "Drinks"
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/cocktails-served-at-the-bar.jpg",
-    "alt": "Cocktails served at Costa Rica Breeze in Makerere Kavule, Kampala",
-    "width": 736,
-    "height": 981,
-    "source": "Owner-provided ZIP photo 80843.jpg",
-    "bytes": 90521,
-    "section": "Cocktails"
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bartender-pouring-a-cocktail.jpg",
-    "alt": "Bartender pouring a cocktail at Costa Rica Breeze, Makerere Kavule, Kampala",
-    "width": 735,
-    "height": 931,
-    "source": "Owner-provided ZIP photo 80885.jpg",
-    "bytes": 72017,
-    "section": "Cocktails"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/grilled-chicken-and-sides.jpg",
-    "alt": "Grilled chicken served with sides at Costa Rica Breeze, Makerere Kavule, Kampala",
-    "width": 720,
-    "height": 900,
-    "source": "Owner-provided ZIP photo 80855.jpg",
-    "bytes": 150599,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/pasta-and-grilled-chicken.jpg",
-    "alt": "Pasta and grilled chicken served at Costa Rica Breeze, Makerere Kavule, Kampala",
-    "width": 736,
-    "height": 981,
-    "source": "Owner-provided ZIP photo 80867.jpg",
-    "bytes": 128715,
-    "section": "Fast food and western"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/mixed-grill-platter.jpg",
-    "alt": "Mixed grill platter served at Costa Rica Breeze, Makerere Kavule, Kampala",
-    "width": 736,
-    "height": 920,
-    "source": "Owner-provided ZIP photo 80874.jpg",
-    "bytes": 159085,
-    "section": "Grills and BBQ"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-plated-meal-with-rice-and-side-dishes-makerere.jpg",
-    "alt": "Plated meal with rice and side dishes at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1308,
-    "source": "1065734699328052610.jpg",
-    "bytes": 232205,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-shared-restaurant-meal-served-at-a-table-makerere.jpg",
-    "alt": "Shared restaurant meal served at a table at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1308,
-    "source": "1092897034683456167.jpg",
-    "bytes": 185941,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-meal-served-with-a-side-dish-makerere.jpg",
-    "alt": "Meal served with a side dish at Costa Rica Breeze Makerere, Kampala",
-    "width": 675,
-    "height": 1200,
-    "source": "261771797088283988.jpg",
-    "bytes": 143249,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-roasted-meal-served-with-vegetables-makerere.jpg",
-    "alt": "Roasted meal served with vegetables at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1104,
-    "source": "308025060de77f972fae2e968a78166a.jpg",
-    "bytes": 193949,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-grilled-food-cooking-over-an-open-flame-makerere.jpg",
-    "alt": "Grilled food cooking over an open flame at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 981,
-    "source": "704813410460555188.jpg",
-    "bytes": 127287,
-    "section": "Grills and BBQ"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-table-set-with-a-meal-makerere.jpg",
-    "alt": "Restaurant table set with a meal at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1308,
-    "source": "713679872242513061.jpg",
-    "bytes": 164197,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-ugandan-meal-served-with-sides-makerere.jpg",
-    "alt": "Ugandan meal served with sides at Costa Rica Breeze Makerere, Kampala",
-    "width": 612,
-    "height": 816,
-    "source": "839006605604002802.jpg",
-    "bytes": 93723,
-    "section": "Ugandan favourites"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-skewers-prepared-for-a-meal-makerere.jpg",
-    "alt": "Skewers prepared for a meal at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1308,
-    "source": "867576315730148336.jpg",
-    "bytes": 138057,
-    "section": "Grills and BBQ"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-table-with-plated-dishes-makerere.jpg",
-    "alt": "Restaurant table with plated dishes at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1308,
-    "source": "download (36).jpg",
-    "bytes": 180720,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-plated-meal-served-with-sides-makerere.jpg",
-    "alt": "Plated meal served with sides at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1346,
-    "source": "download (37).jpg",
-    "bytes": 151567,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-meal-served-with-sides-and-a-drink-makerere.jpg",
-    "alt": "Meal served with sides and a drink at Costa Rica Breeze Makerere, Kampala",
-    "width": 675,
-    "height": 1200,
-    "source": "download (38).jpg",
-    "bytes": 130709,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-casual-dining-table-with-a-meal-makerere.jpg",
-    "alt": "Casual dining table with a meal at Costa Rica Breeze Makerere, Kampala",
-    "width": 676,
-    "height": 1200,
-    "source": "download (39).jpg",
-    "bytes": 140184,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-pizza-served-for-a-meal-makerere.jpg",
-    "alt": "Pizza served for a meal at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1308,
-    "source": "download (40).jpg",
-    "bytes": 146999,
-    "section": "Fast food and western"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-luwombo-served-with-side-dishes-makerere.jpg",
-    "alt": "Luwombo served with side dishes at Costa Rica Breeze Makerere, Kampala",
-    "width": 720,
-    "height": 1010,
-    "source": "Enjoy your Luwombo.jpg",
-    "bytes": 110399,
-    "section": "Ugandan favourites"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-ugandan-meal-served-with-fries-makerere.jpg",
-    "alt": "Ugandan meal served with fries at Costa Rica Breeze Makerere, Kampala",
-    "width": 720,
-    "height": 1280,
-    "source": "food.jpg",
-    "bytes": 189059,
-    "section": "Ugandan favourites"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-guest-enjoying-a-meal-makerere.jpg",
-    "alt": "Guest enjoying a meal at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1308,
-    "source": "ig_ swarvekevsz.jpg",
-    "bytes": 177980,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-luwombo-served-in-banana-leaves-makerere.jpg",
-    "alt": "Luwombo served in banana leaves at Costa Rica Breeze Makerere, Kampala",
-    "width": 236,
-    "height": 157,
-    "source": "Luwombo _ World Food and Wine.jpg",
-    "bytes": 11401,
-    "section": "Ugandan favourites"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-luwombo-ugandan-food-makerere.jpg",
-    "alt": "Traditional luwombo dish at Costa Rica Breeze Makerere, Kampala",
-    "width": 490,
-    "height": 490,
-    "source": "Luwombo.jpg",
-    "bytes": 53047,
-    "section": "Ugandan favourites"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-steamed-luwombo-dish-served-in-banana-leaves-makerere.jpg",
-    "alt": "Steamed luwombo dish served in banana leaves at Costa Rica Breeze Makerere, Kampala",
-    "width": 235,
-    "height": 157,
-    "source": "Steamed to Perfection, Luwombo is a Healthy Dish___.jpg",
-    "bytes": 13947,
-    "section": "Ugandan favourites"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-ugandan-meal-served-with-side-dishes-makerere.jpg",
-    "alt": "Ugandan meal served with side dishes at Costa Rica Breeze Makerere, Kampala",
-    "width": 735,
-    "height": 1216,
-    "source": "Ugandan food.jpg",
-    "bytes": 109530,
-    "section": "Ugandan favourites"
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-nightclub-floor-with-colorful-lights-kampala.jpg",
-    "alt": "Nightclub floor with colorful lights at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "1075304848521968191.jpg",
-    "bytes": 124949
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-drinks-and-shared-plates-at-a-table-kampala.jpg",
-    "alt": "Drinks and shared plates at a table at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "1106407833493843724.jpg",
-    "bytes": 163224
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-cocktails-served-at-a-table-kampala.jpg",
-    "alt": "Cocktails served at a table at Costa Rica Breeze Kampala, Uganda",
-    "width": 675,
-    "height": 1200,
-    "source": "839358449316644326.jpg",
-    "bytes": 127757
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-club-drinks-under-colorful-lighting-kampala.jpg",
-    "alt": "Club drinks under colorful lighting at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "CLUB.jpg",
-    "bytes": 194193
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-vip-lights-kampala.jpg",
-    "alt": "Drinks served in a nightclub at Costa Rica Breeze Kampala, Uganda",
-    "width": 735,
-    "height": 986,
-    "source": "download (31).jpg",
-    "bytes": 151347
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-bottle-and-glass-served-at-a-table-kampala.jpg",
-    "alt": "Bottle and glass served at a table at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 981,
-    "source": "download (32).jpg",
-    "bytes": 97138
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-bottled-drinks-ready-to-serve-kampala.jpg",
-    "alt": "Bottled drinks ready to serve at Costa Rica Breeze Kampala, Uganda",
-    "width": 720,
-    "height": 891,
-    "source": "download (33).jpg",
-    "bytes": 68986
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-bottles-arranged-for-service-kampala.jpg",
-    "alt": "Bottles arranged for service at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1307,
-    "source": "download (34).jpg",
-    "bytes": 164673
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-drinks-served-at-a-nightlife-table-kampala.jpg",
-    "alt": "Drinks served at a nightlife table at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "download (35).jpg",
-    "bytes": 189948
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-colorful-cocktails-served-in-glasses-kampala.jpg",
-    "alt": "Colorful cocktails served in glasses at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "download (41).jpg",
-    "bytes": 111590
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-drinks-served-at-a-table-kampala.jpg",
-    "alt": "Drinks served at a table at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 981,
-    "source": "download (42).jpg",
-    "bytes": 106013
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-nightlife-gathering-with-drinks-kampala.jpg",
-    "alt": "Nightlife gathering with drinks at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 981,
-    "source": "Nights out.jpg",
-    "bytes": 121580
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-nightclub-bar-with-colorful-lights-kampala.jpg",
-    "alt": "Nightclub bar with colorful lights at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "Saturday night vibes.jpg",
-    "bytes": 161120
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-football-match-playing-in-a-bar-kampala.jpg",
-    "alt": "Football match playing in a bar at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 981,
-    "source": "watch a football match.jpg",
-    "bytes": 149262
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-wine-and-drinks-on-display-kampala.jpg",
-    "alt": "Wine and drinks on display at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "Wine.jpg",
-    "bytes": 226073
-  },
-  {
     "group": "sauna",
     "src": "/images/sauna/sauna-relaxation-room-with-massage-beds-kampala.jpg",
     "alt": "Relaxation room with massage beds at Costa Rica Breeze Kavule, Kampala",
@@ -629,64 +224,6 @@
     "bytes": 221984
   },
   {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-dinner-with-friends-and-shared-dishes-makerere.jpg",
-    "alt": "Dinner with friends and shared dishes at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 981,
-    "source": "Dinner w_ friends🍽️❤️.jpg",
-    "bytes": 165069,
-    "section": "Fast food and western"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-barbecue-being-prepared-on-a-grill-makerere.jpg",
-    "alt": "Barbecue being prepared on a grill at Costa Rica Breeze Makerere, Kampala",
-    "width": 720,
-    "height": 960,
-    "source": "It’s time to BarBQ.jpg",
-    "bytes": 119557,
-    "section": "Grills and BBQ"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-lunch-served-at-a-table-makerere.jpg",
-    "alt": "Lunch served at a table at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 981,
-    "source": "Lunch date_❤️.jpg",
-    "bytes": 136768,
-    "section": "More dining"
-  },
-  {
-    "group": "restaurant",
-    "src": "/images/restaurant/restaurant-ugandan-local-meal-served-on-a-plate-makerere.jpg",
-    "alt": "Ugandan local meal served on a plate at Costa Rica Breeze Makerere, Kampala",
-    "width": 736,
-    "height": 1308,
-    "source": "Ugandan local food 🇺🇬.jpg",
-    "bytes": 245245,
-    "section": "Ugandan favourites"
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-nightclub-scene-with-colored-lights-kampala.jpg",
-    "alt": "Nightclub scene with colored lights at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "Red Room ♣️🕺.jpg",
-    "bytes": 151917
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-whisky-served-in-glasses-kampala.jpg",
-    "alt": "Whisky served in glasses at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "🍻🍻.jpg",
-    "bytes": 152420
-  },
-  {
     "group": "sauna",
     "src": "/images/sauna/sauna-wooden-sauna-interior-kampala-2.jpg",
     "alt": "Wooden sauna interior at Costa Rica Breeze Kavule, Kampala",
@@ -714,15 +251,6 @@
     "bytes": 241252
   },
   {
-    "group": "bar",
-    "src": "/images/bar-nightclub/bar-nightclub-whisky-served-in-glasses-kampala-2.jpg",
-    "alt": "Whisky served in glasses at Costa Rica Breeze Kampala, Uganda",
-    "width": 736,
-    "height": 1308,
-    "source": "🥃.jpg",
-    "bytes": 152180
-  },
-  {
     "group": "trust",
     "src": "/images/trust/trust-tripadvisor-review-qr.png",
     "alt": "TripAdvisor review QR code for Costa Rica Breeze in Makerere Kavule, Kampala",
@@ -730,39 +258,6 @@
     "height": 1600,
     "bytes": 65134,
     "source": "TripAdvisor-Write-A-Review-www.tripadvisor.com_UserReviewEdit-d34681960_m=68676.png"
-  },
-  {
-    "group": "bar",
-    "src": "/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.jpg",
-    "alt": "Warmly lit bar counter and guest seating at Costa Rica Breeze Leisure Restaurant & Bar in Makerere Kavule, Kampala",
-    "width": 1280,
-    "height": 960,
-    "source": "70046.jpg",
-    "bytes": 260614,
-    "section": "Bar counter",
-    "caption": "Bar counter and seating at Costa Rica Breeze in Makerere Kavule."
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.jpg",
-    "alt": "Warm illuminated bar shelves, counter and seating at Costa Rica Breeze in Makerere Kavule, Kampala",
-    "width": 1280,
-    "height": 960,
-    "source": "70048.jpg",
-    "bytes": 247421,
-    "section": "Bar counter",
-    "caption": "A warm view of the bar counter and seating."
-  },
-  {
-    "group": "bar",
-    "src": "/images/bar-nightclub/costa-rica-breeze-bar-counter-blue-accent-makerere.jpg",
-    "alt": "Bar counter with blue accent lighting at Costa Rica Breeze in Makerere Kavule, Kampala",
-    "width": 1280,
-    "height": 960,
-    "source": "70050.jpg",
-    "bytes": 268637,
-    "section": "Bar counter",
-    "caption": "Bar counter with blue accent lighting at Costa Rica Breeze."
   },
   {
     "group": "sauna",
@@ -811,5 +306,275 @@
     "section": "Free Style Night poster",
     "caption": "Free Style Night poster. Contact the venue to confirm current event details.",
     "fit": "contain"
+  },
+  {
+    "group": "bar",
+    "src": "/images/gallery/recent/cocktails-in-the-lounge.jpg",
+    "alt": "Cold cocktails served in the warm evening light of a bar",
+    "width": 736,
+    "height": 1308,
+    "source": "885590714251078065.jpg",
+    "bytes": 101566,
+    "section": "Cocktails"
+  },
+  {
+    "group": "bar",
+    "src": "/images/gallery/recent/bar-bottle-under-colorful-lights.jpg",
+    "alt": "Bottle on the bar beneath colorful Saturday night lights",
+    "width": 736,
+    "height": 1308,
+    "source": "Saturday night vibes.jpg",
+    "bytes": 174928,
+    "section": "Bar and nightlife"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/restaurant/grilled-chicken-and-sides.jpg",
+    "alt": "Grilled chicken served with sides at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 720,
+    "height": 900,
+    "source": "Owner-provided ZIP photo 80855.jpg",
+    "bytes": 150599,
+    "section": "More dining"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/restaurant/pasta-and-grilled-chicken.jpg",
+    "alt": "Pasta and grilled chicken served at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 981,
+    "source": "Owner-provided ZIP photo 80867.jpg",
+    "bytes": 128715,
+    "section": "Fast food and western"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/restaurant/mixed-grill-platter.jpg",
+    "alt": "Mixed grill platter served at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 920,
+    "source": "Owner-provided ZIP photo 80874.jpg",
+    "bytes": 159085,
+    "section": "Grills and BBQ"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/bacon-cheeseburger-and-fries.jpg",
+    "alt": "Bacon cheeseburger with golden fries",
+    "width": 736,
+    "height": 1308,
+    "source": "Culinary art_ Delicious appetizing photos. Dishes of different countries. Food court. Drawing ideas",
+    "bytes": 153988,
+    "section": "Burgers and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/grilled-fish-with-chili-and-lime.jpg",
+    "alt": "Grilled fish served with chili, herbs and lime",
+    "width": 736,
+    "height": 1104,
+    "source": "1040542688917923062.jpg",
+    "bytes": 201687,
+    "section": "Grills and seafood"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/classic-milkshakes.jpg",
+    "alt": "Chocolate, vanilla and strawberry milkshakes",
+    "width": 640,
+    "height": 1280,
+    "source": "479281585364264811.jpg",
+    "bytes": 112923,
+    "section": "Drinks and desserts"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/roast-chicken.jpg",
+    "alt": "Golden roasted chicken with herbs and garlic",
+    "width": 736,
+    "height": 1104,
+    "source": "1147995761290875147.jpg",
+    "bytes": 221528,
+    "section": "Grills and BBQ"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/lemon-herb-whole-fish.jpg",
+    "alt": "Whole fish with lemon and herbs",
+    "width": 736,
+    "height": 1308,
+    "source": "1035053926875372475.jpg",
+    "bytes": 170541,
+    "section": "Grills and seafood"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/chicken-curry-and-rice.jpg",
+    "alt": "Spiced chicken curry served with rice",
+    "width": 736,
+    "height": 981,
+    "source": "1002684304554392169.jpg",
+    "bytes": 142488,
+    "section": "International plates"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/fried-chicken-and-fries.jpg",
+    "alt": "Crispy fried chicken with fries and fresh salad",
+    "width": 736,
+    "height": 920,
+    "source": "1077978860824461019.jpg",
+    "bytes": 134790,
+    "section": "Chicken and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/arabic-chicken-kabsa.jpg",
+    "alt": "Arabic chicken kabsa with spiced rice",
+    "width": 736,
+    "height": 987,
+    "source": "Irresistible Arabic Chicken and Rice Kabsa You’ll Crave.jpg",
+    "bytes": 177179,
+    "section": "International plates"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/loaded-pizza.jpg",
+    "alt": "Freshly baked pizza topped with cheese and herbs",
+    "width": 736,
+    "height": 1104,
+    "source": "download (5).jpg",
+    "bytes": 169721,
+    "section": "Pizza and fast food"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/stacked-wraps-and-fries.jpg",
+    "alt": "Stacked filled wraps served with fries",
+    "width": 736,
+    "height": 919,
+    "source": "1037516832927392187.jpg",
+    "bytes": 158584,
+    "section": "Wraps and fast food"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/cheesy-beef-wrap.jpg",
+    "alt": "Beef wrap with melted cheese and fresh vegetables",
+    "width": 720,
+    "height": 1088,
+    "source": "download (4).jpg",
+    "bytes": 134493,
+    "section": "Wraps and fast food"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/grilled-chicken-wraps.jpg",
+    "alt": "Grilled chicken wraps with salad and dip",
+    "width": 736,
+    "height": 1104,
+    "source": "download (3).jpg",
+    "bytes": 171540,
+    "section": "Wraps and fast food"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/crispy-chicken-basket.jpg",
+    "alt": "Crispy chicken served with fries and dipping sauces",
+    "width": 736,
+    "height": 924,
+    "source": "download (2).jpg",
+    "bytes": 149882,
+    "section": "Chicken and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/crispy-chicken-and-corn.jpg",
+    "alt": "Crispy chicken served with grilled corn",
+    "width": 600,
+    "height": 750,
+    "source": "246712885834744912.jpg",
+    "bytes": 71927,
+    "section": "Chicken and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/grilled-chicken-with-potatoes.jpg",
+    "alt": "Grilled chicken with roasted potatoes and coleslaw",
+    "width": 736,
+    "height": 919,
+    "source": "258253359883152425.jpg",
+    "bytes": 133151,
+    "section": "Grills and BBQ"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/glazed-chicken-and-fries.jpg",
+    "alt": "Glazed chicken with fries and coleslaw",
+    "width": 720,
+    "height": 900,
+    "source": "Easy meal ideas.jpg",
+    "bytes": 131078,
+    "section": "Chicken and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/crispy-chicken-potato-wedges.jpg",
+    "alt": "Golden fried chicken with seasoned potato wedges and coleslaw",
+    "width": 736,
+    "height": 981,
+    "source": "Extra Crispy Golden Fried Chicken with Seasoned Potato Wedges & Creamy Coleslaw 🥔🥗.jpg",
+    "bytes": 207716,
+    "section": "Chicken and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/double-cheeseburger-chicken-bacon.jpg",
+    "alt": "Double cheeseburger with crispy chicken and bacon",
+    "width": 736,
+    "height": 1104,
+    "source": "Ultimate Juicy Double Cheeseburger with Crispy Chicken & Bacon 🍔🔥.jpg",
+    "bytes": 225993,
+    "section": "Burgers and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/cheesy-smashburger.jpg",
+    "alt": "Cheesy smashburger with chipotle mayonnaise",
+    "width": 736,
+    "height": 1104,
+    "source": "Cheesy Smashburger Sliders with Chipotle Mayo -___.jpg",
+    "bytes": 142143,
+    "section": "Burgers and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/crispy-chicken-burger.jpg",
+    "alt": "Crispy chicken burger with lettuce and cheese",
+    "width": 736,
+    "height": 1104,
+    "source": "1102185708859172182.jpg",
+    "bytes": 145309,
+    "section": "Burgers and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/burger-and-wings-platter.jpg",
+    "alt": "Burger and grilled chicken wings served with fries",
+    "width": 736,
+    "height": 981,
+    "source": "1004513891890883800.jpg",
+    "bytes": 138585,
+    "section": "Burgers and sides"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/gallery/recent/pizza-and-cola-in-the-restaurant.jpg",
+    "alt": "Pizza and cola served in a restaurant dining room",
+    "width": 736,
+    "height": 1308,
+    "source": "Pizza x Coke.jpg",
+    "bytes": 156789,
+    "section": "Pizza and fast food"
   }
 ]

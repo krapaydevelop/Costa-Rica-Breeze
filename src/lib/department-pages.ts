@@ -28,9 +28,8 @@ export const departmentPages = {
     title: "Bar and nightlife",
     description:
       "The Makerere Kavule venue includes bar and nightlife services, live entertainment and sports screenings. Current schedules and service details should be confirmed directly.",
-    image: "/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.jpg",
-    imageAlt:
-      "Warmly lit bar counter, illuminated bottle shelves and guest seating at Costa Rica Breeze in Makerere Kavule, Kampala",
+    image: getOwnerPhoto("bar")?.src,
+    imageAlt: getOwnerPhoto("bar")?.alt,
     imageLabel: "Warmly lit bar counter",
     detailHeading: "Drinks, entertainment and sports",
     detail:
