@@ -1,12 +1,15 @@
 import { socialSameAs } from "@/lib/social";
 
 export function JsonLd() {
-  const url = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const url = process.env.NEXT_PUBLIC_SITE_URL || "https://costa-rica-breeze.vercel.app";
   const logo = new URL("/images/brand/costa-rica-breeze-logo.jpg", url).toString();
   const obj = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    name: "Costa Rica Breeze Leisure Restaurant & Bar",
+    name: "Costa Rica Breeze Leisure Hub",
+    alternateName: "Costa Rica Breeze Leisure Restaurant & Bar",
+    description:
+      "Multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda, with dining, bar and nightlife, wellness, personal care, vehicle care, and event enquiries.",
     url,
     logo,
     address: {

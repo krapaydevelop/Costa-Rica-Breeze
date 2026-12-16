@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Amiine Faisal", url: "https://www.instagram.com/fizokratelity/" }],
   creator: "Amiine Faisal",
   publisher: "Amiine Faisal",
-  title: "Costa Rica Breeze Leisure Restaurant & Bar",
+  title: "Costa Rica Breeze Leisure Hub",
   description:
-    "Discover Costa Rica Breeze Leisure Restaurant & Bar, your destination for dining, drinks, entertainment and leisure in Makerere Kavule, Kampala.",
+    "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda, with dining, bar and nightlife, wellness, personal care, car washing, and event enquiries.",
   metadataBase: new URL("https://costa-rica-breeze.vercel.app"),
   verification: {
     google: "wmYiK5BuwAv0k87_aNhGMKtkuJ7v5uvJLVg1H-esTHY",
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Costa Rica Breeze Leisure Restaurant & Bar",
-    description: "Restaurant, bar, sauna, salon, car wash and events in Makerere Kavule, Kampala.",
+    title: "Costa Rica Breeze Leisure Hub",
+    description: "A multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.",
     url: "https://costa-rica-breeze.vercel.app",
     siteName: "Costa Rica Breeze",
     images: [{ url: "/images/brand/costa-rica-breeze-logo.jpg", width: 1080, height: 1080 }],
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Costa Rica Breeze Leisure Restaurant & Bar",
-    description: "Restaurant, bar, sauna, salon, car wash and events in Makerere Kavule, Kampala.",
+    title: "Costa Rica Breeze Leisure Hub",
+    description: "A multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.",
     images: ["/images/brand/costa-rica-breeze-logo.jpg"],
   },
 };

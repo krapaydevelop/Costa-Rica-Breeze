@@ -1,5 +1,155 @@
 [
   {
+    "group": "salon",
+    "src": "/images/salon/salon-makerere-barbershop-interior-wide.jpg",
+    "alt": "Barbershop interior with styling chairs and mirrors at Costa Rica Breeze in Makerere Kavule, Kampala",
+    "width": 1198,
+    "height": 1280,
+    "source": "Owner-provided ZIP photo 77230.jpg",
+    "bytes": 310249,
+    "section": "Salon interior"
+  },
+  {
+    "group": "salon",
+    "src": "/images/salon/salon-product-shelves-and-styling-station.jpg",
+    "alt": "Salon product shelves and styling station at Costa Rica Breeze in Makerere Kavule, Kampala",
+    "width": 960,
+    "height": 1280,
+    "source": "Owner-provided ZIP photo 77235.jpg",
+    "bytes": 223598,
+    "section": "Salon interior"
+  },
+  {
+    "group": "salon",
+    "src": "/images/salon/salon-styling-station-makerere.jpg",
+    "alt": "Salon styling station at Costa Rica Breeze in Makerere Kavule, Kampala",
+    "width": 960,
+    "height": 1280,
+    "source": "Owner-provided ZIP photo 77237.jpg",
+    "bytes": 137384,
+    "section": "Salon interior"
+  },
+  {
+    "group": "sauna",
+    "src": "/images/sauna/steam-room-glass-shower.jpg",
+    "alt": "Steam room with a glass shower enclosure at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 1104,
+    "source": "Owner-provided ZIP photo 80149.jpg",
+    "bytes": 60362,
+    "section": "Steam room"
+  },
+  {
+    "group": "sauna",
+    "src": "/images/sauna/massage-session.jpg",
+    "alt": "Massage session in a wellness room at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 552,
+    "source": "Owner-provided ZIP photo 80139.jpg",
+    "bytes": 40674,
+    "section": "Massage"
+  },
+  {
+    "group": "sauna",
+    "src": "/images/sauna/wooden-sauna-seated-guest.jpg",
+    "alt": "Guest seated in a wooden sauna room at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 920,
+    "source": "Owner-provided ZIP photo 80151.jpg",
+    "bytes": 85361,
+    "section": "Sauna"
+  },
+  {
+    "group": "sauna",
+    "src": "/images/sauna/sauna-guest-relaxing-on-wooden-bench.jpg",
+    "alt": "Guest relaxing on a wooden sauna bench at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 719,
+    "height": 888,
+    "source": "Owner-provided ZIP photo 80159.jpg",
+    "bytes": 78231,
+    "section": "Sauna"
+  },
+  {
+    "group": "sauna",
+    "src": "/images/sauna/sauna-relaxation-room.jpg",
+    "alt": "Sauna relaxation room at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 901,
+    "source": "Owner-provided ZIP photo 80161.jpg",
+    "bytes": 95535,
+    "section": "Sauna"
+  },
+  {
+    "group": "bar",
+    "src": "/images/bar-nightclub/bar-lounge-illuminated-drinks-display.jpg",
+    "alt": "Illuminated bar lounge and drinks display at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 1280,
+    "height": 960,
+    "source": "Owner-provided ZIP photo 79529.jpg",
+    "bytes": 266946,
+    "section": "Bar interior"
+  },
+  {
+    "group": "bar",
+    "src": "/images/bar-nightclub/bar-bottles-chilling-for-service.jpg",
+    "alt": "Bottles chilling for bar service at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 1103,
+    "source": "Owner-provided ZIP photo 80073.jpg",
+    "bytes": 142346,
+    "section": "Drinks"
+  },
+  {
+    "group": "bar",
+    "src": "/images/bar-nightclub/cocktails-served-at-the-bar.jpg",
+    "alt": "Cocktails served at Costa Rica Breeze in Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 981,
+    "source": "Owner-provided ZIP photo 80843.jpg",
+    "bytes": 90521,
+    "section": "Cocktails"
+  },
+  {
+    "group": "bar",
+    "src": "/images/bar-nightclub/bartender-pouring-a-cocktail.jpg",
+    "alt": "Bartender pouring a cocktail at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 735,
+    "height": 931,
+    "source": "Owner-provided ZIP photo 80885.jpg",
+    "bytes": 72017,
+    "section": "Cocktails"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/restaurant/grilled-chicken-and-sides.jpg",
+    "alt": "Grilled chicken served with sides at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 720,
+    "height": 900,
+    "source": "Owner-provided ZIP photo 80855.jpg",
+    "bytes": 150599,
+    "section": "More dining"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/restaurant/pasta-and-grilled-chicken.jpg",
+    "alt": "Pasta and grilled chicken served at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 981,
+    "source": "Owner-provided ZIP photo 80867.jpg",
+    "bytes": 128715,
+    "section": "Fast food and western"
+  },
+  {
+    "group": "restaurant",
+    "src": "/images/restaurant/mixed-grill-platter.jpg",
+    "alt": "Mixed grill platter served at Costa Rica Breeze, Makerere Kavule, Kampala",
+    "width": 736,
+    "height": 920,
+    "source": "Owner-provided ZIP photo 80874.jpg",
+    "bytes": 159085,
+    "section": "Grills and BBQ"
+  },
+  {
     "group": "restaurant",
     "src": "/images/restaurant/restaurant-plated-meal-with-rice-and-side-dishes-makerere.jpg",
     "alt": "Plated meal with rice and side dishes at Costa Rica Breeze Makerere, Kampala",

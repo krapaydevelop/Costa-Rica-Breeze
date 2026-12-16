@@ -3,6 +3,14 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { getFaqs } from "@/lib/content/faqs";
 import { FaqList } from "@/components/faqs/faq-list";
 import { DpoLink } from "@/components/dpo-link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact Costa Rica Breeze Leisure Hub | Kampala",
+  description:
+    "Telephone, WhatsApp, reservation and general enquiry details for Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala.",
+  alternates: { canonical: "/contact" },
+};
 
 export default async function ContactPage() {
   const faqs = await getFaqs();
@@ -10,8 +18,7 @@ export default async function ContactPage() {
     <main className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="text-4xl font-bold tracking-tight">Contact</h1>
       <p className="mt-4 text-lg text-surface-charcoal/80">
-        Send us an enquiry and we will get back to you. You can also call
-        +256 774 313 967 or WhatsApp us directly.
+        General enquiries and reservation requests may be sent using the form. Telephone contact is available at +256 774 313 967; WhatsApp enquiries can be sent directly to Costa Rica Breeze Leisure Hub.
       </p>
       <div className="mt-8 max-w-2xl">
         <ContactForm />

@@ -6,17 +6,17 @@ export const departmentPages = {
   restaurant: {
     department: "Restaurant",
     eyebrow: "Dining / Makerere Kavule",
-    title: "A table for every kind of day.",
+    title: "Restaurant and dining",
     description:
-      "Explore Ugandan and Continental cuisine at Costa Rica Breeze, with indoor and outdoor seating in Makerere Kavule. Our venue operates 24 hours.",
+      "The restaurant at Costa Rica Breeze Leisure Hub serves Ugandan and Continental cuisine, with indoor and outdoor seating in Makerere Kavule, Kampala. The venue's published hours are 24 hours a day.",
     image: getOwnerPhoto("restaurant")?.src,
     imageAlt: getOwnerPhoto("restaurant")?.alt,
     imageLabel: "Restaurant",
-    detailHeading: "A relaxed place to dine",
+    detailHeading: "Hospitality and dining",
     detail:
-      "Join us on Bombo Road for a restaurant experience with indoor and outdoor seating. Costa Rica Breeze is open 24 hours.",
+      "Dining forms part of the venue's wider hospitality and leisure offering on Bombo Road. Its published opening hours are 24 hours daily.",
     pendingLabel: "Menu and prices / owner update pending",
-    pendingCopy: "Menu and prices available on request - call or WhatsApp.",
+    pendingCopy: "Current menu details and prices should be confirmed directly with the venue.",
     related: [
       { label: "Bar & Nightclub", href: "/bar-nightclub" },
       { label: "Events", href: "/events" },
@@ -25,19 +25,19 @@ export const departmentPages = {
   barNightclub: {
     department: "Bar & Nightclub",
     eyebrow: "Bar and nightlife / Makerere Kavule",
-    title: "Make room for a night out.",
+    title: "Bar and nightlife",
     description:
-      "Meet up for drinks, live entertainment and sports screenings at Costa Rica Breeze in Makerere Kavule. The venue is open 24 hours.",
+      "The Makerere Kavule venue includes bar and nightlife services, live entertainment and sports screenings. Current schedules and service details should be confirmed directly.",
     image: "/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.webp",
     imageAlt:
       "Warmly lit bar counter, illuminated bottle shelves and guest seating at Costa Rica Breeze in Makerere Kavule, Kampala",
     imageLabel: "Warmly lit bar counter",
     detailHeading: "Drinks, entertainment and sports",
     detail:
-      "Costa Rica Breeze brings bar service together with live entertainment and sports screenings. Contact us for current information.",
+      "Bar services form part of Costa Rica Breeze Leisure Hub's hospitality offering. Live entertainment and sports screenings are also listed among the venue's activities.",
     pendingLabel: "Drinks and event details / owner update pending",
     pendingCopy:
-      "Current drinks information and event schedules are not published. Call or WhatsApp to confirm current availability.",
+      "Current drinks information, event schedules and availability should be confirmed directly with the venue.",
     related: [
       { label: "Restaurant", href: "/restaurant" },
       { label: "Events", href: "/events" },
@@ -46,18 +46,18 @@ export const departmentPages = {
   saunaSteam: {
     department: "Sauna & Steam",
     eyebrow: "Wellness / Makerere Kavule",
-    title: "A pause in your day.",
+    title: "Wellness and relaxation",
     description:
-      "Unwind with the Sauna & Steam experience at Costa Rica Breeze in Makerere Kavule. Contact us to confirm current availability.",
+      "Costa Rica Breeze lists sauna, steam bath and massage among its wellness and relaxation services in Makerere Kavule, Kampala. Current availability and service details should be confirmed directly.",
     image: getOwnerPhoto("sauna")?.src,
     imageAlt: getOwnerPhoto("sauna")?.alt,
     imageLabel: "Sauna & Steam",
-    detailHeading: "Make time to unwind",
+    detailHeading: "Sauna, steam and massage",
     detail:
-      "Sauna and steam are part of the leisure offering at Costa Rica Breeze. Reach out before visiting to confirm availability.",
+      "Sauna, steam bath and massage are listed as part of the venue's wellness offering. Availability, conditions and prices should be confirmed before a visit.",
     pendingLabel: "Packages and prices / owner update pending",
     pendingCopy:
-      "Package details and prices are awaiting owner confirmation. Call or WhatsApp for current information.",
+      "Package details, prices and current availability should be confirmed directly with the venue.",
     related: [
       { label: "Salon & Barbershop", href: "/salon-barbershop" },
       { label: "Car Wash", href: "/car-wash" },
@@ -66,18 +66,18 @@ export const departmentPages = {
   salonBarbershop: {
     department: "Salon & Barbershop",
     eyebrow: "Personal care / Makerere Kavule",
-    title: "Time for a freshen-up.",
+    title: "Salon and barbershop",
     description:
-      "Salon and barbershop services are available at Costa Rica Breeze in Makerere Kavule. Contact us to confirm what is currently offered.",
+      "Salon and barbershop services form part of Costa Rica Breeze Leisure Hub's personal-care offering in Makerere Kavule, Kampala. Current treatments and availability should be confirmed directly.",
     image: getOwnerPhoto("salon")?.src,
     imageAlt: getOwnerPhoto("salon")?.alt,
     imageLabel: "Salon & Barbershop",
-    detailHeading: "Personal care at the venue",
+    detailHeading: "Personal-care services",
     detail:
-      "Find the salon and barbershop at Costa Rica Breeze on Bombo Road. Please contact the team to check current service availability.",
+      "The salon and barbershop add a personal-care component to the venue's multi-service offering on Bombo Road.",
     pendingLabel: "Services and prices / owner update pending",
     pendingCopy:
-      "The service list and prices are awaiting owner confirmation. Call or WhatsApp for current information.",
+      "Service details, prices and current availability should be confirmed directly with the venue.",
     related: [
       { label: "Sauna & Steam", href: "/sauna-steam" },
       { label: "Restaurant", href: "/restaurant" },
@@ -86,18 +86,18 @@ export const departmentPages = {
   carWash: {
     department: "Car Wash",
     eyebrow: "On the move / Makerere Kavule",
-    title: "A cleaner stop along your route.",
+    title: "Vehicle care",
     description:
-      "Visit the Car Wash at Costa Rica Breeze on Bombo Road in Makerere Kavule. Contact us to check current availability.",
+      "A car-washing service is listed among the facilities at Costa Rica Breeze Leisure Hub on Bombo Road in Makerere Kavule, Kampala. Current availability should be confirmed directly.",
     image: getOwnerPhoto("carWash")?.src,
     imageAlt: getOwnerPhoto("carWash")?.alt,
     imageLabel: "Car Wash",
-    detailHeading: "A convenient stop on Bombo Road",
+    detailHeading: "Car-washing service",
     detail:
-      "The car wash is part of the Costa Rica Breeze venue. Get in touch before arriving to confirm availability.",
+      "Vehicle care broadens the venue's service range beyond hospitality, wellness and entertainment. Current service details should be confirmed before a visit.",
     pendingLabel: "Packages and prices / owner update pending",
     pendingCopy:
-      "The available packages and prices are awaiting owner confirmation. Call or WhatsApp for current information.",
+      "Available packages, prices and current operating arrangements should be confirmed directly with the venue.",
     related: [
       { label: "Restaurant", href: "/restaurant" },
       { label: "Salon & Barbershop", href: "/salon-barbershop" },
@@ -106,17 +106,17 @@ export const departmentPages = {
   events: {
     department: "Events",
     eyebrow: "Gatherings / Makerere Kavule",
-    title: "Bring your gathering to Costa Rica Breeze.",
+    title: "Events and venue enquiries",
     description:
-      "Contact our team about event and venue enquiries in Makerere Kavule. Dates, availability and event details are confirmed directly.",
+      "Costa Rica Breeze accepts event and venue enquiries in Makerere Kavule, Kampala. Dates, availability and event arrangements are confirmed directly with the establishment.",
     image: getOwnerPhoto("events")?.src,
     imageAlt: getOwnerPhoto("events")?.alt,
     imageLabel: "Events",
-    detailHeading: "A venue for your enquiry",
+    detailHeading: "Event information",
     detail:
-      "Talk to the Costa Rica Breeze team about your event enquiry and the venue. Availability and arrangements are confirmed directly.",
+      "Event dates, availability and arrangements are not listed here and should be confirmed directly with the venue.",
     pendingLabel: "Upcoming events / owner update pending",
-    pendingCopy: "Upcoming events will be listed here - call or WhatsApp for venue enquiries.",
+    pendingCopy: "Upcoming event listings are not currently published. Event details can be confirmed directly with the venue.",
     related: [
       { label: "Bar & Nightclub", href: "/bar-nightclub" },
       { label: "Restaurant", href: "/restaurant" },

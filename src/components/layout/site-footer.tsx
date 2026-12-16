@@ -13,7 +13,7 @@ export function SiteFooter() {
             Costa Rica Breeze
           </p>
           <p className="mt-2 text-sm text-surface-ivory/70">
-            Leisure Restaurant &amp; Bar in Makerere Kavule, Kampala.
+            Multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.
           </p>
         </div>
         <div>

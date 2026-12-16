@@ -7,13 +7,7 @@ export const metadata: Metadata = {
     "Website Use Policy and Acceptable Use Policy for the Costa Rica Breeze Leisure Restaurant & Bar official website.",
 };
 
-// TODO(owner): resolve two inconsistencies before relying on this page:
-// 1. §6/§15/§17 reference https://costaricabreezeleisurehub.com — the live site is
-//    currently https://costa-rica-breeze.vercel.app. If the custom domain is not yet
-//    provisioned and DNS-pointed, this policy references a URL that does not resolve.
-// 2. §11 and §17 reference manager@costaricabreezeleisurehub.com — earlier in this
-//    project the DPO contact was infofizokratel@gmail.com. Confirm whether these are
-//    the same contact or two distinct addresses, and update one document to match.
+// The custom domain is not yet purchased; use the currently deployed site URL until it is configured.
 
 const sections = [
   {
@@ -130,7 +124,7 @@ const sections = [
     paragraphs: [
       "This policy may be updated to reflect changes in legislation, technology, business operations and website functionality.",
       "The current version will be published at the official website:",
-      "https://costaricabreezeleisurehub.com",
+      "https://costa-rica-breeze.vercel.app",
       "The effective date will be displayed on the applicable policy version.",
     ],
   },
@@ -145,9 +139,9 @@ const sections = [
     title: "17. Official Business Contact",
     paragraphs: [
       "Business Name: Costa Rica Breeze Leisure Restaurant & Bar",
-      "Official Website: https://costaricabreezeleisurehub.com",
+      "Official Website: https://costa-rica-breeze.vercel.app",
       "Management Email: manager@costaricabreezeleisurehub.com",
-      "Telephone and WhatsApp: +256 774 313 967",
+      "Telephone: +256 774 313 967. WhatsApp: +256 702 422 156.",
       "Physical Location: Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda.",
       "Registered Legal Entity: Costa Rica Breeze Leisure Hubs",
     ],
@@ -179,7 +173,7 @@ export default function TermsPage() {
             <p><strong>Effective Date:</strong> 1 December 2026</p>
             <p><strong>Version:</strong> 1.0</p>
             <p><strong>Business:</strong> Costa Rica Breeze Leisure Restaurant &amp; Bar</p>
-            <p><strong>Official Website:</strong> https://costaricabreezeleisurehub.com</p>
+            <p><strong>Official Website:</strong> https://costa-rica-breeze.vercel.app</p>
             <p><strong>Official Management Email:</strong> manager@costaricabreezeleisurehub.com</p>
             <p>
               <strong>Location:</strong> Makerere Kavule, Bombo Road, next to Tosha Petrol

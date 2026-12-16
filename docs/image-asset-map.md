@@ -67,3 +67,17 @@ Images were copied unchanged from the owner supplied folder; source originals re
 | 🥃.jpg | bar-nightclub-whisky-served-in-glasses-kampala-2.jpg | `public/images/bar-nightclub/bar-nightclub-whisky-served-in-glasses-kampala-2.jpg` |
 | TripAdvisor-Write-A-Review-www.tripadvisor.com_UserReviewEdit-d34681960_m=68676.png | trust-tripadvisor-review-qr.png | `public/images/trust/trust-tripadvisor-review-qr.png` |
 | Costa Rica Breeze Logo.jpg | costa-rica-breeze-logo.jpg | `public/images/brand` (existing identical asset) |
+
+
+## Updated owner-supplied images (2026-12-14)
+
+The following website image assets were refreshed from `C:\Users\joey\Downloads\costa (1).zip`. The supplied archive remains unchanged.
+
+| Archive file | Website asset |
+|---|---|
+| `70046.jpg` | `public/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.webp` |
+| `70048.jpg` | `public/images/bar-nightclub/costa-rica-breeze-bar-counter-warm-lighting-makerere.webp` |
+| `70050.jpg` | `public/images/bar-nightclub/costa-rica-breeze-bar-counter-blue-accent-makerere.webp` |
+| `68543.jpg` | `public/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.webp` |
+| `70500.png` | `public/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.webp` |
+| `70504.png` | `public/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.webp` |

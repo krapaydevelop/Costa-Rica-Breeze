@@ -1,10 +1,11 @@
-// Server-only. Do not import from a client component.
+﻿// Server-only. Do not import from a client component.
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 
 export type GalleryImage = {
   id: string;
   department_id: string | null;
+  department?: { slug: string; name: string } | null;
   title: string | null;
   description: string | null;
   image_url: string;
@@ -21,7 +22,7 @@ export async function getGalleryImages(options?: {
     const supabase = createServerSupabaseClient();
     let q = supabase
       .from("gallery_images")
-      .select("*")
+      .select("*, department:departments(slug, name)")
       .eq("published", true)
       .order("display_order", { ascending: true });
     if (options?.departmentSlug) {

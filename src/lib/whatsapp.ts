@@ -1,5 +1,5 @@
 export const PRIMARY_PHONE = "+256 774 313 967";
-export const WHATSAPP_NUMBER = "256774313967";
+export const WHATSAPP_NUMBER = "256702422156";
 export const TEL_LINK = "tel:+256774313967";
 
 export type Department =
@@ -24,7 +24,7 @@ const messages: Record<Department, string> = {
     "Hello Costa Rica Breeze, I would like to enquire about your car wash services.",
   Events:
     "Hello Costa Rica Breeze, I would like to enquire about hosting an event at your venue.",
-  General: "Hello Costa Rica Breeze, I would like to make an enquiry.",
+  General: "Hello Costa Rica Breeze Leisure Hub, I would like to make an enquiry about your services.",
 };
 
 export function getWhatsAppLink(

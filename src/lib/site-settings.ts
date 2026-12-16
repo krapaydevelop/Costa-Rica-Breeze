@@ -12,16 +12,16 @@ export type SiteSettings = {
 };
 
 const FALLBACK: SiteSettings = {
-  display_name: "Costa Rica Breeze Leisure Restaurant & Bar",
+  display_name: "Costa Rica Breeze Leisure Hub",
   description:
-    "Discover Costa Rica Breeze Leisure Restaurant & Bar, your destination for dining, drinks, entertainment and leisure in Makerere Kavule, Kampala.",
+    "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda. Its services include dining, bar and nightlife, wellness, personal care, car washing, and event enquiries.",
   phone: "+256 774 313 967",
-  whatsapp: "256774313967",
+  whatsapp: "256702422156",
   address:
     "Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda",
-  hero_heading: "Eat. Unwind. Celebrate.",
+  hero_heading: "Hospitality, leisure and entertainment.",
   hero_description:
-    "Discover Costa Rica Breeze Leisure Restaurant & Bar, your destination for dining, drinks, entertainment and leisure in Makerere Kavule, Kampala.",
+    "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.",
 };
 
 export async function getSiteSettings(): Promise<SiteSettings> {
