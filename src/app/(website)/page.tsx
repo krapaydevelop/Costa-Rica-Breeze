@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TikTokSection } from "@/components/homepage/tiktok-section";
 import { LocationSection } from "@/components/location/location-section";
-import { getOwnerPhoto, getOwnerPhotoBySource, OWNER_PHOTOS } from "@/lib/owner-photos";
+import { getOwnerPhoto, OWNER_PHOTOS } from "@/lib/owner-photos";
 
 const homeTitle = "Costa Rica Breeze Leisure Hub | Makerere Kavule, Kampala";
 const homeDescription =
@@ -38,15 +38,21 @@ type Experience = {
 
 const experiences: Experience[] = [
   { title: "Restaurant", category: "Dining", href: "/restaurant", image: getOwnerPhoto("restaurant")?.src, alt: getOwnerPhoto("restaurant")?.alt, summary: "The restaurant serves Ugandan and Continental cuisine, with indoor and outdoor seating.", index: "01" },
-  { title: "Bar & Nightclub", category: "Drinks and nightlife", href: "/bar-nightclub", image: getOwnerPhoto("bar")?.src, alt: getOwnerPhoto("bar")?.alt, summary: "The bar and nightlife facilities host drinks, live entertainment and sports screenings.", index: "02" },
+  { title: "Bar & Nightclub", category: "Drinks and nightlife", href: "/bar-nightclub", image: "/images/venue/costa-rica-breeze-bar-seating-makerere-kampala.jpg", alt: "Guest seating and illuminated bar at Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala", summary: "The bar and nightlife facilities host drinks, live entertainment and sports screenings.", index: "02" },
   { title: "Sauna & Steam", category: "Wellness", href: "/sauna-steam", image: getOwnerPhoto("sauna")?.src, alt: getOwnerPhoto("sauna")?.alt, summary: "Sauna and steam facilities form part of the venue's wellness offering. Availability should be confirmed.", index: "03" },
   { title: "Salon & Barbershop", category: "Personal care", href: "/salon-barbershop", image: getOwnerPhoto("salon")?.src, alt: getOwnerPhoto("salon")?.alt, summary: "Salon and barbershop services add a personal-care component to the venue.", index: "04" },
   { title: "Car Wash", category: "Vehicle care", href: "/car-wash", image: getOwnerPhoto("carWash")?.src, alt: getOwnerPhoto("carWash")?.alt, summary: "A car-washing service is listed among the venue's facilities. Current availability should be confirmed.", index: "05" },
   { title: "Events", category: "Entertainment", href: "/events", image: getOwnerPhoto("events")?.src, alt: getOwnerPhoto("events")?.alt, summary: "The venue accepts event enquiries; dates and arrangements are confirmed directly.", index: "06" },
 ];
 
-const heroPhoto = getOwnerPhotoBySource("70046.jpg");
-const barPhoto = getOwnerPhoto("bar");
+const heroPhoto = {
+  src: "/images/venue/costa-rica-breeze-welcome-bar-makerere-kampala.jpg",
+  alt: "Illuminated bar shelves, counter and seating at Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala",
+};
+const barPhoto = {
+  src: "/images/venue/costa-rica-breeze-bar-interior-makerere-kampala.jpg",
+  alt: "Bar counter, illuminated bottle displays and football screen at Costa Rica Breeze Leisure Hub, Kampala",
+};
 const foodPhoto = getOwnerPhoto("restaurant");
 const reviewPhoto = OWNER_PHOTOS.find((photo) => photo.group === "trust");
 
@@ -64,7 +70,7 @@ export default function HomePage() {
               A multi-service<br /><span className="font-normal italic text-accent-gold">leisure</span><br />destination.
             </h1>
             <p className="mt-6 max-w-lg text-base leading-7 text-surface-ivory/80 sm:text-lg">
-              Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala. Its services span dining, bar and nightlife, wellness, personal care, vehicle care and entertainment.
+              Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure destination in Makerere Kavule, Kampala. It brings together dining, bar services, wellness, personal care, vehicle care and entertainment in one location.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="inline-flex min-h-12 items-center justify-center bg-accent-gold px-6 py-3 text-sm font-bold text-brand-emerald transition-colors hover:bg-accent-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-forest">
@@ -74,15 +80,15 @@ export default function HomePage() {
                 View services
               </Link>
             </div>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-surface-ivory/60">Open 24 hours · Every day</p>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-surface-ivory/60">Contact the venue to confirm today’s hours</p>
           </div>
           <figure className="relative min-h-[340px] sm:min-h-[470px] md:min-h-[540px]">
             <div className="absolute inset-0 translate-x-3 translate-y-3 border border-accent-gold/50 sm:translate-x-5 sm:translate-y-5" />
-            {heroPhoto && <Image src={heroPhoto.src} alt={heroPhoto.alt} fill priority sizes="(max-width: 768px) 100vw, 56vw" className="object-cover" />}
+            <Image src={heroPhoto.src} alt={heroPhoto.alt} fill priority sizes="(max-width: 768px) 100vw, 56vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-forest/60 via-transparent to-black/10" />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
-              <span className="max-w-xs text-xs font-semibold uppercase leading-5 tracking-[0.15em] text-white sm:text-sm">Bar interior at Costa Rica Breeze</span>
-              <span className="shrink-0 text-xs text-white/75">Makerere Kavule, Kampala</span>
+            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 pr-20 sm:p-7">
+              <span className="max-w-xs text-xs font-semibold uppercase leading-5 tracking-[0.15em] text-white sm:text-sm">Bar interior at Costa Rica Breeze Leisure Hub</span>
+              <span className="hidden shrink-0 text-xs text-white/75 sm:inline">Makerere Kavule, Kampala</span>
             </figcaption>
             <span className="absolute -left-3 top-8 hidden -rotate-90 text-[10px] font-semibold uppercase tracking-[0.25em] text-accent-gold md:block">Costa Rica Breeze · Kampala</span>
           </figure>
@@ -92,7 +98,7 @@ export default function HomePage() {
       <section className="border-b border-surface-charcoal/10 bg-surface-ivory">
         <div className="mx-auto grid max-w-7xl gap-5 px-5 py-6 sm:px-8 md:grid-cols-3 md:gap-8">
           <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Location</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Makerere Kavule · Bombo Road</p></div>
-          <div className="md:border-x md:border-surface-charcoal/10 md:px-8"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Published hours</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Open 24 hours, every day</p></div>
+          <div className="md:border-x md:border-surface-charcoal/10 md:px-8"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Hours</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Contact us to confirm today’s schedule</p></div>
           <div className="flex items-center justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Contact</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Reservations and general enquiries</p></div><Link href="/contact" className="text-sm font-bold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Contact details ↗</Link></div>
         </div>
       </section>

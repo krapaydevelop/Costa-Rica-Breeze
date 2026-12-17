@@ -1,12 +1,14 @@
 "use client";
 import { useState, Suspense } from "react";
 import { createClientSupabaseClient as createClient } from "@/lib/supabase/client";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/admin/dashboard";
+  const requestedNext = searchParams.get("next");
+  const next = requestedNext?.startsWith("/admin/") && !requestedNext.startsWith("//")
+    ? requestedNext
+    : "/admin/dashboard";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -23,8 +25,8 @@ function LoginForm() {
       setLoading(false);
       return;
     }
-    router.push(next);
-    router.refresh();
+    // Load the protected route after the browser has persisted auth cookies.
+    window.location.assign(next);
   }
 
   return (
