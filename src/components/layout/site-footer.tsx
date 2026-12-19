@@ -52,7 +52,7 @@ export function SiteFooter() {
             <li>Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda</li>
             <li>
               <a href={getTelLink()} className="hover:text-accent-gold">
-                +256 774 313 967
+                +256 740 517 889
               </a>
             </li>
             <li>

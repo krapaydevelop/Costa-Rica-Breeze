@@ -11,13 +11,13 @@ const ENV_KEYS = [
 const saved = new Map<string, string | undefined>();
 
 afterEach(() => {
-  for (const [k, v] of saved) {
+  saved.forEach((v, k) => {
     if (v === undefined) {
       delete process.env[k];
     } else {
       process.env[k] = v;
     }
-  }
+  });
   saved.clear();
 });
 

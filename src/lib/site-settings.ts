@@ -15,7 +15,7 @@ const FALLBACK: SiteSettings = {
   display_name: "Costa Rica Breeze Leisure Hub",
   description:
     "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda. Its services include dining, bar and nightlife, wellness, personal care, car washing, and event enquiries.",
-  phone: "+256 774 313 967",
+  phone: "+256 740 517 889",
   whatsapp: "256702422156",
   address:
     "Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda",

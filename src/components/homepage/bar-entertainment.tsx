@@ -11,7 +11,7 @@ export async function BarEntertainment() {
         {items.length === 0 ? (
           <EmptyState>
             <span className="text-surface-ivory/70">
-              Bar specials and entertainment updates coming soon. Call +256 774 313 967.
+              Bar specials and entertainment updates coming soon. Call +256 740 517 889.
             </span>
           </EmptyState>
         ) : (

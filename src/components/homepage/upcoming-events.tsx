@@ -11,7 +11,7 @@ export async function UpcomingEvents() {
         {items.length === 0 ? (
           <EmptyState>
             <span className="text-surface-ivory/70">
-              No events currently scheduled. Call +256 774 313 967.
+              No events currently scheduled. Call +256 740 517 889.
             </span>
           </EmptyState>
         ) : (

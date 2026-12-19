@@ -40,7 +40,7 @@ export function VenueMap() {
             <br />
             Next to Tosha Petrol Station, Kampala
             <br />
-            +256 774 313 967
+            +256 740 517 889
           </Popup>
         </Marker>
       </MapContainer>

@@ -36,7 +36,7 @@ export function DeptHero({ name, description, department }: DeptHeroProps) {
             href={getTelLink()}
             className="rounded bg-accent-gold px-5 py-2.5 text-sm font-medium text-brand-emerald hover:bg-accent-amber"
           >
-            Call +256 774 313 967
+            Call +256 740 517 889
           </a>
           <a
             href={getWhatsAppLink(department)}

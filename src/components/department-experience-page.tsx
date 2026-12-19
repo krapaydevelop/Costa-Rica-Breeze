@@ -58,7 +58,7 @@ export function DepartmentExperiencePage({
                 className="inline-flex min-h-12 items-center justify-center border px-5 py-3 text-sm font-semibold hover:bg-white/10"
                 style={{ borderColor: colors.ivory, color: colors.ivory }}
               >
-                Call +256 774 313 967
+                Call +256 740 517 889
               </a>
             </div>
           </div>

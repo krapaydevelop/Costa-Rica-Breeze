@@ -8,7 +8,7 @@ export default function PrivacyPage() {
         <h1 className="text-3xl font-semibold tracking-tight">Privacy Policy</h1>
         <p className="mt-4 text-surface-charcoal/80">
           The full policy is being finalised. For data protection enquiries, please
-          contact us at +256 774 313 967.
+          contact us at +256 740 517 889.
         </p>
         <section
           className="mt-10 border-t border-surface-charcoal/10 pt-8"

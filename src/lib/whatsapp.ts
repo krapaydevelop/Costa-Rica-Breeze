@@ -1,6 +1,6 @@
-export const PRIMARY_PHONE = "+256 774 313 967";
+export const PRIMARY_PHONE = "+256 740 517 889";
 export const WHATSAPP_NUMBER = "256702422156";
-export const TEL_LINK = "tel:+256774313967";
+export const TEL_LINK = "tel:+256740517889";
 
 export type Department =
   | "Restaurant"

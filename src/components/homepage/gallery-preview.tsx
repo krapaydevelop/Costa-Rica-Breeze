@@ -10,7 +10,7 @@ export async function GalleryPreview() {
       <div className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="text-3xl font-semibold tracking-tight">Gallery</h2>
         {items.length === 0 ? (
-          <EmptyState>Photographs coming soon. Call +256 774 313 967 to arrange a visit.</EmptyState>
+          <EmptyState>Photographs coming soon. Call +256 740 517 889 to arrange a visit.</EmptyState>
         ) : (
           <GalleryGrid items={items} />
         )}

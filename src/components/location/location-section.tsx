@@ -49,10 +49,10 @@ export function LocationSection() {
           </address>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="tel:+256774313967"
+              href="tel:+256740517889"
               className="font-semibold text-brand-emerald underline underline-offset-4"
             >
-              +256 774 313 967
+              +256 740 517 889
             </a>
             <a
               href={GOOGLE_MAPS_LISTING}

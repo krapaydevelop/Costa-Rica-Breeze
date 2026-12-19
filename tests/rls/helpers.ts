@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { testTokensPath } from "./token-path";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -11,8 +11,7 @@ interface Tokens {
 }
 
 function loadTokens(): Tokens {
-  const tokenFile = join(process.cwd(), ".test-tokens.json");
-  return JSON.parse(readFileSync(tokenFile, "utf-8"));
+  return JSON.parse(readFileSync(testTokensPath, "utf-8"));
 }
 
 export function signInAs(email: string) {

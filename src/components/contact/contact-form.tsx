@@ -54,7 +54,7 @@ export function ContactForm() {
           kind: "error",
           message:
             data.error ??
-            "Enquiry system not yet configured. Please call +256 774 313 967.",
+            "Enquiry system not yet configured. Please call +256 740 517 889.",
         });
       } else {
         setResult({
@@ -65,7 +65,7 @@ export function ContactForm() {
     } catch {
       setResult({
         kind: "error",
-        message: "Network error. Please call +256 774 313 967.",
+        message: "Network error. Please call +256 740 517 889.",
       });
     } finally {
       setSubmitting(false);

@@ -31,32 +31,44 @@ describe("bookings RLS", () => {
 
   it("test-staff-restaurant can UPDATE own-department booking status", async () => {
     const admin = createAdminClient();
-    const { data: bookings } = await staffClient.from("bookings").select("id, status").eq("department_id", restaurantDeptId).limit(1);
-    if (!bookings || bookings.length === 0) {
-      const { data: inserted } = await admin.from("bookings").insert({
-        department_id: restaurantDeptId,
-        booking_type: "restaurant",
-        customer_name: "RLS Test Booking",
-        phone: "+256700000001",
-        requested_date: "2026-12-15",
-        status: "Pending",
-      }).select("id, status").single();
-      expect(inserted).not.toBeNull();
+    const { data: inserted, error: insertError } = await admin.from("bookings").insert({
+      department_id: restaurantDeptId,
+      booking_type: "restaurant",
+      customer_name: "RLS Test Booking",
+      phone: "+256700000001",
+      requested_date: "2026-12-15",
+      status: "Pending",
+    }).select("id, status").single();
+    expect(insertError).toBeNull();
+    expect(inserted).not.toBeNull();
+    try {
       const { data: updated, error } = await staffClient.from("bookings").update({ status: "Contacted" }).eq("id", inserted!.id).select();
       expect(error).toBeNull();
       expect((updated ?? []).length).toBe(1);
+      expect(updated![0].status).toBe("Contacted");
+    } finally {
       await admin.from("bookings").delete().eq("id", inserted!.id);
-      return;
     }
-    const target = bookings[0];
-    const { data: updated, error } = await staffClient.from("bookings").update({ status: "Contacted" }).eq("id", target.id).select();
-    expect(error).toBeNull();
-    expect((updated ?? []).length).toBe(1);
   }, 30000);
 
   it("test-staff-restaurant UPDATE on Bar-department booking affects 0 rows", async () => {
-    const { data, error } = await staffClient.from("bookings").update({ status: "Contacted" }).eq("department_id", barDeptId).select();
-    expect(error !== null || (data ?? []).length === 0).toBe(true);
+    const admin = createAdminClient();
+    const { data: inserted, error: insertError } = await admin.from("bookings").insert({
+      department_id: barDeptId,
+      booking_type: "restaurant",
+      customer_name: "RLS Cross Department Test",
+      phone: "+256700000003",
+      requested_date: "2026-12-15",
+      status: "Pending",
+    }).select("id").single();
+    expect(insertError).toBeNull();
+    expect(inserted).not.toBeNull();
+    try {
+      const { data, error } = await staffClient.from("bookings").update({ status: "Contacted" }).eq("id", inserted!.id).select();
+      expect(error !== null || (data ?? []).length === 0).toBe(true);
+    } finally {
+      await admin.from("bookings").delete().eq("id", inserted!.id);
+    }
   }, 30000);
 
   it("test-super can UPDATE any booking status", async () => {

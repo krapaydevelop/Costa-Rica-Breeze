@@ -41,7 +41,7 @@ export function SiteHeader() {
           <Link href="/contact" className="rounded px-3 py-2 text-sm text-white" style={{ backgroundColor: tokens.colors.gold }}>
             Book Now
           </Link>
-          <a href="tel:+256774313967" className="hidden rounded px-3 py-2 text-sm text-white sm:inline-flex">
+          <a href="tel:+256740517889" className="hidden rounded px-3 py-2 text-sm text-white sm:inline-flex">
             Call
           </a>
         </div>

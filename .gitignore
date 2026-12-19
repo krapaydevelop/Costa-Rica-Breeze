@@ -8,6 +8,7 @@
 
 # testing
 /coverage
+.test-tokens.json
 
 # next.js
 /.next/

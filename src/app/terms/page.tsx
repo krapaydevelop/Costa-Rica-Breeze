@@ -141,7 +141,7 @@ const sections = [
       "Business Name: Costa Rica Breeze Leisure Restaurant & Bar",
       "Official Website: https://costa-rica-breeze.vercel.app",
       "Management Email: manager@costaricabreezeleisurehub.com",
-      "Telephone: +256 774 313 967. WhatsApp: +256 702 422 156.",
+      "Telephone: +256 740 517 889. WhatsApp: +256 702 422 156.",
       "Physical Location: Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda.",
       "Registered Legal Entity: Costa Rica Breeze Leisure Hubs",
     ],

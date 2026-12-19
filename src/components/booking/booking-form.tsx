@@ -48,7 +48,7 @@ export function BookingForm() {
           kind: "error",
           message:
             data.error ??
-            "Booking system not yet configured. Please call +256 774 313 967.",
+            "Booking system not yet configured. Please call +256 740 517 889.",
         });
       } else {
         setResult({
@@ -60,7 +60,7 @@ export function BookingForm() {
     } catch {
       setResult({
         kind: "error",
-        message: "Network error. Please call +256 774 313 967.",
+        message: "Network error. Please call +256 740 517 889.",
       });
     } finally {
       setSubmitting(false);

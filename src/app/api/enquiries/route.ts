@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Enquiry system not yet configured. Please call +256 774 313 967.",
+          "Enquiry system not yet configured. Please call +256 740 517 889.",
       },
       { status: 503 }
     );
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     return NextResponse.json(
-      { error: "Unable to save enquiry. Please call +256 774 313 967." },
+      { error: "Unable to save enquiry. Please call +256 740 517 889." },
       { status: 500 }
     );
   }

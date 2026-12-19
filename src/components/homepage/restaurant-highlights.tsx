@@ -10,7 +10,7 @@ export async function RestaurantHighlights() {
         <h2 className="text-3xl font-semibold tracking-tight">Restaurant Highlights</h2>
         {items.length === 0 ? (
           <EmptyState>
-            Signature dishes will appear here soon. Call +256 774 313 967 to ask about
+            Signature dishes will appear here soon. Call +256 740 517 889 to ask about
             today&apos;s specials.
           </EmptyState>
         ) : (

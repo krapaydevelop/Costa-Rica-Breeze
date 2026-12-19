@@ -4,6 +4,7 @@ import { getUnseenCounts } from "@/lib/notifications";
 
 const allLinks = [
   { href: "/admin/dashboard", label: "Overview" },
+  { href: "/admin/crm", label: "CRM inbox" },
   { href: "/admin/menus", label: "Menus" },
   { href: "/admin/services", label: "Services" },
   { href: "/admin/service-packages", label: "Service packages" },
@@ -20,6 +21,7 @@ const allLinks = [
 
 const deptStaffLinks = new Set([
   "/admin/dashboard",
+  "/admin/crm",
   "/admin/menus",
   "/admin/services",
   "/admin/service-packages",

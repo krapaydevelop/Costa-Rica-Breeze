@@ -20,7 +20,7 @@ export function JsonLd() {
       addressCountry: "UG",
     },
     hasMap: "https://maps.app.goo.gl/FnsnfMLjBdUXVHpg7",
-    telephone: "+256774313967",
+    telephone: "+256740517889",
     geo: {
       "@type": "GeoCoordinates",
       latitude: 0.3444968,
