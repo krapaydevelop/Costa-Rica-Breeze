@@ -1,7 +1,7 @@
 # INCIDENT_CRB-001 — Production data touched by test run
 
 **Date:** 2026-12-19 (Africa/Kampala)  
-**Status:** Containment complete; production record left unchanged after schema validation. Isolated test environment remains pending.
+**Status:** Incident containment closed. The enquiry status is valid and was left unchanged. Isolated test-environment provisioning is tracked separately.
 
 ## Summary
 
@@ -57,3 +57,4 @@ The `enquiries.status` check constraint allows `New`, `Open`, `Contacted`, `Reso
 - **Test guard:** Implemented in `tests/global-setup.ts`; it hard-fails on the production project ref and also refuses to run unless `CRB_TEST_ENVIRONMENT=isolated` is configured. Database test execution remains blocked until an isolated Supabase URL and credentials are configured.
 - **RLS fixture safety:** Booking and enquiry update tests now insert their own fixture, update only that fixture, and delete it in `finally`. Token files now use an OS temp path and global teardown removes them.
 - **Supabase branching:** No `SUPABASE_ACCESS_TOKEN` was found in process, user, machine, or `.env.local` configuration. The Management API could not be queried, so project plan and branch availability remain unknown.
+- **Preview:** Staging snapshot `0536835c8f5a87300d7e82483439b4cf7b14f33a` was deployed to [Vercel Preview](https://costa-rica-breeze-2pajmzruu-krapay.vercel.app). The build completed and includes `/admin/crm`. The route currently returns HTTP 500 because Preview has no `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY`; Vercel runtime logs confirmed the missing settings. The guard is present in the deployed source but has not been executed because test runs remain prohibited until an isolated database is configured.
