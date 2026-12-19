@@ -29,7 +29,7 @@ Searched `bookings` and `enquiries` for `updated_at >= 2026-12-19 15:00` and `< 
 | `bookings` | `4c84a0be-13d3-4948-aba2-352ae8c4f94e` | `Contacted` | 15:03:33 | Matches the known RLS test booking fixture. It was created before this run. |
 | `enquiries` | `c35c8b42-a28c-482d-9297-f90b21af7ff0` | `Open` | 15:03:37 | Does not match the known test fixture and was created before this run; treat as a pre-existing, likely genuine enquiry. |
 
-The `enquiries.status` check constraint allows `New`, `Open`, `Contacted`, `Resolved`, and `Closed`; `Open` is valid. The `audit_logs` query returned no entries for either record in this interval, so the enquiry's prior status remains unknown. No attempt was made to restore or otherwise modify either record. **Owner note:** the enquiry currently remains `Open`; review its status manually if needed, without inferring its former value.
+The `enquiries.status` check constraint allows `New`, `Open`, `Contacted`, `Resolved`, and `Closed`; `Open` is valid. The `audit_logs` query returned no entries for either record in this interval, so the enquiry's prior status remains unknown. No attempt was made to restore or otherwise modify either record. **Owner manual review pending:** the enquiry currently remains `Open`; review its status manually when convenient, without inferring its former value.
 
 ## Credential and environment checks
 
@@ -55,6 +55,8 @@ The `enquiries.status` check constraint allows `New`, `Open`, `Contacted`, `Reso
 
 - **Enquiry:** Read-only recheck on 2026-12-19 confirmed status `Open`, valid under the database check constraint. No correction was needed; record remains unchanged.
 - **Test guard:** Implemented in `tests/global-setup.ts`; it hard-fails on the production project ref and also refuses to run unless `CRB_TEST_ENVIRONMENT=isolated` is configured. Database test execution remains blocked until an isolated Supabase URL and credentials are configured.
+- **Guard verification:** The database-free guard unit test passed all 3 cases: production ref rejected, isolated staging ref accepted, and missing isolation flag rejected. The full database suite was not run.
 - **RLS fixture safety:** Booking and enquiry update tests now insert their own fixture, update only that fixture, and delete it in `finally`. Token files now use an OS temp path and global teardown removes them.
 - **Supabase branching:** No `SUPABASE_ACCESS_TOKEN` was found in process, user, machine, or `.env.local` configuration. The Management API could not be queried, so project plan and branch availability remain unknown.
+- **Staging credentials:** `.env.test` remains ignored and absent from Git history, but currently contains only `CRB_TEST_ENVIRONMENT=blocked`; it does not contain a staging URL or keys. No staging database operation was attempted.
 - **Preview:** Staging snapshot `0536835c8f5a87300d7e82483439b4cf7b14f33a` was deployed to [Vercel Preview](https://costa-rica-breeze-2pajmzruu-krapay.vercel.app). The build completed and includes `/admin/crm`. The route currently returns HTTP 500 because Preview has no `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY`; Vercel runtime logs confirmed the missing settings. The guard is present in the deployed source but has not been executed because test runs remain prohibited until an isolated database is configured.

@@ -1,6 +1,8 @@
 # Isolated database tests
 
-Database-backed Vitest suites are blocked until a dedicated Supabase project or branch is configured. Docker and the Supabase CLI are not installed in the current workspace, and no Supabase Management API token is available to inspect branching.
+Database-backed Vitest suites are blocked until a dedicated Supabase project or branch is configured. Docker and the Supabase CLI are not installed in the current workspace, no Supabase Management API token is available to inspect branching, and the current ignored `.env.test` only marks the environment as blocked.
+
+The production-URL guard has a separate database-free unit suite. Run it with `vitest run --config vitest.guard.config.ts`; it does not load the database global setup.
 
 After an isolated database is provisioned, create an ignored `.env.test` file with:
 
