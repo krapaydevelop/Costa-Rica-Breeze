@@ -5,6 +5,7 @@ import { DpoLink } from "@/components/dpo-link";
 import { getOwnerPhoto } from "@/lib/owner-photos";
 import { getSiteSettings } from "@/lib/site-content";
 import { BUSINESS } from "@/lib/site-settings";
+import { CallLink } from "@/components/analytics/tracked-links";
 import { getPublicPageMetadata } from "@/lib/seo/metadata";
 import { PageJsonLd } from "@/components/page-json-ld";
 
@@ -107,7 +108,7 @@ export default async function AboutPage() {
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-brand-emerald">Your Leisure Hub in Makerere Kavule</h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-surface-charcoal/75">{BUSINESS.addressFull}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={BUSINESS.phoneUri} className="inline-flex min-h-11 items-center border border-brand-forest px-4 py-2 text-sm font-semibold text-brand-forest hover:bg-brand-forest hover:text-white">Call {BUSINESS.phoneDisplay}</a>
+              <CallLink href={BUSINESS.phoneUri} location="contact" className="inline-flex min-h-11 items-center border border-brand-forest px-4 py-2 text-sm font-semibold text-brand-forest hover:bg-brand-forest hover:text-white">Call {BUSINESS.phoneDisplay}</CallLink>
               <Link href="/contact" className="inline-flex min-h-11 items-center bg-brand-forest px-4 py-2 text-sm font-semibold text-white hover:bg-brand-emerald">Contact & directions</Link>
             </div>
           </div>

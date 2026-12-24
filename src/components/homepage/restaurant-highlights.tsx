@@ -15,7 +15,7 @@ export async function RestaurantHighlights() {
             today&apos;s specials.
           </EmptyState>
         ) : (
-          <MenuList items={items} />
+          <MenuList items={items} category="restaurant" />
         )}
       </div>
     </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { DepartmentExperienceConfig } from "@/components/department-experience-page";
 import { getOwnerPhoto } from "@/lib/owner-photos";
 import { BUSINESS } from "@/lib/site-settings";
+import { getPublicPageMetadata } from "@/lib/seo/metadata";
 
 export const departmentPages = {
   restaurant: {
@@ -109,9 +110,9 @@ export const departmentPages = {
     title: "Events and venue enquiries",
     description:
       "Ask Costa Rica Breeze Leisure Hub about event dates, availability and arrangements in Makerere Kavule, Kampala.",
-    image: getOwnerPhoto("events")?.src,
-    imageAlt: getOwnerPhoto("events")?.alt,
-    imageLabel: "Events and celebrations",
+    image: "/images/events/costa-rica-breeze-bizzy-band-live-music-poster-corrected.webp",
+    imageAlt: "Costa Rica Breeze presents Bizzy Band every Saturday with DJ Beats; poster footer shows the current call, WhatsApp and email contacts",
+    imageLabel: "Bizzy Band live music · Every Saturday",
     imageFit: "contain",
     detailHeading: "Event information",
     detail:
@@ -136,11 +137,20 @@ const departmentRoutes = {
 
 const departmentTitles = {
   restaurant: "Restaurant in Makerere Kavule, Kampala | Costa Rica Breeze",
-  barNightclub: "Bar & Nightclub in Makerere Kavule, Kampala | Costa Rica Breeze",
-  saunaSteam: "Sauna & Steam in Makerere Kavule, Kampala | Costa Rica Breeze",
-  salonBarbershop: "Salon & Barbershop in Makerere Kavule, Kampala | Costa Rica Breeze",
+  barNightclub: "Bar & Nightclub in Kampala | Costa Rica Breeze Leisure Hub",
+  saunaSteam: "Sauna & Steam in Kampala | Costa Rica Breeze Leisure Hub",
+  salonBarbershop: "Salon & Barbershop | Costa Rica Breeze, Kampala, Uganda",
   carWash: "Car Wash on Bombo Road, Kampala | Costa Rica Breeze",
   events: "Events Venue in Makerere Kavule, Kampala | Costa Rica Breeze",
+} as const;
+
+const departmentDescriptions = {
+  restaurant: "Visit the Costa Rica Breeze restaurant in Makerere Kavule, Kampala. Open 24 hours; contact the team for the current menu, prices and dining information.",
+  barNightclub: "Visit the Costa Rica Breeze bar and nightlife venue in Makerere Kavule, Kampala. Open 24 hours; contact the team for current services and schedules.",
+  saunaSteam: "Explore sauna, steam bath and massage at Costa Rica Breeze in Makerere Kavule, Kampala. Contact the team to confirm current availability and details.",
+  salonBarbershop: "Find salon and barbershop services at Costa Rica Breeze in Makerere Kavule, Kampala. Contact the team for current treatments, prices and availability.",
+  carWash: "Costa Rica Breeze lists car washing at its Makerere Kavule venue on Bombo Road, Kampala. Contact the team to check current packages and availability.",
+  events: "Enquire about hosting an event at Costa Rica Breeze in Makerere Kavule, Kampala. Contact the team directly to confirm dates, space and arrangements.",
 } as const;
 
 export function getDepartmentMetadata(
@@ -149,31 +159,11 @@ export function getDepartmentMetadata(
   const experience = departmentPages[key];
   const route = `/${departmentRoutes[key]}`;
   const title = departmentTitles[key];
-
-  return {
+  return getPublicPageMetadata({
     title,
-    description: experience.description,
-    alternates: { canonical: route },
-    openGraph: {
-      title,
-      description: experience.description,
-      url: route,
-      ...(experience.image
-        ? {
-            images: [
-              {
-                url: experience.image,
-                alt: experience.imageAlt ?? experience.department,
-              },
-            ],
-          }
-        : {}),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: experience.description,
-      images: [experience.image ?? "/images/brand/costa-rica-breeze-logo.jpg"],
-    },
-  };
+    description: departmentDescriptions[key],
+    path: route,
+    image: experience.image,
+    imageAlt: experience.imageAlt ?? experience.department,
+  });
 }

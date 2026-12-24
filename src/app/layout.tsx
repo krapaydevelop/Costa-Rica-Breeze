@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   publisher: "Amiine Faisal",
   title: "Costa Rica Breeze Leisure Hub",
   description:
-    "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda, with dining, bar and nightlife, wellness, personal care, car washing, and event enquiries.",
+    "Discover Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala: restaurant, bar and nightlife, wellness, salon, car wash and event enquiries.",
   metadataBase: new URL(BUSINESS.canonicalBaseUrl),
   verification: {
     google: "wmYiK5BuwAv0k87_aNhGMKtkuJ7v5uvJLVg1H-esTHY",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "Costa Rica Breeze Leisure Hub",
     description: "A multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.",
     url: BUSINESS.canonicalBaseUrl,
-    siteName: "Costa Rica Breeze",
+    siteName: "Costa Rica Breeze Leisure Hub",
     images: [{ url: "/images/brand/costa-rica-breeze-logo.jpg", width: 1080, height: 1080 }],
     locale: "en_UG",
     type: "website",

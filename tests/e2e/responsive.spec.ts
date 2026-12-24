@@ -54,8 +54,12 @@ for (const route of routes) {
       focusableInAriaHidden: 0,
       headerCount: 1,
       footerPresent: true,
-      whatsappPresent: true,
+      whatsappPresent: route === "/sauna-steam" ? false : true,
     });
+
+    if (route === "/sauna-steam") {
+      await expect(page.getByRole("link", { name: "Enquire about this treatment" }).first()).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+    }
 
     for (const width of viewportWidths) {
       await page.setViewportSize({ width, height: 900 });

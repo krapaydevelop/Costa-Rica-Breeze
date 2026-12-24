@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BUSINESS } from "@/lib/site-settings";
+import { DpoLink } from "@/components/dpo-link";
 import { getPublicPageMetadata } from "@/lib/seo/metadata";
 import { PageJsonLd } from "@/components/page-json-ld";
 
 const termsTitle = "Website Terms | Costa Rica Breeze Leisure Hub, Kampala";
 export const metadata: Metadata = getPublicPageMetadata({
   title: termsTitle,
-  description: "Terms for using the official Costa Rica Breeze Leisure Hub website, requesting reservations and enquiries, and accessing linked third-party services.",
+  description: "Review website use, reservations, service information, privacy, intellectual property and third-party link terms for Costa Rica Breeze Leisure Hub in Uganda.",
   path: "/terms",
 });
 
@@ -92,8 +93,7 @@ const sections = [
     paragraphs: [
       "Personal information collected through the website and associated business communication channels will be handled under applicable Ugandan data protection legislation.",
       "Visitors should consult the separate Costa Rica Breeze Privacy Notice for information regarding personal data collection, processing, disclosure, retention and individual rights.",
-      "Privacy-related enquiries may be directed to:",
-      "Privacy-related enquiries may be directed to the Data Protection Officer at infofizokratel@gmail.com.",
+      "Privacy-related enquiries may be directed to the Data Protection Officer using the published contact address below.",
     ],
   },
   {
@@ -196,6 +196,7 @@ export default function TermsPage() {
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
+                {section.title === "11. Privacy and Personal Information" && <p><DpoLink /></p>}
               </div>
               {section.title === "18. Final Declaration" && (
                 <>

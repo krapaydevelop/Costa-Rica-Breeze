@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const galleryTitle = "Photo Gallery | Costa Rica Breeze Leisure Hub, Kampala";
 export const metadata: Metadata = getPublicPageMetadata({
   title: galleryTitle,
-  description: "Photographs of the restaurant, bar, wellness, salon, car wash and event facilities at Costa Rica Breeze in Makerere Kavule, Kampala.",
+  description: "View photographs of Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala, including restaurant, bar, wellness, salon, car wash and event spaces.",
   path: "/gallery",
 });
 

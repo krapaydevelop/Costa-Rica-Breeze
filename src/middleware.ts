@@ -6,8 +6,22 @@ import {
   getSupabaseAnonKey,
 } from "@/lib/env";
 
+const retiredPromoArtwork = new Set([
+  "/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.jpg",
+  "/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.webp",
+  "/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.jpg",
+  "/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.webp",
+  "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.jpg",
+  "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp",
+  "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.jpg",
+  "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.webp",
+]);
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (retiredPromoArtwork.has(pathname)) {
+    return new NextResponse(null, { status: 410 });
+  }
   if (pathname === "/admin/login") {
     return NextResponse.next();
   }
@@ -43,5 +57,15 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: [
+    "/admin/:path*",
+    "/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.jpg",
+    "/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.webp",
+    "/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.jpg",
+    "/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.webp",
+    "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.jpg",
+    "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp",
+    "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.jpg",
+    "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.webp",
+  ],
 };

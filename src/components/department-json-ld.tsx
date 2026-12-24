@@ -9,7 +9,6 @@ const schemaTypes: Record<DepartmentExperienceConfig["department"], string> = {
   "Salon & Barbershop": "HairSalon",
   "Car Wash": "AutoWash",
   Events: "EventVenue",
-  General: "LocalBusiness",
 };
 
 const paths: Record<DepartmentExperienceConfig["department"], string> = {
@@ -19,7 +18,6 @@ const paths: Record<DepartmentExperienceConfig["department"], string> = {
   "Salon & Barbershop": "/salon-barbershop",
   "Car Wash": "/car-wash",
   Events: "/events",
-  General: "/",
 };
 
 export function DepartmentJsonLd({ experience }: { experience: DepartmentExperienceConfig }) {
@@ -31,6 +29,7 @@ export function DepartmentJsonLd({ experience }: { experience: DepartmentExperie
     url: getCanonicalUrl(paths[experience.department]),
     ...(experience.image ? { image: getCanonicalUrl(experience.image) } : {}),
     telephone: BUSINESS.phoneE164,
+    email: BUSINESS.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS.addressLine1,

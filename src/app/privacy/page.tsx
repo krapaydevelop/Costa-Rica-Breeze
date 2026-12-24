@@ -5,10 +5,10 @@ import { BUSINESS } from "@/lib/site-settings";
 import { getPublicPageMetadata } from "@/lib/seo/metadata";
 import { PageJsonLd } from "@/components/page-json-ld";
 
-const privacyTitle = "Privacy Notice | Costa Rica Breeze, Kampala, Uganda";
+const privacyTitle = "Privacy Notice | Costa Rica Breeze Leisure Hub, Kampala";
 export const metadata = getPublicPageMetadata({
   title: privacyTitle,
-  description: "How Costa Rica Breeze Leisure Hub handles personal information submitted through its website and enquiry or booking forms.",
+  description: "Learn how Costa Rica Breeze handles information from website visits, enquiry and booking forms, and analytics. Find Data Protection Officer contact details.",
   path: "/privacy",
 });
 
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
 
         <section className="mt-8 space-y-3">
           <h2 className="text-xl font-semibold">Retention and security</h2>
-          <p>We keep enquiry and booking information for the time needed to handle the request and for any applicable legal or business record requirements. Specific retention period: <strong>[Retention period to be confirmed by management]</strong>. We use reasonable safeguards for information handled by the website and restrict access to authorised users, but no online service can promise absolute security.</p>
+          <p>We keep enquiry and booking information only for the time reasonably needed to handle the request, meet applicable legal recordkeeping requirements and maintain security. Contact the Data Protection Officer for information about a particular record or to request action under applicable law. We use reasonable safeguards for information handled by the website and restrict access to authorised users, but no online service can promise absolute security.</p>
         </section>
 
         <section className="mt-8 space-y-3">
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
 
         <section className="mt-8 space-y-3">
           <h2 className="text-xl font-semibold">Cookies and analytics</h2>
-          <p>We use Vercel Web Analytics to understand aggregate website traffic, including page views, referrers, and broad device or location information. Vercel describes this service as using anonymized, aggregated data without third-party cookies; it creates a hash from the incoming request to distinguish visitors, and the visitor session is discarded after 24 hours. Vercel may process this information as our website hosting and analytics provider. We do not send the contents of booking or enquiry forms to analytics. Authenticated administration may use technical session mechanisms, and providers may use necessary infrastructure technologies to operate and secure their services.</p>
+          <p>We use Vercel Web Analytics to understand aggregate website traffic. The site also sends limited interaction-event names and coarse categories for phone and WhatsApp clicks, form outcomes, directions, service-page views, menu views and gallery use. It does not send form contents, names, phone numbers, email addresses or free text as analytics event properties. Vercel may process these measurements as our analytics provider. This website does not currently include Vercel Speed Insights. Authenticated administration may use technical session mechanisms, and providers may use necessary infrastructure technologies to operate and secure their services.</p>
         </section>
 
         <section className="mt-8 space-y-3">

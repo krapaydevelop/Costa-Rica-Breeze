@@ -3,7 +3,7 @@
 update public.site_settings_public
 set
   display_name = 'Costa Rica Breeze Leisure Hub',
-  phone = '+256 740 517889',
-  whatsapp = '256702422156',
+  phone = '+256 702 422 156',
+  whatsapp = '256740517889',
   address = 'Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda'
 where id = 1;

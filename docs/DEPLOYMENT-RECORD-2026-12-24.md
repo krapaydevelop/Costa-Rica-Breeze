@@ -22,9 +22,9 @@
 | Sitemap | HTTP 200; valid XML; exactly 12 URLs; all use the custom domain; no Vercel host |
 | Robots | HTTP 200; references the custom-domain sitemap |
 | `/api/health` | HTTP 200, `ok: true`; response exposed only configuration-presence booleans |
-| Obsolete `+256 774 313 967` | Absent from live homepage and contact HTML |
+| Retired `+256 774 313 967` | Absent from live homepage and contact HTML |
 | Confirmed call and WhatsApp contacts | Both present on live contact page |
-| DPO mailbox | `infofizokratel@gmail.com` present on live privacy page |
+| DPO mailbox | `costaricabreeze05@gmail.com` present on live privacy page |
 | Massage menu | All nine confirmed treatment names and listed prices present on `/sauna-steam` |
 | Opening hours | “24 hours” present on live homepage |
 | Analytics enablement | Vercel CLI confirmed `enabled: true`; generated script returned HTTP 200 in browser |
@@ -45,3 +45,9 @@
 ## Rollback
 
 If a regression is confirmed, restore prior deployment `dpl_GHkG24pFQCFga9Zu1519HMmTcCTU` through Vercel's rollback flow and re-run the route, sitemap, robots, API health and browser checks. No database rollback is needed because this deployment did not apply a migration.
+
+## Follow-up task work — not deployed
+
+On 24 December 2026 the task branch `full-run-phases-3-to-10` was continued from `b61704033d264030c04f84592eebd63a35e8fe66`. Local lint, typecheck, production build, production dependency audit, 46 Playwright checks, and desktop/iPhone 17 homepage visual captures passed after the latest changes. `npm test` remains blocked by its configured guard requiring an isolated Supabase project or branch. This follow-up has not been committed, pushed or deployed, and does not change the production deployment above.
+
+Read-only live recheck during this follow-up found all 12 public routes, sitemap and robots returning HTTP 200. The live Contact, Privacy and Terms pages still include the old mailbox and do not yet use the approved contact destinations. The live old Bizzy Band WebP still returns HTTP 200; the corrected replacement returns HTTP 404 because this follow-up is not deployed. These results remain outstanding production fixes until the release gate clears.

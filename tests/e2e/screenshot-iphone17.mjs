@@ -42,7 +42,7 @@ async function captureFullPage(page, outputPath) {
   // WebKit limits any single screenshot dimension to 32,767 pixels.
   // Capture viewport-height strips and assemble one full-page image for very long galleries.
   await page.addStyleTag({
-    content: `header { position: static !important; } [aria-label="Chat with Costa Rica Breeze Leisure Hub on WhatsApp"] { display: none !important; }`,
+    content: `header { position: static !important; } [aria-label="Chat with Costa Rica Breeze on WhatsApp"] { display: none !important; }`,
   });
   const strips = [];
   for (let top = 0; top < dimensions.pageHeight; top += dimensions.viewportHeight) {
@@ -99,6 +99,13 @@ try {
       errors.push(`horizontal overflow ${layout.scrollWidth}px > ${layout.width}px`);
     }
     if (errors.length) throw new Error(`Desktop Safari ${route.path}: ${errors.join(" | ")}`);
+    await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
+    await page.screenshot({
+      path: path.join(screenshotDirectory, `desktop-${route.name}-screen.png`),
+      fullPage: false,
+      scale: "css",
+      animations: "disabled",
+    });
     await page.close();
   }
   await desktopContext.close();
@@ -126,7 +133,7 @@ try {
     await expect(page.getByRole("banner")).toBeVisible();
     await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Chat with Costa Rica Breeze Leisure Hub on WhatsApp" }),
+      page.getByRole("link", { name: "Chat with Costa Rica Breeze on WhatsApp" }),
     ).toBeVisible();
     await expect(page.locator("footer")).toContainText("Costa Rica Breeze Leisure Hub");
     await expect(page.locator("footer")).toContainText("Krapay Tech");
@@ -149,6 +156,7 @@ try {
     }
     if (errors.length) throw new Error(`iPhone 17 Safari ${route.path}: ${errors.join(" | ")}`);
 
+    await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
     const screenPath = path.join(screenshotDirectory, `iphone17-${route.name}-screen.png`);
     const fullPath = path.join(screenshotDirectory, `iphone17-${route.name}-full-page.jpg`);
     await page.screenshot({ path: screenPath, fullPage: false, scale: "device", animations: "disabled" });
@@ -182,7 +190,7 @@ try {
     deviceScaleFactor: iphone17.deviceScaleFactor,
     pages: selectedRoutes.map(({ path: routePath, name }) => ({
       path: routePath,
-      screenshots: [`iphone17-${name}-screen.png`, `iphone17-${name}-full-page.png`],
+      screenshots: [`desktop-${name}-screen.png`, `iphone17-${name}-screen.png`, `iphone17-${name}-full-page.jpg`],
     })),
     screenshotCount: results.length,
     screenshots: results,

@@ -1,4 +1,5 @@
 import { BUSINESS } from "@/lib/site-settings";
+import { CallLink, DirectionsLink } from "@/components/analytics/tracked-links";
 
 const GOOGLE_MAPS_LISTING = "https://maps.app.goo.gl/FnsnfMLjBdUXVHpg7";
 const GOOGLE_MAPS_EMBED =
@@ -42,12 +43,13 @@ export function LocationSection() {
         <div className="mt-6 flex flex-col gap-5 text-sm sm:flex-row sm:items-end sm:justify-between">
           <address className="not-italic leading-6 text-surface-charcoal/80">{BUSINESS.addressFull}<br />{BUSINESS.hoursDisplay}</address>
           <div className="flex flex-wrap items-center gap-3">
-            <a
+            <CallLink
               href={BUSINESS.phoneUri}
+              location="homepage"
               className="font-semibold text-brand-emerald underline underline-offset-4"
             >
               {BUSINESS.phoneDisplay}
-            </a>
+            </CallLink>
             <a
               href={GOOGLE_MAPS_LISTING}
               target="_blank"
@@ -56,14 +58,14 @@ export function LocationSection() {
             >
               View on Google Maps
             </a>
-            <a
+            <DirectionsLink
               href={GOOGLE_MAPS_DIRECTIONS}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center bg-accent-gold px-5 py-3 font-semibold text-brand-emerald hover:bg-accent-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2"
             >
               Get directions
-            </a>
+            </DirectionsLink>
           </div>
         </div>
       </div>

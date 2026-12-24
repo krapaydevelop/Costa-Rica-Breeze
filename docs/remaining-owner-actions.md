@@ -1,32 +1,33 @@
 # Remaining owner actions — current handoff
 
-The application is deployed on `https://www.costaricabreeze.club/`. This list records items that require owner confirmation, an external account, paid Vercel capability, or legal review.
+The live site still runs its previously recorded production deployment. The current implementation branch is not deployed because the release safety gates below are open.
 
 ## Business information and privacy
 
-- Confirm current menus, prices, service/package details, and any conditions for departments where the site asks visitors to contact the venue. Do not add unverified details.
-- Confirm a privacy-data retention period and have the privacy notice reviewed for local legal accuracy. The current notice identifies the user-provided DPO mailbox `infofizokratel@gmail.com` and includes Vercel Web Analytics processing.
+- Confirm current menus, prices, service/package details and availability wherever the site asks visitors to enquire. Do not add unverified details.
+- Confirm a privacy-data retention period and arrange local legal review of the privacy notice.
 - Supply a verified TIN and confirm whether it should be public before publishing it.
-- Confirm which classified venue photographs depict the current venue and that identifiable people may be shown. No new public-bucket ingestion was performed in this run.
-- Review old promotional artwork before external reuse. Some supplied files contain the retired number `+256 774 313 967`, swapped contact labels, or event claims that are not verified as current. These files remain unmodified; flagged artwork is excluded from the website's current featured/gallery content.
+- Confirm permission to republish identifiable people in owner-supplied photos and treatment/nightlife artwork before using those assets outside the website.
+- Confirm event availability before sharing time-sensitive artwork. Flagged old poster URLs are configured to return HTTP 410 once this code is deployed; their stored bytes are preserved.
 
 ## External profiles and Search Console
 
-- Complete the Google Business Profile and Tripadvisor checks in their guides; listing ownership/control was not verified here.
-- Verify the Instagram and TikTok profiles and update their profile details if needed. No external profiles or posts were changed.
-- In Search Console, remove the homepage root submission as a sitemap and keep only `https://www.costaricabreeze.club/sitemap.xml`. The live sitemap returned valid XML with 12 custom-domain URLs.
+- Complete the Google Business Profile and Tripadvisor checks in their guides; ownership/control was not verified here.
+- Verify Instagram and TikTok profiles and update profile details if needed. No external profiles or posts were changed.
+- In Search Console, remove the homepage root submission as a sitemap and keep only `https://www.costaricabreeze.club/sitemap.xml` after checking the live XML response.
 
 ## Vercel Analytics
 
-- Web Analytics is enabled for the Vercel project and the generated script returned HTTP 200 after deployment. Check real visitor page-view data in the Vercel dashboard; automation used for verification is excluded as a bot and cannot validate counts.
-- Custom events are not implemented. The Vercel dashboard shown for this project says the Events feature requires a Pro team. No paid plan was selected or upgraded. Basic anonymous page views remain enabled.
+- The Analytics component and bounded interaction events are in the implementation branch. Dashboard ingestion/counts have not been verified; no analytics data claims are made.
+- `@vercel/speed-insights` is not included in this implementation.
 
-## Supabase and tests
+## Supabase, tests and release
 
-- Authenticate/install the Supabase CLI and configure a dedicated non-production test project or branch before running database-backed Vitest tests or applying the public identity migration. No migration or database write was performed during this run.
-- Production environment variable names are configured on Vercel, and `/api/health` returns `ok: true`. Values are intentionally omitted from project docs.
-- The lightweight booking/enquiry limiter is per serverless instance. Add a distributed limiter only if the owner chooses a suitable service/plan; current protection is not a globally coordinated quota.
+- Configure a dedicated non-production Supabase test project or branch and local credentials, then rerun the guarded `npm test` suite. Its safety guard was not bypassed.
+- If a production identity migration is needed, capture the exact current row securely and prove the rollback restores that snapshot before applying the migration. No migration or database write was performed.
+- After gates pass, run the full checklist in `docs/DEPLOYMENT-CHECKLIST.md`, then deploy from the task branch. Do not push to `main` or change DNS/Vercel domain settings.
+- Booking/enquiry abuse limiting remains per serverless instance. A distributed limiter would require a suitable persistent service and owner choice.
 
-## Optional account-wide Vercel integration
+## Optional Vercel connector
 
-The app is set up and deployed using the authenticated Vercel CLI. The separate Vercel MCP team scope returned HTTP 403 and the browser host for interactive team authorization was unavailable. No further account-wide Codex connector integration was performed; it is not required for the deployed site.
+The Vercel CLI was available for project inspection. The separate Vercel MCP team connector returned HTTP 403; no account-wide connector changes were made and none are required for the code deployment path.

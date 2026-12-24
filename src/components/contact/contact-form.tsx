@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { BUSINESS, getWhatsAppUri } from "@/lib/site-settings";
+import { CallLink, WhatsAppLink } from "@/components/analytics/tracked-links";
+import { trackEvent } from "@/lib/analytics/events";
 
 const DEPARTMENTS = [
   { slug: "restaurant", name: "Restaurant" },
@@ -48,10 +50,13 @@ export function ContactForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 201 && data.reference) {
+        trackEvent("form_submit_success", { form: "contact" });
         setResult({ kind: "success", reference: data.reference, followUp });
       } else if (res.status === 409 && data.reference) {
+        trackEvent("form_submit_success", { form: "contact" });
         setResult({ kind: "success", reference: data.reference, followUp });
       } else if (res.status === 503) {
+        trackEvent("form_submit_error", { form: "contact", reason: "unavailable" });
         setResult({
           kind: "error",
           message:
@@ -59,12 +64,14 @@ export function ContactForm() {
             `Enquiry system not yet configured. Please call ${BUSINESS.phoneDisplay}.`,
         });
       } else {
+        trackEvent("form_submit_error", { form: "contact", reason: "rejected" });
         setResult({
           kind: "error",
           message: data.error ?? "Unable to submit your enquiry. Please try again.",
         });
       }
     } catch {
+      trackEvent("form_submit_error", { form: "contact", reason: "network" });
       setResult({
         kind: "error",
         message: `Network error. Please call ${BUSINESS.phoneDisplay}.`,
@@ -129,14 +136,14 @@ export function ContactForm() {
               Enquiry received. Your reference is <strong>{result.reference}</strong>.
               We will get back to you shortly.
             </p>
-            <a className="mt-3 inline-flex min-h-11 items-center border border-brand-emerald px-4 py-2 font-semibold text-brand-emerald" href={result.followUp} target="_blank" rel="noopener noreferrer">Follow up on WhatsApp</a>
+            <WhatsAppLink location="form_fallback" href={result.followUp} className="mt-3 inline-flex min-h-11 items-center border border-brand-emerald px-4 py-2 font-semibold text-brand-emerald">Follow up on WhatsApp</WhatsAppLink>
           </div>
         )}
         {result.kind === "error" && (
           <div><p className="text-red-600" role="alert">{result.message}</p>
             <div className="mt-2 flex flex-wrap gap-4">
-              <a className="font-semibold text-brand-emerald underline" href={BUSINESS.phoneUri}>Call {BUSINESS.phoneDisplay}</a>
-              <a className="font-semibold text-brand-emerald underline" href={getWhatsAppUri("Hello Costa Rica Breeze, I need help with my website enquiry.")} target="_blank" rel="noopener noreferrer">WhatsApp the team</a>
+              <CallLink location="form_fallback" className="font-semibold text-brand-emerald underline" href={BUSINESS.phoneUri}>Call {BUSINESS.phoneDisplay}</CallLink>
+              <WhatsAppLink location="form_fallback" className="font-semibold text-brand-emerald underline" href={getWhatsAppUri("Hello Costa Rica Breeze, I need help with my website enquiry.")}>WhatsApp the team</WhatsAppLink>
             </div>
           </div>
         )}

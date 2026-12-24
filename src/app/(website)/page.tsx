@@ -5,33 +5,19 @@ import { TikTokSection } from "@/components/homepage/tiktok-section";
 import { LocationSection } from "@/components/location/location-section";
 import { getOwnerPhoto, OWNER_PHOTOS } from "@/lib/owner-photos";
 import { BUSINESS } from "@/lib/site-settings";
+import { getPublicPageMetadata } from "@/lib/seo/metadata";
 
 const homeTitle = "Costa Rica Breeze Leisure Hub | Makerere Kavule, Kampala";
 const homeDescription =
-  "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda, with dining, bar and nightlife, wellness, personal care, car washing, and event enquiries.";
+  "Discover Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala: restaurant, bar and nightlife, wellness, salon, car wash and event enquiries.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = getPublicPageMetadata({
   title: homeTitle,
   description: homeDescription,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: homeTitle,
-    description: homeDescription,
-    url: "/",
-    images: [{
-      url: "/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.jpg",
-      width: 1280,
-      height: 960,
-      alt: "Bar counter and guest seating at Costa Rica Breeze in Makerere Kavule, Kampala",
-    }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: homeTitle,
-    description: homeDescription,
-    images: ["/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.jpg"],
-  },
-};
+  path: "/",
+  image: "/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.jpg",
+  imageAlt: "Bar counter and guest seating at Costa Rica Breeze in Makerere Kavule, Kampala",
+});
 
 type Experience = {
   title: string;
@@ -101,7 +87,7 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
             <Link href="#experiences" className="inline-flex min-h-12 items-center justify-center border border-accent-gold bg-accent-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-brand-emerald transition-colors hover:bg-accent-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-forest">
-              Explore Our Services <span aria-hidden="true" className="ml-4">↗</span>
+              Explore Our Services <svg aria-hidden="true" viewBox="0 0 20 20" className="ml-4 h-4 w-4 fill-none stroke-current stroke-2"><path d="M5 15 15 5M6 5h9v9" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Link>
             <Link href="/contact" className="inline-flex min-h-12 items-center justify-center border border-white/70 bg-brand-forest/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold">
               Make a Reservation

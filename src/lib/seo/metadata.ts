@@ -14,16 +14,22 @@ export function buildMetadata(input: MetadataInput): Metadata {
     title: input.title,
     description: input.description,
     alternates: { canonical: input.canonical },
-  };
-  if (input.image) {
-    meta.openGraph = {
+    openGraph: {
+      type: "website",
+      locale: "en_UG",
+      siteName: input.siteName ?? "Costa Rica Breeze Leisure Hub",
       title: input.title,
       description: input.description,
       url: input.canonical,
-      images: [{ url: input.image }],
-      siteName: input.siteName,
-    };
-  }
+      images: input.image ? [{ url: input.image }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: input.title,
+      description: input.description,
+      ...(input.image ? { images: [input.image] } : {}),
+    },
+  };
   return meta;
 }
 
@@ -40,8 +46,11 @@ export function getPublicPageMetadata(input: {
     description: input.description,
     canonical: getCanonicalUrl(input.path),
     image,
-    siteName: "Costa Rica Breeze",
+    siteName: "Costa Rica Breeze Leisure Hub",
   });
+  if (metadata.openGraph) {
+    metadata.openGraph.images = [{ url: image, alt: input.imageAlt ?? "Costa Rica Breeze Leisure Hub" }];
+  }
   if (metadata.openGraph) {
     metadata.openGraph.images = [{ url: image, alt: input.imageAlt ?? "Costa Rica Breeze Leisure Hub" }];
   }

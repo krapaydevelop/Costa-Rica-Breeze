@@ -6,7 +6,7 @@ The project contains public Instagram and TikTok URLs in site configuration. Acc
 
 1. Sign in to the account management owns and confirm the account URL is `https://www.instagram.com/costaricabreezerestaurant/`.
 2. Review the display name, bio, contact buttons, address and website link against current management-approved information.
-3. Replace old contact artwork only after generating and reviewing corrected files. Current website configuration: call +256 740 517889; WhatsApp +256 702 422 156.
+3. Replace old contact artwork only after generating and reviewing corrected files. Current website configuration: call +256 702 422 156; WhatsApp +256 740 517 889.
 
 ## TikTok
 

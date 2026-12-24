@@ -3,6 +3,7 @@ import { NAV_LINKS } from "@/lib/nav-links";
 import { getTelLink, getWhatsAppLink } from "@/lib/whatsapp";
 import { activeSocialLinks } from "@/lib/social";
 import { BUSINESS } from "@/lib/site-settings";
+import { CallLink, WhatsAppLink } from "@/components/analytics/tracked-links";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -53,18 +54,22 @@ export function SiteFooter() {
             <li>{BUSINESS.addressFull}</li>
             <li>{BUSINESS.hoursDisplay}</li>
             <li>
-              <a href={getTelLink()} className="hover:text-accent-gold">
+              <CallLink href={getTelLink()} location="footer" className="hover:text-accent-gold">
                 {BUSINESS.phoneDisplay}
-              </a>
+              </CallLink>
             </li>
             <li>
-              <a
+              <WhatsAppLink
                 href={getWhatsAppLink("General")}
-                target="_blank"
-                rel="noopener noreferrer"
+                location="footer"
                 className="hover:text-accent-gold"
               >
                 WhatsApp us
+              </WhatsAppLink>
+            </li>
+            <li>
+              <a href={BUSINESS.emailMailto} className="break-all hover:text-accent-gold">
+                {BUSINESS.email}
               </a>
             </li>
             {activeSocialLinks().map((s) => (

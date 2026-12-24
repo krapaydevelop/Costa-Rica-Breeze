@@ -1,28 +1,33 @@
-# Costa Rica Breeze — wake-up briefing
+# Costa Rica Breeze — current delivery status
 
-## What changed
+## What is ready
 
-This run completed the pending site, security, SEO, accessibility, and deployment work on the isolated branch `full-run-phases-3-to-10`. Vercel Web Analytics is enabled and the Next.js Analytics component is in the root layout. The public privacy notice now explains the page-view analytics processing. Basic page views are configured; no customer form values or custom interaction events are sent.
+The latest site corrections are on task branch `full-run-phases-3-to-10`, based on `b61704033d264030c04f84592eebd63a35e8fe66`. Contact details now follow the supplied current menu: calls `+256 702 422 156`, WhatsApp `+256 740 517 889`, email `costaricabreeze05@gmail.com`. The sauna page uses the nine confirmed massage prices and keeps a WhatsApp enquiry link on every treatment.
 
-The production deployment is Ready and live at `https://www.costaricabreeze.club/`. Deployment ID: `dpl_usuHaXiGXSizdwioaEwFP38BiaDV`, deployed code SHA `d42f102fac18e8631da2ae618ce1587954b63600`. The complete check record is in `docs/DEPLOYMENT-RECORD-2026-12-24.md`.
+The supplied nightlife and wellness images are optimized for site use. The Bizzy Band poster has a separately reviewed corrected copy. Existing public image files are unchanged; exact URLs for flagged older promotional posters return HTTP 410 through middleware so outdated contact/event artwork cannot be served by this release.
 
-## Checks and limits
+## Release status
 
-- Production build, lint, TypeScript check, production dependency audit and 38 Playwright tests passed.
-- `npm test` stopped at the existing safe-environment guard because there is no dedicated non-production Supabase test project configured. The guard was not bypassed and production was not used for tests.
-- The production dependency audit reports zero vulnerabilities. The full audit reports eight development-tool findings: one low, three moderate and four critical.
-- The Supabase identity migration was not applied because this environment has no authenticated Supabase CLI or safe database snapshot. The public site uses the confirmed identity constants in its application configuration; no database data was changed.
-- Analytics is enabled and its generated script loads with HTTP 200. Headless Chromium is detected and excluded from visitor tracking; the Vercel dashboard could not be read through this workspace's team-scoped connector. No page-view counts are claimed. Check the dashboard after ordinary visits.
+The implementation has not been committed, pushed or deployed yet. The live site remains on the prior production deployment recorded in `docs/DEPLOYMENT-RECORD-2026-12-24.md`; a fresh read-only check confirms the old mailbox and Bizzy poster are still live there.
 
-## Please review
+The deployment gate is blocked by the missing dedicated non-production Supabase project/branch required by `npm test`. The suite stopped at its configured safety guard. Production credentials were not used for unit tests and the guard was not bypassed. The identity migration also remains unapplied because a secure snapshot of the current production row and a proven exact rollback are not available.
 
-1. Visit `https://www.costaricabreeze.club/` and check the public pages and call/WhatsApp links.
-2. Check Vercel Analytics after ordinary visitor activity. This workspace cannot verify dashboard counts; content blockers can prevent page-view requests.
-3. In Search Console, remove the homepage URL from the submitted sitemap list and keep only `https://www.costaricabreeze.club/sitemap.xml` after verifying its live XML response.
-4. Review the listed older promotional artwork before sharing it externally; some files contain retired contact details or unverified event claims and remain unchanged in storage.
-5. Complete the manual external listing/profile checks in the owner guides. No Google Business Profile, Tripadvisor, Instagram, or TikTok changes were made.
-6. Confirm a privacy retention period and obtain local legal review of the privacy notice.
+## Checks recorded
 
-## Recovery
+- Lint and TypeScript checks pass.
+- Production build passes after fixing a server/client analytics handler boundary.
+- Playwright public-route, accessibility and responsive checks: 46 passed on mobile and desktop, including 320–1440px layout checks.
+- Desktop and iPhone 17 homepage visual capture and WebKit browser smoke check passed locally.
+- `npm audit --omit=dev`: zero production dependency findings.
+- Full `npm audit`: eight development/test dependency findings (one low, three moderate, four critical); no upgrades applied.
+- `npm test`: blocked before test collection by the isolated-Supabase guard.
+- Analytics component is present in the app build; dashboard ingestion/counts remain unverified.
 
-The previous Ready production deployment is recorded in the deployment record. If a regression appears, use Vercel rollback to restore that deployment. The database was not modified, so no database rollback is needed.
+## Remaining release steps
+
+1. Configure a dedicated isolated Supabase test project or branch and credentials, then run the guarded test suite.
+2. If a production identity migration is still needed, capture the existing row securely and prove the rollback restores it exactly before applying anything.
+3. Re-run final build and live preflight checks, then deploy from this task branch only. Do not push to `main` or change DNS/Vercel domain settings.
+4. After deployment, verify all 12 public routes, sitemap, robots, corrected contacts and retired artwork responses; then check Analytics in the Vercel dashboard.
+
+No external listings, social profiles, email or messages were changed.

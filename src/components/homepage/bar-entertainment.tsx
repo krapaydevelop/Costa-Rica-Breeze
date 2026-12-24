@@ -15,7 +15,7 @@ export async function BarEntertainment() {
             </span>
           </EmptyState>
         ) : (
-          <MenuList items={items} />
+          <MenuList items={items} category="bar" />
         )}
       </div>
     </section>

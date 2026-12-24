@@ -15,10 +15,10 @@ Do not fabricate business facts, prices, service details, events, reviews, ratin
 - Business: Costa Rica Breeze Leisure Hub.
 - Address: Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda.
 - Website: `https://www.costaricabreeze.club`.
-- Calls: `+256 740 517889` (`tel:+256740517889`).
-- WhatsApp: `+256 702 422 156` (`https://wa.me/256702422156`).
+- Calls: `+256 702 422 156` (`tel:+256702422156`).
+- WhatsApp: `+256 740 517 889` (`https://wa.me/256740517889`).
 - Hours: Open 24 hours, every day.
-- DPO: `infofizokratel@gmail.com`.
+- DPO: `costaricabreeze05@gmail.com`.
 - Instagram: `https://www.instagram.com/costaricabreezerestaurant/`.
 - TikTok: `https://www.tiktok.com/@costaricabreezeleisure`.
 - Confirmed massage prices in UGX: steam/wet scrub 50,000; Swedish 50,000; back 50,000; body scrub 60,000; aromatherapy 70,000; hot towel 80,000; deep tissue 80,000; calabash 100,000; four hands 200,000. No durations are confirmed.

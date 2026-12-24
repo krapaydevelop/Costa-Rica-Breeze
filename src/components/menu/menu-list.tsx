@@ -1,9 +1,12 @@
 import { formatUGX } from "@/lib/format";
 import type { MenuItem } from "@/lib/content/menu";
+import { MenuViewTracker } from "@/components/analytics/service-page-view";
 
-export function MenuList({ items }: { items: MenuItem[] }) {
+export function MenuList({ items, category = "restaurant" }: { items: MenuItem[]; category?: "restaurant" | "bar" }) {
   if (items.length === 0) return null;
   return (
+    <>
+    <MenuViewTracker category={category} />
     <ul className="mt-6 divide-y divide-surface-charcoal/10">
       {items.map((item) => (
         <li key={item.id} className="py-4">
@@ -19,5 +22,6 @@ export function MenuList({ items }: { items: MenuItem[] }) {
         </li>
       ))}
     </ul>
+    </>
   );
 }

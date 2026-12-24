@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTelLink, getWhatsAppLink } from "@/lib/whatsapp";
 import { PLACEHOLDER_IMAGES } from "@/lib/images";
 import { BUSINESS } from "@/lib/site-settings";
+import { CallLink, WhatsAppLink } from "@/components/analytics/tracked-links";
 
 type DeptHeroProps = {
   name: string;
@@ -33,20 +34,20 @@ export function DeptHero({ name, description, department }: DeptHeroProps) {
           {description}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a
+          <CallLink
             href={getTelLink()}
+            location="service"
             className="rounded bg-accent-gold px-5 py-2.5 text-sm font-medium text-brand-emerald hover:bg-accent-amber"
           >
             Call {BUSINESS.phoneDisplay}
-          </a>
-          <a
+          </CallLink>
+          <WhatsAppLink
             href={getWhatsAppLink(department)}
-            target="_blank"
-            rel="noopener noreferrer"
+            location="service"
             className="rounded border border-surface-ivory px-5 py-2.5 text-sm font-medium hover:bg-surface-ivory hover:text-brand-emerald"
           >
             WhatsApp Us
-          </a>
+          </WhatsAppLink>
         </div>
         <p className="mt-6 text-sm text-surface-ivory/60">
           {BUSINESS.addressFull} · {BUSINESS.hoursDisplay}

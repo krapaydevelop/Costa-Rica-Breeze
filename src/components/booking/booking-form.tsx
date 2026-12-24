@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { BUSINESS, getWhatsAppUri } from "@/lib/site-settings";
+import { CallLink, WhatsAppLink } from "@/components/analytics/tracked-links";
+import { trackEvent } from "@/lib/analytics/events";
 
 type Result =
   | { kind: "idle" }
@@ -39,12 +41,14 @@ export function BookingForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 201 || (res.status === 409 && data.reference)) {
+        trackEvent("form_submit_success", { form: "booking" });
         setResult({
           kind: "success",
           reference: data.reference ?? "—",
           duplicate: res.status === 409,
         });
       } else if (res.status === 503) {
+        trackEvent("form_submit_error", { form: "booking", reason: "unavailable" });
         setResult({
           kind: "error",
           message:
@@ -52,6 +56,7 @@ export function BookingForm() {
             `Booking system not yet configured. Please call ${BUSINESS.phoneDisplay}.`,
         });
       } else {
+        trackEvent("form_submit_error", { form: "booking", reason: "rejected" });
         setResult({
           kind: "error",
           message:
@@ -59,6 +64,7 @@ export function BookingForm() {
         });
       }
     } catch {
+      trackEvent("form_submit_error", { form: "booking", reason: "network" });
       setResult({
         kind: "error",
         message: `Network error. Please call ${BUSINESS.phoneDisplay}.`,
@@ -145,8 +151,8 @@ export function BookingForm() {
         {result.kind === "error" && (
           <div><p className="text-red-600" role="alert">{result.message}</p>
             <div className="mt-2 flex flex-wrap gap-4">
-              <a className="font-semibold text-brand-emerald underline" href={BUSINESS.phoneUri}>Call {BUSINESS.phoneDisplay}</a>
-              <a className="font-semibold text-brand-emerald underline" href={getWhatsAppUri("Hello Costa Rica Breeze, I need help with a booking request.")} target="_blank" rel="noopener noreferrer">WhatsApp the team</a>
+              <CallLink location="form_fallback" className="font-semibold text-brand-emerald underline" href={BUSINESS.phoneUri}>Call {BUSINESS.phoneDisplay}</CallLink>
+              <WhatsAppLink location="form_fallback" className="font-semibold text-brand-emerald underline" href={getWhatsAppUri("Hello Costa Rica Breeze, I need help with a booking request.")}>WhatsApp the team</WhatsAppLink>
             </div>
           </div>
         )}

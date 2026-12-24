@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { OWNER_PHOTOS } from "@/lib/owner-photos";
+import { trackEvent, type GalleryCategory } from "@/lib/analytics/events";
 
 const filters = [
   ["All Photos", "all"], ["Restaurant", "restaurant"], ["Food & Dining", "food"],
@@ -11,7 +12,7 @@ const filters = [
 ] as const;
 
 export function OwnerGallery() {
-  const [category, setCategory] = useState("all");
+  const [category, setCategory] = useState<GalleryCategory>("all");
   const [selected, setSelected] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -48,11 +49,11 @@ export function OwnerGallery() {
 
   return <section className="mt-6" aria-label="Photo gallery">
     <div className="flex flex-wrap gap-2" role="group" aria-label="Filter photos by category">
-      {filters.map(([label, key]) => <button key={key} type="button" aria-pressed={category === key} onClick={() => { setCategory(key); setSelected(null); }} className={`min-h-11 rounded border px-3 py-2 text-sm ${category === key ? "border-brand-emerald bg-brand-emerald text-white" : "border-surface-charcoal/20 text-surface-charcoal hover:border-brand-emerald"}`}>{label}</button>)}
+      {filters.map(([label, key]) => <button key={key} type="button" aria-pressed={category === key} onClick={() => { if (category !== key) trackEvent("gallery_filter", { category: key }); setCategory(key); setSelected(null); }} className={`min-h-11 rounded border px-3 py-2 text-sm ${category === key ? "border-brand-emerald bg-brand-emerald text-white" : "border-surface-charcoal/20 text-surface-charcoal hover:border-brand-emerald"}`}>{label}</button>)}
     </div>
     <p className="sr-only" aria-live="polite">Showing {visible.length} photos.</p>
     {visible.length ? <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{visible.map((photo, index) => <li key={photo.src} className="overflow-hidden rounded-lg bg-white">
-      <button type="button" aria-label={`Open photo: ${photo.alt}`} ref={(node) => { if (selected === index) opener.current = node; }} onClick={(event) => { opener.current = event.currentTarget; setSelected(index); }} className="block w-full text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-brand-emerald">
+      <button type="button" aria-label={`Open photo: ${photo.alt}`} ref={(node) => { if (selected === index) opener.current = node; }} onClick={(event) => { opener.current = event.currentTarget; trackEvent("gallery_open", { category }); setSelected(index); }} className="block w-full text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-brand-emerald">
         <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="aspect-[4/3] w-full object-cover" />
         {photo.caption && <span className="block p-3 text-sm">{photo.caption}</span>}
       </button>

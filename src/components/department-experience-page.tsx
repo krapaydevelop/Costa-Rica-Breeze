@@ -4,10 +4,23 @@ import { getTelLink, getWhatsAppLink, type Department } from "@/lib/whatsapp";
 import { tokens } from "@/lib/tokens";
 import { OwnerPhotoGallery } from "@/components/owner-photo-gallery";
 import { DepartmentJsonLd } from "@/components/department-json-ld";
-import { BUSINESS, getWhatsAppUri } from "@/lib/site-settings";
+import { BUSINESS } from "@/lib/site-settings";
+import { CallLink, WhatsAppLink } from "@/components/analytics/tracked-links";
+import { ServicePageView } from "@/components/analytics/service-page-view";
+import { MassageMenu } from "@/components/wellness/massage-menu";
+import type { AnalyticsService } from "@/lib/analytics/events";
+
+const ANALYTICS_SERVICE: Record<Exclude<Department, "General">, AnalyticsService> = {
+  Restaurant: "restaurant",
+  "Bar & Nightclub": "bar_nightclub",
+  "Sauna & Steam": "sauna_steam",
+  "Salon & Barbershop": "salon_barbershop",
+  "Car Wash": "car_wash",
+  Events: "events",
+};
 
 export type DepartmentExperienceConfig = {
-  department: Department;
+  department: Exclude<Department, "General">;
   eyebrow: string;
   title: string;
   description: string;
@@ -32,6 +45,7 @@ export function DepartmentExperiencePage({
   return (
     <main className="overflow-hidden">
       <DepartmentJsonLd experience={experience} />
+      <ServicePageView service={ANALYTICS_SERVICE[experience.department]} />
       <section
         className="text-surface-ivory"
         style={{ backgroundColor: colors.forest, color: colors.ivory }}
@@ -48,21 +62,25 @@ export function DepartmentExperiencePage({
               {experience.description}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
+              <WhatsAppLink
                 href={getWhatsAppLink(experience.department)}
+                location="service"
+                service={ANALYTICS_SERVICE[experience.department]}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center bg-accent-gold px-5 py-3 text-sm font-semibold text-brand-emerald hover:bg-accent-amber"
               >
                 WhatsApp about {experience.department}
-              </a>
-              <a
+              </WhatsAppLink>
+              <CallLink
                 href={getTelLink()}
+                location="service"
+                service={ANALYTICS_SERVICE[experience.department]}
                 className="inline-flex min-h-12 items-center justify-center border px-5 py-3 text-sm font-semibold hover:bg-white/10"
                 style={{ borderColor: colors.ivory, color: colors.ivory }}
               >
                 Call {BUSINESS.phoneDisplay}
-              </a>
+              </CallLink>
             </div>
             <p className="mt-4 text-sm text-surface-ivory/80">{BUSINESS.hoursDisplay} · {BUSINESS.addressShort}</p>
           </div>
@@ -108,30 +126,7 @@ export function DepartmentExperiencePage({
         </div>
       </section>
 
-      {experience.department === "Sauna & Steam" && <section aria-labelledby="massage-menu-heading" className="bg-brand-forest px-5 py-12 text-surface-ivory sm:px-8 md:py-16">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-surface-ivory">Wellness menu · prices in UGX</p>
-          <h2 id="massage-menu-heading" className="mt-3 text-3xl font-semibold">Massage treatments</h2>
-          <p className="mt-3 max-w-2xl text-sm text-surface-ivory/90">Ask us about current availability and session details when booking.</p>
-          <ul className="mt-8 grid gap-x-10 gap-y-0 md:grid-cols-2">
-            {[
-              ["Steam scrub / wet scrub", "50,000", "Exfoliating wet scrub with steam for smooth, refreshed skin."],
-              ["Swedish massage", "50,000", "Long, flowing strokes to ease tension and promote relaxation."],
-              ["Back massage", "50,000", "Focused on the back, neck and shoulders to relieve tightness."],
-              ["Body scrub massage", "60,000", "Full-body exfoliation followed by a relaxing massage."],
-              ["Aromatherapy massage", "70,000", "A calming massage with aromatic oils to relax mind and body."],
-              ["Hot towel massage", "80,000", "Warm towels combined with massage to loosen tight muscles."],
-              ["Deep tissue massage", "80,000", "Firm pressure that targets knots and long-held muscle tension."],
-              ["Calabash massage", "100,000", "A traditional technique using smooth calabash gourds."],
-              ["Four hands massage", "200,000", "Two therapists working in sync for an immersive session."],
-            ].map(([name, price, description]) => <li key={name} className="border-b border-white/20 py-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><h3 className="text-lg font-semibold">{name}</h3><p className="font-bold text-surface-ivory">UGX {price}</p></div>
-              <p className="mt-2 text-sm leading-6 text-surface-ivory/90">{description}</p>
-            </li>)}
-          </ul>
-          <a href={getWhatsAppUri("Hello Costa Rica Breeze, I would like to enquire about booking a massage. Please share current availability.")} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center justify-center bg-accent-gold px-5 py-3 text-sm font-bold text-brand-emerald hover:bg-accent-amber">Ask about massage on WhatsApp</a>
-        </div>
-      </section>}
+      {experience.department === "Sauna & Steam" && <MassageMenu />}
 
       <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.1fr_0.9fr] md:gap-16 md:py-16">
         <div>
