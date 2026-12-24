@@ -4,8 +4,7 @@
 
 - Task branch: `phase-2-to-9-complete-site-run`
 - Phase 1 base: `77adc5a8f84f07853ca1f5bd4ae51a54fabc80cc`
-- Latest pushed commit before this QA follow-up: `188a046` (documentation and deployment status).
-- Accessibility follow-up changes in this working tree are not committed yet.
+- Latest pushed commit: `104023f10ebfec0bbe5b10e761d2ad938174a109` (accessibility corrections and final QA record).
 - Production deployment and database migration have not been run.
 
 ## Phase 2 — content, gallery and enquiry flow
