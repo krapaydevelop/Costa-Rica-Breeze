@@ -4,7 +4,7 @@
 
 This run completed the pending site, security, SEO, accessibility, and deployment work on the isolated branch `full-run-phases-3-to-10`. Vercel Web Analytics is enabled and the Next.js Analytics component is in the root layout. The public privacy notice now explains the page-view analytics processing. Basic page views are configured; no customer form values or custom interaction events are sent.
 
-The production deployment is Ready and live at `https://www.costaricabreeze.club/`. Deployment ID: `dpl_GHkG24pFQCFga9Zu1519HMmTcCTU`, deployed code SHA `765a65e48227dea1c09f8497b2df215c573f1785`. The complete check record is in `docs/DEPLOYMENT-RECORD-2026-12-24.md`.
+The production deployment is Ready and live at `https://www.costaricabreeze.club/`. Deployment ID: `dpl_usuHaXiGXSizdwioaEwFP38BiaDV`, deployed code SHA `d42f102fac18e8631da2ae618ce1587954b63600`. The complete check record is in `docs/DEPLOYMENT-RECORD-2026-12-24.md`.
 
 ## Checks and limits
 

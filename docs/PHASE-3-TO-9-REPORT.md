@@ -2,7 +2,7 @@
 
 ## Outcome
 
-The Costa Rica Breeze public website has been updated on the isolated task branch, Vercel Web Analytics is enabled, and the production deployment is Ready. Deployment ID: `dpl_GHkG24pFQCFga9Zu1519HMmTcCTU`; live domain: `https://www.costaricabreeze.club/`. See `docs/DEPLOYMENT-RECORD-2026-12-24.md` for route-by-route post-deployment evidence.
+The Costa Rica Breeze public website is deployed to production with Vercel Web Analytics enabled. Deployment ID: `dpl_usuHaXiGXSizdwioaEwFP38BiaDV`; deployed source SHA: `d42f102fac18e8631da2ae618ce1587954b63600`; live domain: `https://www.costaricabreeze.club/`. See `docs/DEPLOYMENT-RECORD-2026-12-24.md` for route-by-route post-deployment evidence.
 
 ## Phase 3 — analytics
 

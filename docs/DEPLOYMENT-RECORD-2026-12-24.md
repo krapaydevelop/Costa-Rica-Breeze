@@ -2,13 +2,13 @@
 
 - Project: `krapay/costa-rica-breeze`
 - Task branch: `full-run-phases-3-to-10`
-- Code SHA deployed: `765a65e48227dea1c09f8497b2df215c573f1785`
-- Deployment ID: `dpl_GHkG24pFQCFga9Zu1519HMmTcCTU`
-- Deployment URL: `https://costa-rica-breeze-3qz81xvjl-krapay.vercel.app`
+- Code SHA deployed: `d42f102fac18e8631da2ae618ce1587954b63600`
+- Deployment ID: `dpl_usuHaXiGXSizdwioaEwFP38BiaDV`
+- Deployment URL: `https://costa-rica-breeze-medneal4w-krapay.vercel.app`
 - Target/status: Production / Ready
-- Created: 2026-12-24 04:06:52 UTC
+- Created: 2026-12-24 04:56:01 UTC
 - Custom-domain alias: `https://www.costaricabreeze.club/` (also `https://costaricabreeze.club/`)
-- Prior Ready production deployment for rollback: `dpl_CHN6yS4QX9CVZCMSD2EfoxJeEGAZ` (`https://costa-rica-breeze-6svg9meu5-krapay.vercel.app`)
+- Prior Ready production deployment for rollback: `dpl_GHkG24pFQCFga9Zu1519HMmTcCTU` (`https://costa-rica-breeze-3qz81xvjl-krapay.vercel.app`)
 - DNS and Vercel domain settings: unchanged.
 - Supabase migration/database: unchanged; the identity migration remains unapplied because Supabase CLI access and a verified rollback snapshot were not available.
 - Recovery tag: `backup-pre-deploy-20261224-070530` (pushed to origin).
@@ -18,18 +18,18 @@
 | Check | Result |
 | --- | --- |
 | Homepage `/` | HTTP 200 |
-| All 12 public routes | HTTP 200; live Playwright sweep found titles and H1s, with no page exceptions |
+| All 12 public routes | HTTP 200; live fetch found titles and H1s. The 38-check local Playwright suite passed. |
 | Sitemap | HTTP 200; valid XML; exactly 12 URLs; all use the custom domain; no Vercel host |
 | Robots | HTTP 200; references the custom-domain sitemap |
 | `/api/health` | HTTP 200, `ok: true`; response exposed only configuration-presence booleans |
 | Obsolete `+256 774 313 967` | Absent from live homepage and contact HTML |
 | Confirmed call and WhatsApp contacts | Both present on live contact page |
 | DPO mailbox | `infofizokratel@gmail.com` present on live privacy page |
-| Massage menu | All nine confirmed treatment names present on `/sauna-steam` |
+| Massage menu | All nine confirmed treatment names and listed prices present on `/sauna-steam` |
 | Opening hours | “24 hours” present on live homepage |
 | Analytics enablement | Vercel CLI confirmed `enabled: true`; generated script returned HTTP 200 in browser |
 | Analytics page-view ingestion | Not verified. Headless Chromium is detected by Vercel's script and does not generate an eligible visitor event; the Vercel MCP dashboard request is blocked by team-scope HTTP 403. No Analytics counts are claimed. |
-| Browser JavaScript | No page exceptions across the 12 live public routes |
+| Service contact CTA | "Contact the team" link present on all six department pages, including events |
 
 ## QA before deployment
 
@@ -44,4 +44,4 @@
 
 ## Rollback
 
-If a regression is confirmed, restore prior deployment `dpl_CHN6yS4QX9CVZCMSD2EfoxJeEGAZ` through Vercel's rollback flow and re-run the route, sitemap, robots, API health and browser checks. No database rollback is needed because this deployment did not apply a migration.
+If a regression is confirmed, restore prior deployment `dpl_GHkG24pFQCFga9Zu1519HMmTcCTU` through Vercel's rollback flow and re-run the route, sitemap, robots, API health and browser checks. No database rollback is needed because this deployment did not apply a migration.
