@@ -4,15 +4,17 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updateMenuItem } from "../actions";
 import Link from "next/link";
 
-export default async function EditMenuItemPage({ params }: { params: { id: string } }) {
-  const supabase = createServerSupabaseClient();
-  const { data: item } = await supabase.from("menu_items").select("*").eq("id", params.id).single();
+export default async function EditMenuItemPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  const supabase = await createServerSupabaseClient();
+  const { data: item } = await supabase.from("menu_items").select("*").eq("id", id).single();
   const { data: departments } = await supabase.from("departments").select("id, name").order("display_order");
   const { data: categories } = await supabase.from("menu_categories").select("id, name, department_id").order("display_order");
 
   const action = async (formData: FormData) => {
     "use server";
-    await updateMenuItem(params.id, formData);
+    await updateMenuItem(id, formData);
   };
 
   return (

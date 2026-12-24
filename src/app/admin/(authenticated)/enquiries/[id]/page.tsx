@@ -6,13 +6,14 @@ import { markEnquirySeen, addEnquiryNote } from "../actions";
 
 export const dynamic = "force-dynamic";
 
-export default async function EnquiryDetailPage({ params }: { params: { id: string } }) {
+export default async function EnquiryDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   await requireRole(["manager", "super_admin"]);
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: enquiry, error } = await supabase
     .from("enquiries")
     .select("*")
-    .eq("id", params.id)
+    .eq("id", id)
     .single();
 
   if (error || !enquiry) notFound();

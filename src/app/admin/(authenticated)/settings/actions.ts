@@ -9,7 +9,7 @@ import { schema } from "./schema";
 export async function updateSiteSettings(formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager"]);
   const parsed = schema.parse(Object.fromEntries(formData));
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: old } = await supabase.from("site_settings_public").select("*").eq("id", 1).single();
   const { error } = await supabase.from("site_settings_public").update(parsed).eq("id", 1);
   if (error) throw new Error(error.message);

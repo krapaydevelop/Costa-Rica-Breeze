@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updateSiteSettings } from "./actions";
 
 export default async function SettingsPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: s } = await supabase.from("site_settings_public").select("*").eq("id", 1).single();
   const action = async (formData: FormData) => { "use server"; await updateSiteSettings(formData); };
   return (

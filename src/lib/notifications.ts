@@ -4,7 +4,7 @@ export async function getUnseenCounts(): Promise<{
   unseenBookings: number;
   unseenEnquiries: number;
 }> {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const [bookingsResult, enquiriesResult] = await Promise.all([
     supabase.from("bookings").select("*", { count: "exact", head: true }).eq("seen", false),

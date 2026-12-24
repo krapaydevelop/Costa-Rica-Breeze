@@ -9,7 +9,7 @@ import { statusChangeSchema, noteSchema, assignSchema } from "./schema";
 
 export async function markBookingSeen(id: string) {
   await requireUser();
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   await supabase.from("bookings").update({ seen: true }).eq("id", id);
   revalidatePath("/admin/bookings");
   revalidatePath("/admin/dashboard");
@@ -22,7 +22,7 @@ export async function addBookingNote(formData: FormData) {
     note: formData.get("note"),
   });
 
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const { data: current, error: readError } = await supabase
     .from("bookings")
@@ -73,7 +73,7 @@ export async function updateBookingStatus(formData: FormData) {
     reason: formData.get("reason") || null,
   });
 
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const { data: current, error: readError } = await supabase
     .from("bookings")
@@ -122,7 +122,7 @@ export async function assignBooking(formData: FormData) {
     assigned_to: formData.get("assigned_to") || null,
   });
 
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const { data: current } = await supabase
     .from("bookings")

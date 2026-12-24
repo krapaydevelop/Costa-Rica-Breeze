@@ -9,7 +9,7 @@ import { writeAuditLog } from "@/lib/audit";
 
 export async function GET(request: Request) {
   const { user } = await requireRole(["super_admin", "manager"]);
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const { searchParams } = new URL(request.url);
   const status = searchParams.get("status");

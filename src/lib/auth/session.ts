@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 export type Role = "super_admin" | "manager" | "department_staff";
 
 export async function getCurrentUser() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
   return user;
 }
@@ -16,7 +16,7 @@ export async function requireUser() {
 }
 
 export async function currentRole(): Promise<Role | null> {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data } = await supabase.rpc("current_user_role");
   return (data as Role) ?? null;
 }
@@ -29,7 +29,7 @@ export async function requireRole(allowed: Role | Role[]) {
     redirect("/admin/login");
   }
   // check active
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: profile } = await supabase
     .from("profiles")
     .select("active")
@@ -44,7 +44,7 @@ export async function requireRole(allowed: Role | Role[]) {
 
 export async function requireProfileDepartment() {
   const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data } = await supabase
     .from("profiles")
     .select("role, department_id")

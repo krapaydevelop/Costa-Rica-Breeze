@@ -5,7 +5,7 @@ import Link from "next/link";
 import { deleteGalleryImage } from "./actions";
 
 export default async function GalleryAdminPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: items } = await supabase.from("gallery_images").select("id, title, image_url, alt_text, published, display_order, departments(name)").order("display_order", { ascending: true });
   return (
     <div>

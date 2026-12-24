@@ -34,7 +34,7 @@ export type ServicePackage = {
 export async function getServices(departmentSlug: string): Promise<Service[]> {
   if (!isSupabaseConfigured()) return [];
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data: dept } = await supabase
       .from("departments")
       .select("id")
@@ -61,7 +61,7 @@ export async function getServices(departmentSlug: string): Promise<Service[]> {
 export async function getServicePackages(departmentSlug: string): Promise<ServicePackage[]> {
   if (!isSupabaseConfigured()) return [];
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data: dept } = await supabase
       .from("departments")
       .select("id")

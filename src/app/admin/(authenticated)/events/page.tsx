@@ -5,7 +5,7 @@ import Link from "next/link";
 import { deleteEvent } from "./actions";
 
 export default async function EventsAdminPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: items } = await supabase.from("events").select("id, title, event_date, event_status, published").order("event_date", { ascending: false });
   return (
     <div>

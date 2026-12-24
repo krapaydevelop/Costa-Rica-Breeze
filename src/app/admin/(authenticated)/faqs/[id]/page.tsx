@@ -4,11 +4,13 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updateFaq } from "../actions";
 import Link from "next/link";
 
-export default async function EditFaqPage({ params }: { params: { id: string } }) {
-  const supabase = createServerSupabaseClient();
-  const { data: item } = await supabase.from("faqs").select("*").eq("id", params.id).single();
+export default async function EditFaqPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  const supabase = await createServerSupabaseClient();
+  const { data: item } = await supabase.from("faqs").select("*").eq("id", id).single();
   const { data: departments } = await supabase.from("departments").select("id, name").order("display_order");
-  const action = async (formData: FormData) => { "use server"; await updateFaq(params.id, formData); };
+  const action = async (formData: FormData) => { "use server"; await updateFaq(id, formData); };
   return (
     <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold">Edit FAQ</h1>

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function BookingsPage() {
   await requireRole(["manager", "super_admin", "department_staff"]);
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: bookings } = await supabase
     .from("bookings")
     .select("*")

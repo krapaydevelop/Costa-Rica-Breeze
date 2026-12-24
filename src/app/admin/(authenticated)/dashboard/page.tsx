@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import Link from "next/link";
 
 export default async function DashboardPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { count: bookings } = await supabase.from("bookings").select("*", { count: "exact", head: true }).eq("status", "pending");
   const { count: enquiries } = await supabase.from("enquiries").select("*", { count: "exact", head: true }).eq("status", "new");
   const { count: menuItems } = await supabase.from("menu_items").select("*", { count: "exact", head: true }).eq("published", true);

@@ -12,7 +12,7 @@ export async function createService(formData: FormData) {
   const profile = await requireProfileDepartment();
   const parsed = schema.parse(Object.fromEntries(formData));
   assertDepartmentOwnership(profile.role, profile.department_id, parsed.department_id);
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase.from("services").insert(parsed).select("id").single();
   if (error) throw new Error(error.message);
   const admin = createAdminSupabaseClient();
@@ -28,7 +28,7 @@ export async function updateService(id: string, formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
   const profile = await requireProfileDepartment();
   const parsed = schema.parse(Object.fromEntries(formData));
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: old } = await supabase.from("services").select("*").eq("id", id).single();
   assertDepartmentOwnership(profile.role, profile.department_id, old?.department_id ?? parsed.department_id);
   const { error } = await supabase.from("services").update(parsed).eq("id", id);
@@ -43,7 +43,7 @@ export async function updateService(id: string, formData: FormData) {
 export async function toggleServicePublished(id: string, published: boolean) {
   const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
   const profile = await requireProfileDepartment();
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: row } = await supabase.from("services").select("department_id").eq("id", id).single();
   assertDepartmentOwnership(profile.role, profile.department_id, row?.department_id);
   const { error } = await supabase.from("services").update({ published }).eq("id", id);

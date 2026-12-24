@@ -25,7 +25,7 @@ const FALLBACK: SiteSettings = {
 export async function getSiteSettings(): Promise<SiteSettings> {
   if (!isSupabaseConfigured()) return FALLBACK;
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase.from("site_settings_public").select("*").eq("id", 1).maybeSingle();
     if (error || !data) return FALLBACK;
     // Identity and contact facts remain management-confirmed constants; the CMS

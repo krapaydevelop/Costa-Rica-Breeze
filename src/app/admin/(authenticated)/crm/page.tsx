@@ -18,7 +18,7 @@ type CrmRecord = {
 
 export default async function CrmInboxPage() {
   await requireRole(["manager", "super_admin", "department_staff"]);
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const [enquiriesResult, bookingsResult] = await Promise.all([
     supabase
       .from("enquiries")

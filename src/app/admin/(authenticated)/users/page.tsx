@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { toggleUserActive } from "./actions";
 
 export default async function UsersPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: items } = await supabase.from("profiles").select("id, full_name, email, role, department_id, active, created_at").order("created_at", { ascending: false });
   return (
     <div>

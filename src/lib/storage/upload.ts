@@ -33,7 +33,7 @@ export async function uploadImage(formData: FormData) {
   const ext = reencoded.format;
   const path = buildPath(kind, ext);
 
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { error } = await supabase.storage
     .from(bucket)
     .upload(path, reencoded.buffer, {

@@ -4,10 +4,12 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updateEvent } from "../actions";
 import Link from "next/link";
 
-export default async function EditEventPage({ params }: { params: { id: string } }) {
-  const supabase = createServerSupabaseClient();
-  const { data: item } = await supabase.from("events").select("*").eq("id", params.id).single();
-  const action = async (formData: FormData) => { "use server"; await updateEvent(params.id, formData); };
+export default async function EditEventPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  const supabase = await createServerSupabaseClient();
+  const { data: item } = await supabase.from("events").select("*").eq("id", id).single();
+  const action = async (formData: FormData) => { "use server"; await updateEvent(id, formData); };
   return (
     <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold">Edit Event</h1>

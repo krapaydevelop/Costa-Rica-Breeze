@@ -5,7 +5,7 @@ import { createFaq } from "../actions";
 import Link from "next/link";
 
 export default async function NewFaqPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: departments } = await supabase.from("departments").select("id, name").order("display_order");
   return (
     <div className="max-w-2xl">

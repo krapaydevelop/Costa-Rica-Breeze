@@ -5,7 +5,7 @@ import Link from "next/link";
 import { togglePublished } from "./actions";
 
 export default async function MenusPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: items } = await supabase
     .from("menu_items")
     .select("id, name, price, currency, published, updated_at, departments(name)")

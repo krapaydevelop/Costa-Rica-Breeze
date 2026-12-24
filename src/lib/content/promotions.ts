@@ -19,7 +19,7 @@ export async function getActivePromotions(options?: {
 }): Promise<Promotion[]> {
   if (!isSupabaseConfigured()) return [];
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const today = new Date().toISOString().slice(0, 10);
     let q = supabase
       .from("promotions")

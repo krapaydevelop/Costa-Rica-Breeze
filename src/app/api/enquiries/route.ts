@@ -5,6 +5,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { applyDepartmentPrefix } from "@/lib/enquiry-utils";
 import { BUSINESS } from "@/lib/site-settings";
+import { isRateLimited, rateLimitResponse } from "@/lib/rate-limit";
 
 const schema = z.object({
   customer_name: z.string().trim().min(2).max(100),
@@ -23,6 +24,8 @@ function ipHash(req: NextRequest): string {
 }
 
 export async function POST(req: NextRequest) {
+  if (isRateLimited(req, "enquiries")) return rateLimitResponse();
+
   let body: unknown;
   try {
     body = await req.json();
@@ -55,7 +58,7 @@ export async function POST(req: NextRequest) {
   const uuidCheck = z.string().uuid().safeParse(parsed.data.department_id);
   const departmentId = uuidCheck.success ? uuidCheck.data : null;
 
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase.rpc("create_enquiry", {
     payload: {
       customer_name: parsed.data.customer_name,

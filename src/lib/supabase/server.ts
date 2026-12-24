@@ -6,10 +6,15 @@ import {
   getSupabaseAnonKey,
 } from "@/lib/env";
 
-export function createServerSupabaseClient() {
+export async function createServerSupabaseClient() {
   assertSupabaseConfigured("server");
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   return createServerClient(getSupabaseUrl(), getSupabaseAnonKey(), {
+    cookieOptions: {
+      path: "/",
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    },
     cookies: {
       get: (name: string) => cookieStore.get(name)?.value,
       set: () => {},

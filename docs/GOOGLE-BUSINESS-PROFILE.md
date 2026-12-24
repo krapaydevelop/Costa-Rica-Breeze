@@ -1,6 +1,6 @@
 ﻿# Google Business Profile — owner checklist
 
-Profile ownership and current listing status have not been verified by this project run. Complete these steps while signed in to the Google account that manages the business.
+Profile ownership and current listing status remain unverified. A read-only web search did not surface a direct Google Business Profile result, which does not prove that no profile exists. Complete these steps while signed in to the Google account that manages the business.
 
 1. Search Google Maps and Search for “Costa Rica Breeze Leisure Hub, Makerere Kavule” and identify any existing profiles before creating another.
 2. Verify that the profile represents the business and location. Use Google's current verification flow; do not create a duplicate if an existing profile is found.

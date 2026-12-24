@@ -5,7 +5,7 @@ import { createMenuItem } from "../actions";
 import Link from "next/link";
 
 export default async function NewMenuItemPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: departments } = await supabase.from("departments").select("id, name, slug").order("display_order");
   const { data: categories } = await supabase.from("menu_categories").select("id, name, department_id").order("display_order");
 

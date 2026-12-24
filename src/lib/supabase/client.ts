@@ -10,7 +10,13 @@ let browser: ReturnType<typeof createBrowserClient> | null = null;
 export function createClientSupabaseClient() {
   assertSupabaseConfigured("client");
   if (!browser) {
-    browser = createBrowserClient(getSupabaseUrl(), getSupabaseAnonKey());
+    browser = createBrowserClient(getSupabaseUrl(), getSupabaseAnonKey(), {
+      cookieOptions: {
+        path: "/",
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      },
+    });
   }
   return browser;
 }

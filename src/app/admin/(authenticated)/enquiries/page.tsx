@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function EnquiriesPage() {
   await requireRole(["manager", "super_admin", "department_staff"]);
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: enquiries } = await supabase
     .from("enquiries")
     .select("*")

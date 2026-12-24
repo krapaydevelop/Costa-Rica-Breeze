@@ -34,7 +34,7 @@ export type MenuItem = {
 export async function getMenuCategories(departmentSlug: string): Promise<MenuCategory[]> {
   if (!isSupabaseConfigured()) return [];
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data: dept } = await supabase
       .from("departments")
       .select("id")
@@ -64,7 +64,7 @@ export async function getMenuItems(
 ): Promise<MenuItem[]> {
   if (!isSupabaseConfigured()) return [];
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data: dept } = await supabase
       .from("departments")
       .select("id")

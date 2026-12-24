@@ -5,7 +5,7 @@ import { createService } from "../actions";
 import Link from "next/link";
 
 export default async function NewServicePage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: departments } = await supabase.from("departments").select("id, name").order("display_order");
   const { data: categories } = await supabase.from("service_categories").select("id, name, department_id").order("display_order");
   return (

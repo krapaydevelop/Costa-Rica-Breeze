@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { BUSINESS } from "@/lib/site-settings";
+import { isRateLimited, rateLimitResponse } from "@/lib/rate-limit";
 
 const schema = z.object({
   customer_name: z.string().trim().min(2).max(100),
@@ -36,6 +37,8 @@ function ipHash(req: NextRequest): string {
 }
 
 export async function POST(req: NextRequest) {
+  if (isRateLimited(req, "bookings")) return rateLimitResponse();
+
   let body: unknown;
   try {
     body = await req.json();
@@ -65,7 +68,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase.rpc("create_booking", {
     payload: {
       booking_type: parsed.data.booking_type,

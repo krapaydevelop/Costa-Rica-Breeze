@@ -1,4 +1,4 @@
-﻿// Server-only. Do not import from a client component.
+// Server-only. Do not import from a client component.
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 
@@ -19,7 +19,7 @@ export async function getGalleryImages(options?: {
 }): Promise<GalleryImage[]> {
   if (!isSupabaseConfigured()) return [];
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     let q = supabase
       .from("gallery_images")
       .select("*, department:departments(slug, name)")

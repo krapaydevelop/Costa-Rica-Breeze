@@ -36,7 +36,7 @@ export default async function AboutPage() {
       <section className="bg-brand-forest text-surface-ivory">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_0.92fr] md:items-center md:gap-14 md:py-20">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-surface-ivory">
               Makerere Kavule · Kampala
             </p>
             <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
@@ -46,7 +46,7 @@ export default async function AboutPage() {
               {settings.display_name} brings dining, nightlife, wellness, personal care and everyday services together in one welcoming destination.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#experiences" className="inline-flex min-h-12 items-center justify-center bg-accent-gold px-5 py-3 text-sm font-semibold text-brand-forest transition hover:bg-accent-amber">
+              <Link href="#experiences" className="inline-flex min-h-12 items-center justify-center bg-accent-gold px-5 py-3 text-sm font-semibold text-brand-emerald transition hover:bg-accent-amber">
                 Explore the experiences
               </Link>
               <Link href="/contact" className="inline-flex min-h-12 items-center justify-center border border-white/50 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">

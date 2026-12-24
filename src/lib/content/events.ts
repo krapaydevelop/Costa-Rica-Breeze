@@ -22,7 +22,7 @@ export type EventRow = {
 export async function getUpcomingEvents(limit = 20): Promise<EventRow[]> {
   if (!isSupabaseConfigured()) return [];
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase
       .from("events")
       .select("*")
@@ -45,7 +45,7 @@ export async function getUpcomingEvents(limit = 20): Promise<EventRow[]> {
 export async function getPastEvents(limit = 20): Promise<EventRow[]> {
   if (!isSupabaseConfigured()) return [];
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase
       .from("events")
       .select("*")
@@ -67,7 +67,7 @@ export async function getPastEvents(limit = 20): Promise<EventRow[]> {
 export async function getEventBySlug(slug: string): Promise<EventRow | null> {
   if (!isSupabaseConfigured()) return null;
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase
       .from("events")
       .select("*")

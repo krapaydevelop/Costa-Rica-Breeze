@@ -9,7 +9,7 @@ import { schema } from "./schema";
 export async function createEvent(formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager"]);
   const parsed = schema.parse(Object.fromEntries(formData));
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase.from("events").insert(parsed).select("id").single();
   if (error) throw new Error(error.message);
   const admin = createAdminSupabaseClient();
@@ -22,7 +22,7 @@ export async function createEvent(formData: FormData) {
 export async function updateEvent(id: string, formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager"]);
   const parsed = schema.parse(Object.fromEntries(formData));
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: old } = await supabase.from("events").select("*").eq("id", id).single();
   const { error } = await supabase.from("events").update(parsed).eq("id", id);
   if (error) throw new Error(error.message);
@@ -35,7 +35,7 @@ export async function updateEvent(id: string, formData: FormData) {
 
 export async function deleteEvent(id: string) {
   const { user } = await requireRole(["super_admin", "manager"]);
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: old } = await supabase.from("events").select("*").eq("id", id).single();
   const { error } = await supabase.from("events").delete().eq("id", id);
   if (error) throw new Error(error.message);

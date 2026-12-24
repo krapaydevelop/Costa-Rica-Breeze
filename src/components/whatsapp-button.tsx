@@ -8,7 +8,7 @@ export function WhatsAppButton() {
       href={getWhatsAppLink("General")}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Costa Rica Breeze Leisure Hub on WhatsApp"
+      aria-label="Chat with Costa Rica Breeze on WhatsApp"
       className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] right-4 z-50 inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-brand-emerald px-3 py-3 text-white shadow-lg transition-colors hover:bg-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2 sm:right-6 sm:px-4"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">

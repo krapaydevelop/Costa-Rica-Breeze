@@ -4,11 +4,13 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updatePromotion } from "../actions";
 import Link from "next/link";
 
-export default async function EditPromotionPage({ params }: { params: { id: string } }) {
-  const supabase = createServerSupabaseClient();
-  const { data: item } = await supabase.from("promotions").select("*").eq("id", params.id).single();
+export default async function EditPromotionPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  const supabase = await createServerSupabaseClient();
+  const { data: item } = await supabase.from("promotions").select("*").eq("id", id).single();
   const { data: departments } = await supabase.from("departments").select("id, name").order("display_order");
-  const action = async (formData: FormData) => { "use server"; await updatePromotion(params.id, formData); };
+  const action = async (formData: FormData) => { "use server"; await updatePromotion(id, formData); };
   return (
     <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold">Edit Promotion</h1>

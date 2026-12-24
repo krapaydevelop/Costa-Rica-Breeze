@@ -4,11 +4,12 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updateGalleryImage } from "../actions";
 import Link from "next/link";
 
-export default async function EditGalleryImagePage({ params }: { params: { id: string } }) {
-  const supabase = createServerSupabaseClient();
-  const { data: item } = await supabase.from("gallery_images").select("*").eq("id", params.id).single();
+export default async function EditGalleryImagePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const supabase = await createServerSupabaseClient();
+  const { data: item } = await supabase.from("gallery_images").select("*").eq("id", id).single();
   const { data: departments } = await supabase.from("departments").select("id, name").order("display_order");
-  const action = async (formData: FormData) => { "use server"; await updateGalleryImage(params.id, formData); };
+  const action = async (formData: FormData) => { "use server"; await updateGalleryImage(id, formData); };
   return (
     <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold">Edit Gallery Image</h1>

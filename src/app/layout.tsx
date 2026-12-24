@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { SiteHeader } from "@/components/layout/site-header";
 import { BUSINESS } from "@/lib/site-settings";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   authors: [{ name: "Amiine Faisal", url: "https://www.instagram.com/fizokratelity/" }],
@@ -48,6 +49,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <WhatsAppButton />
+        <Analytics />
       </body>
     </html>
   );

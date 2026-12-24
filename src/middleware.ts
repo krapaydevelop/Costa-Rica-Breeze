@@ -8,10 +8,7 @@ import {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (
-    pathname === "/admin/login" ||
-    pathname.startsWith("/admin/reset-password")
-  ) {
+  if (pathname === "/admin/login") {
     return NextResponse.next();
   }
   if (!pathname.startsWith("/admin")) return NextResponse.next();
@@ -21,6 +18,11 @@ export async function middleware(request: NextRequest) {
   assertSupabaseConfigured("middleware");
   const response = NextResponse.next();
   const supabase = createServerClient(getSupabaseUrl(), getSupabaseAnonKey(), {
+    cookieOptions: {
+      path: "/",
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    },
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (cookiesToSet) => {

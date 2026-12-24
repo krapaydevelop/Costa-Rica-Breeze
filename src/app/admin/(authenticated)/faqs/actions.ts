@@ -12,7 +12,7 @@ export async function createFaq(formData: FormData) {
   const profile = await requireProfileDepartment();
   const parsed = schema.parse(Object.fromEntries(formData));
   assertDepartmentOwnership(profile.role, profile.department_id, parsed.department_id ?? null);
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase.from("faqs").insert(parsed).select("id").single();
   if (error) throw new Error(error.message);
   const admin = createAdminSupabaseClient();
@@ -26,7 +26,7 @@ export async function updateFaq(id: string, formData: FormData) {
   const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
   const profile = await requireProfileDepartment();
   const parsed = schema.parse(Object.fromEntries(formData));
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: old } = await supabase.from("faqs").select("*").eq("id", id).single();
   assertDepartmentOwnership(profile.role, profile.department_id, old?.department_id ?? parsed.department_id);
   const { error } = await supabase.from("faqs").update(parsed).eq("id", id);
@@ -41,7 +41,7 @@ export async function updateFaq(id: string, formData: FormData) {
 export async function deleteFaq(id: string) {
   const { user } = await requireRole(["super_admin", "manager", "department_staff"]);
   const profile = await requireProfileDepartment();
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: old } = await supabase.from("faqs").select("*").eq("id", id).single();
   assertDepartmentOwnership(profile.role, profile.department_id, old?.department_id);
   const { error } = await supabase.from("faqs").delete().eq("id", id);

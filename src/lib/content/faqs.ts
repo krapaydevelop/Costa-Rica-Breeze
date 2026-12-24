@@ -16,7 +16,7 @@ export async function getFaqs(options?: {
 }): Promise<Faq[]> {
   if (!isSupabaseConfigured()) return [];
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     let q = supabase
       .from("faqs")
       .select("*")

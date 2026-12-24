@@ -5,7 +5,7 @@ import Link from "next/link";
 import { deleteFaq } from "./actions";
 
 export default async function FaqsPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: items } = await supabase.from("faqs").select("id, question, display_order, published, departments(name)").order("display_order", { ascending: true });
   return (
     <div>

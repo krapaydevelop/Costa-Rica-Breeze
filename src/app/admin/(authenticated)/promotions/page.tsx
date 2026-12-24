@@ -5,7 +5,7 @@ import Link from "next/link";
 import { deletePromotion } from "./actions";
 
 export default async function PromotionsPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: items } = await supabase.from("promotions").select("id, title, start_date, end_date, status, published").order("start_date", { ascending: false });
   return (
     <div>

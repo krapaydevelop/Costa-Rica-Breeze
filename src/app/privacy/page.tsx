@@ -52,7 +52,7 @@ export default function PrivacyPage() {
 
         <section className="mt-8 space-y-3">
           <h2 className="text-xl font-semibold">Cookies and analytics</h2>
-          <p>We have not identified a public analytics or advertising cookie deployment in the current site code. Authenticated administration may use technical session mechanisms. Providers may use necessary infrastructure technologies to operate and secure their services.</p>
+          <p>We use Vercel Web Analytics to understand aggregate website traffic, including page views, referrers, and broad device or location information. Vercel describes this service as using anonymized, aggregated data without third-party cookies; it creates a hash from the incoming request to distinguish visitors, and the visitor session is discarded after 24 hours. Vercel may process this information as our website hosting and analytics provider. We do not send the contents of booking or enquiry forms to analytics. Authenticated administration may use technical session mechanisms, and providers may use necessary infrastructure technologies to operate and secure their services.</p>
         </section>
 
         <section className="mt-8 space-y-3">

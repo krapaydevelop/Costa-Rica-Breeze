@@ -4,11 +4,13 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updateServicePackage } from "../actions";
 import Link from "next/link";
 
-export default async function EditServicePackagePage({ params }: { params: { id: string } }) {
-  const supabase = createServerSupabaseClient();
-  const { data: item } = await supabase.from("service_packages").select("*").eq("id", params.id).single();
+export default async function EditServicePackagePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  const supabase = await createServerSupabaseClient();
+  const { data: item } = await supabase.from("service_packages").select("*").eq("id", id).single();
   const { data: departments } = await supabase.from("departments").select("id, name").order("display_order");
-  const action = async (formData: FormData) => { "use server"; await updateServicePackage(params.id, formData); };
+  const action = async (formData: FormData) => { "use server"; await updateServicePackage(id, formData); };
   return (
     <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold">Edit Service Package</h1>
