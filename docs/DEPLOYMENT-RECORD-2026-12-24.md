@@ -2,7 +2,7 @@
 
 - Project: `krapay/costa-rica-breeze`
 - Task branch: `phase-2-to-9-complete-site-run`
-- Latest task commit verified on GitHub: `ed0b8886c30a017f68b02a49372eb1053cea1172` (documentation synchronization; code changes at `104023f10ebfec0bbe5b10e761d2ad938174a109`)
+- Latest code commit verified on GitHub: `0b6943069cea6d620785e3f0ffbbc911f8d7ea44`
 - Production branch: `main`
 - Production deployment: not performed
 - Production migration: not performed

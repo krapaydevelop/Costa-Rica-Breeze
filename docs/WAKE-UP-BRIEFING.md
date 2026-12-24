@@ -25,7 +25,7 @@ No production deployment or database migration has occurred, so this run has not
 
 ## Latest follow-up
 
-The task branch is pushed and verified at `ed0b8886c30a017f68b02a49372eb1053cea1172` (documentation synchronization; code changes are at `104023f10ebfec0bbe5b10e761d2ad938174a109`). The Vercel CLI confirms the project and Git repository, but the Vercel MCP connector returned a 403 for the `krapay` team scope. No deployment occurred. Project environment variable values were not saved or exposed in Git; the CLI-generated `.env.local` was removed.
+The latest code commit on the pushed task branch is `0b6943069cea6d620785e3f0ffbbc911f8d7ea44`. The Vercel CLI confirms the project and Git repository, but the Vercel MCP connector returned a 403 for the `krapay` team scope. No deployment occurred. Project environment variable values were not saved or exposed in Git; the CLI-generated `.env.local` was removed.
 
 ## Latest QA follow-up
 

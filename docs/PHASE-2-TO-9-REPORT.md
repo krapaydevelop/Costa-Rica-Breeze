@@ -4,7 +4,7 @@
 
 - Task branch: `phase-2-to-9-complete-site-run`
 - Phase 1 base: `77adc5a8f84f07853ca1f5bd4ae51a54fabc80cc`
-- Latest code commit: `104023f10ebfec0bbe5b10e761d2ad938174a109` (accessibility corrections and final QA record); latest branch commit `ed0b8886c30a017f68b02a49372eb1053cea1172` synchronizes the records.
+- Latest code commit: `0b6943069cea6d620785e3f0ffbbc911f8d7ea44` (route-specific SEO metadata, schema and final QA record).
 - Production deployment and database migration have not been run.
 
 ## Phase 2 — content, gallery and enquiry flow
