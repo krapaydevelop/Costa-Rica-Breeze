@@ -2,12 +2,14 @@
 
 - Project: `krapay/costa-rica-breeze`
 - Task branch: `phase-2-to-9-complete-site-run`
-- Task commit verified on GitHub at record time: `7879eba7feafa631abe8116b44b0f330a2c63973`
+- Task commit previously verified on GitHub: `188a046` (new local accessibility QA changes are not yet committed)
 - Production branch: `main`
 - Production deployment: not performed
 - Production migration: not performed
 - Previous production URL: `https://costa-rica-breeze.vercel.app`
 - Custom domain: `https://www.costaricabreeze.club` (DNS/domain settings untouched)
-- Build: passed locally
-- Tests: blocked by isolated Supabase test environment guard
+- Build: passed locally after accessibility follow-up; existing Edge Runtime static-generation warning remains
+- Tests: blocked by isolated Supabase test environment guard before test discovery
+- Local mobile Playwright/axe: zero violations and no horizontal overflow on five public routes
+- Read-only current live `/`, `/sitemap.xml`, `/robots.txt`: HTTP 200; live homepage had no Playwright page exception. These responses are from the existing deployment.
 - Reason not deployed: Phase 9 isolated-test and safe migration/rollback gates remain unsatisfied.

@@ -22,7 +22,7 @@ export function MobileDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
-        aria-hidden={!open}
+        hidden={!open}
         className={`fixed inset-y-0 right-0 z-50 w-72 transform bg-[#033337] text-surface-ivory shadow-xl transition-transform duration-200 ease-out xl:hidden ${
           open ? "translate-x-0" : "translate-x-full"
         }`}

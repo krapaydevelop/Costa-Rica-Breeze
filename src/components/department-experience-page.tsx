@@ -108,10 +108,10 @@ export function DepartmentExperiencePage({
 
       {experience.department === "Sauna & Steam" && <section aria-labelledby="massage-menu-heading" className="bg-brand-forest px-5 py-12 text-surface-ivory sm:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-gold">Wellness menu · prices in UGX</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-surface-ivory">Wellness menu · prices in UGX</p>
           <h2 id="massage-menu-heading" className="mt-3 text-3xl font-semibold">Massage treatments</h2>
-          <p className="mt-3 max-w-2xl text-sm text-surface-ivory/75">Ask us about current availability and session details when booking.</p>
-          <dl className="mt-8 grid gap-x-10 gap-y-0 md:grid-cols-2">
+          <p className="mt-3 max-w-2xl text-sm text-surface-ivory/90">Ask us about current availability and session details when booking.</p>
+          <ul className="mt-8 grid gap-x-10 gap-y-0 md:grid-cols-2">
             {[
               ["Steam scrub / wet scrub", "50,000", "Exfoliating wet scrub with steam for smooth, refreshed skin."],
               ["Swedish massage", "50,000", "Long, flowing strokes to ease tension and promote relaxation."],
@@ -122,11 +122,11 @@ export function DepartmentExperiencePage({
               ["Deep tissue massage", "80,000", "Firm pressure that targets knots and long-held muscle tension."],
               ["Calabash massage", "100,000", "A traditional technique using smooth calabash gourds."],
               ["Four hands massage", "200,000", "Two therapists working in sync for an immersive session."],
-            ].map(([name, price, description]) => <div key={name} className="border-b border-white/20 py-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><dt className="text-lg font-semibold">{name}</dt><dd className="font-bold text-accent-gold">UGX {price}</dd></div>
-              <p className="mt-2 text-sm leading-6 text-surface-ivory/75">{description}</p>
-            </div>)}
-          </dl>
+            ].map(([name, price, description]) => <li key={name} className="border-b border-white/20 py-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><h3 className="text-lg font-semibold">{name}</h3><p className="font-bold text-surface-ivory">UGX {price}</p></div>
+              <p className="mt-2 text-sm leading-6 text-surface-ivory/90">{description}</p>
+            </li>)}
+          </ul>
           <a href={getWhatsAppUri("Hello Costa Rica Breeze, I would like to enquire about booking a massage. Please share current availability.")} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center justify-center bg-accent-gold px-5 py-3 text-sm font-bold text-brand-emerald hover:bg-accent-amber">Ask about massage on WhatsApp</a>
         </div>
       </section>}

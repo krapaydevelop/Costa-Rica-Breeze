@@ -39,7 +39,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex gap-2">
-          <Link href="/contact" className="rounded px-3 py-2 text-sm text-white" style={{ backgroundColor: tokens.colors.gold }}>
+          <Link href="/contact" className="rounded px-3 py-2 text-sm font-semibold text-brand-emerald" style={{ backgroundColor: tokens.colors.gold }}>
             Book Now
           </Link>
           <a href={BUSINESS.phoneUri} className="hidden rounded px-3 py-2 text-sm text-white sm:inline-flex">

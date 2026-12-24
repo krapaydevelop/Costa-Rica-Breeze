@@ -118,10 +118,7 @@ export function ContactForm() {
           className="block w-full rounded border border-surface-charcoal/20 bg-surface-ivory px-3 py-2 text-sm"
         />
       </div>
-      <div aria-hidden="true" className="absolute left-[-9999px]">
-        <label htmlFor="website">Website (leave blank)</label>
-        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+      <input type="hidden" name="website" value="" />
       <Button type="submit" disabled={submitting}>
         {submitting ? "Sending…" : "Send Enquiry"}
       </Button>

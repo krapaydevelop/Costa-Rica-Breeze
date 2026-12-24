@@ -107,16 +107,16 @@ export default function HomePage() {
 
       <section className="border-b border-surface-charcoal/10 bg-surface-ivory">
         <div className="mx-auto grid max-w-7xl gap-5 px-5 py-6 sm:px-8 md:grid-cols-3 md:gap-8">
-          <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Location</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Makerere Kavule · Bombo Road</p></div>
-          <div className="md:border-x md:border-surface-charcoal/10 md:px-8"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Hours</p><p className="mt-1 text-sm font-semibold text-brand-emerald">{BUSINESS.hoursDisplay}</p></div>
-          <div className="flex items-center justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Contact</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Reservations and general enquiries</p></div><Link href="/contact" className="text-sm font-bold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Contact details ↗</Link></div>
+          <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-emerald">Location</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Makerere Kavule · Bombo Road</p></div>
+          <div className="md:border-x md:border-surface-charcoal/10 md:px-8"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-emerald">Hours</p><p className="mt-1 text-sm font-semibold text-brand-emerald">{BUSINESS.hoursDisplay}</p></div>
+          <div className="flex items-center justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-emerald">Contact</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Reservations and general enquiries</p></div><Link href="/contact" className="text-sm font-bold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Contact details ↗</Link></div>
         </div>
       </section>
 
       <section id="experiences" className="bg-surface-ivory py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-5 md:grid-cols-[0.85fr_1.15fr] md:items-end">
-            <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-forest/65">Services at the venue</p><h2 className="mt-3 max-w-xl text-3xl font-semibold leading-tight text-brand-emerald sm:text-4xl">A multi-service destination in Makerere.</h2></div>
+            <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">Services at the venue</p><h2 className="mt-3 max-w-xl text-3xl font-semibold leading-tight text-brand-emerald sm:text-4xl">A multi-service destination in Makerere.</h2></div>
             <div className="flex flex-wrap items-end justify-between gap-4 md:pb-1"><p className="max-w-lg text-sm leading-6 text-surface-charcoal/70">The hub combines restaurant and bar services with wellness, personal care, vehicle care and event enquiries.</p><Link href="/contact" className="shrink-0 text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Contact details ↗</Link></div>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -128,7 +128,7 @@ export default function HomePage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white"><span className="text-[10px] font-bold uppercase tracking-[0.18em]">{item.category}</span><span className="text-xs text-white/80">Explore ↗</span></figcaption>
                   </figure>
-                  <div className="flex min-h-40 justify-between gap-4 p-5 sm:p-6"><div><h3 className="text-xl font-semibold text-brand-emerald">{item.title}</h3><p className="mt-2 max-w-sm text-sm leading-6 text-surface-charcoal/70">{item.summary}</p></div><span className="pt-1 font-serif text-lg italic text-accent-gold">{item.index}</span></div>
+                  <div className="flex min-h-40 justify-between gap-4 p-5 sm:p-6"><div><h3 className="text-xl font-semibold text-brand-emerald">{item.title}</h3><p className="mt-2 max-w-sm text-sm leading-6 text-surface-charcoal/70">{item.summary}</p></div><span className="pt-1 font-serif text-lg italic text-brand-emerald">{item.index}</span></div>
                 </Link>
               </article>
             ))}
@@ -144,12 +144,12 @@ export default function HomePage() {
             <figcaption className="absolute bottom-0 left-0 bg-brand-forest px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white">A place to meet, relax and enjoy</figcaption>
           </figure>
           <div className="relative py-2 md:py-8">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-forest/60">Overview</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-forest">Overview</p>
             <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight text-brand-emerald sm:text-4xl">Hospitality and leisure in Makerere Kavule.</h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-surface-charcoal/75">Located on Bombo Road near Tosha Petrol Station, Costa Rica Breeze Leisure Hub brings several service categories together at one Kampala address. Its facilities include dining, bar services, wellness, personal care, vehicle care and entertainment.</p>
             <div className="mt-7 flex flex-wrap gap-3"><Link href="/gallery" className="inline-flex min-h-11 items-center border border-brand-emerald px-5 py-3 text-sm font-semibold text-brand-emerald hover:bg-brand-emerald hover:text-white">View photographs</Link><Link href="/about" className="inline-flex min-h-11 items-center px-3 py-3 text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">About the venue ↗</Link></div>
           </div>
-            {foodPhoto && <div className="hidden md:block md:col-span-2"><div className="flex items-center gap-5 border-t border-surface-charcoal/10 pt-6"><span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-forest/60">From the kitchen</span><Image src={foodPhoto.src} alt={foodPhoto.alt} width={96} height={128} sizes="96px" className="h-20 w-16 rounded object-cover"/><span className="max-w-sm text-sm leading-6 text-surface-charcoal/70">Fresh flavours and relaxed dining are part of the Costa Rica Breeze experience.</span><Link href="/restaurant" className="ml-auto text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Explore dining ↗</Link></div></div>}
+            {foodPhoto && <div className="hidden md:block md:col-span-2"><div className="flex items-center gap-5 border-t border-surface-charcoal/10 pt-6"><span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-forest">From the kitchen</span><Image src={foodPhoto.src} alt={foodPhoto.alt} width={96} height={128} sizes="96px" className="h-20 w-16 rounded object-cover"/><span className="max-w-sm text-sm leading-6 text-surface-charcoal/70">Fresh flavours and relaxed dining are part of the Costa Rica Breeze experience.</span><Link href="/restaurant" className="ml-auto text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Explore dining ↗</Link></div></div>}
         </div>
       </section>
 

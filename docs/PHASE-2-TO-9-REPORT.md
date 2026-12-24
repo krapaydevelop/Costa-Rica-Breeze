@@ -4,8 +4,8 @@
 
 - Task branch: `phase-2-to-9-complete-site-run`
 - Phase 1 base: `77adc5a8f84f07853ca1f5bd4ae51a54fabc80cc`
-- Latest completed commit: `a6a8562` (Phase 2 gallery focus-cycle fix)
-- Current worktree is clean at report creation.
+- Latest pushed commit before this QA follow-up: `188a046` (documentation and deployment status).
+- Accessibility follow-up changes in this working tree are not committed yet.
 - Production deployment and database migration have not been run.
 
 ## Phase 2 — content, gallery and enquiry flow
@@ -31,16 +31,6 @@
 - `rg -n '774|313.?967|vercel\.app' src`: no matches.
 - Computer-use browser host was unavailable; screenshots were captured via local Playwright CLI for the homepage hero at 1440×900 and 390×844. Mobile screenshot showed no horizontal overflow and both CTAs visible.
 
-## Outstanding phases and gates
-
-- Phase 4: complete route metadata/JSON-LD audit and external-platform/Search Console instruction docs.
-- Phase 5: complete security review, npm audit, and record any abuse-protection gaps.
-- Phase 6: accessibility/contrast/overflow checks across required routes.
-- Phase 7: form and gallery behavior tests, full route/sitemap/schema/content verification; isolated DB tests remain blocked until a non-production Supabase test project is configured.
-- Phase 8: deployment checklist and rollback documentation.
-- Phase 9: safe migration snapshot/rollback, deployment credentials/settings confirmation, push/deploy and live verification. No migration or deployment until all safety gates pass.
-- Analytics remains uninstalled due dependency resolution and must be disclosed.
-
 ## Phase 4 — SEO and owner runbooks
 
 - Existing metadata, canonical URLs, shared organization/restaurant/site JSON-LD, sitemap and robots implementation were inspected. Local sitemap and robots checks passed. A complete validator/browser inspection of every metadata field remains pending.
@@ -58,3 +48,23 @@
 - Vercel CLI authenticated as the existing account; `vercel --scope krapay project inspect costa-rica-breeze` confirmed project `prj_aOExCOpj6IRwIVyk8231lQUBVh5u`, repo `krapaydevelop/Costa-Rica-Breeze`, production branch `main`.
 - Task branch push succeeded. Remote ref was verified equal to local SHA `7879eba7feafa631abe8116b44b0f330a2c63973` at that check.
 - No production deployment or database migration was performed. Isolated tests, exact database snapshot/rollback proof, and post-deploy checks remain gates.
+
+## Remaining work and gates
+
+- Analytics (Phase 3) remains uninstalled: npm returned `ERESOLVE` on the compatible dependency tree. No force install, analytics code, or telemetry claim was made.
+- SEO (Phase 4): unique page titles/descriptions, canonical URLs, inherited OpenGraph/Twitter metadata, sitemap and robots exist. A full rich-result validator pass was not completed, and the per-department specific schema variants from the master command were not added. The existing shared Restaurant/Organization/WebSite JSON-LD is intact.
+- Security (Phase 5): production dependency audit has 3 findings (2 high, 1 critical); npm's suggested automatic fix crosses to breaking Next/sharp versions and was not applied. No auth or database schema change was made.
+- Accessibility (Phase 6): shared booking/WhatsApp contrast, DPO link naming, massage-list semantics, hidden honeypot fields, homepage text contrast and closed mobile drawer focusability were corrected. Final Playwright/axe pass after the latest hidden-drawer change is pending.
+- QA (Phase 7): twelve public routes plus sitemap and robots returned 200 locally before the last small accessibility markup change. `npm test` is blocked by the safe Supabase isolation guard. Do not set the flag or point tests at production; configure a dedicated Supabase test project first.
+- Deployment preparation (Phase 8): checklist, rollback procedure, Search Console guidance and wake-up briefing exist.
+- Migration/deploy (Phase 9): not performed. The safe production row snapshot/rollback proof and passing isolated test suite are missing; production is served from `main`, and this run must not push to `main`. Deployment remains blocked by the project command's stated gates.
+
+The user's authorization to commit, push and deploy was recorded. This does not waive the master command's production data and deployment safety gates.
+
+### Final QA follow-up — 24 December 2026
+
+- Final `npm run build`, `npm run typecheck`, and `npm run lint` passed after the latest code changes. Next emitted its existing Edge Runtime/static generation warning.
+- All 12 public routes returned HTTP 200 locally; `/sitemap.xml` returned `application/xml` and `/robots.txt` returned `text/plain`.
+- Playwright + axe at mobile 390×844 reported zero WCAG 2.1 A/AA findings and no horizontal overflow on `/`, `/gallery`, `/contact`, `/restaurant`, and `/sauna-steam`. There were no client page exceptions on those routes. Gallery open/Escape-close and mobile drawer open/hide were verified.
+- Read-only live-site check returned 200 for `/`, `/sitemap.xml`, and `/robots.txt`. The deployed homepage loaded without a browser page exception. These are checks of the current production deployment; this task branch has not been deployed.
+- `git diff 77adc5a8f84f07853ca1f5bd4ae51a54fabc80cc -- public` contained no changed public assets.
