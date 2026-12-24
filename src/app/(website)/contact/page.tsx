@@ -4,6 +4,8 @@ import { getFaqs } from "@/lib/content/faqs";
 import { FaqList } from "@/components/faqs/faq-list";
 import { DpoLink } from "@/components/dpo-link";
 import type { Metadata } from "next";
+import { BUSINESS } from "@/lib/site-settings";
+import { getTelLink, getWhatsAppLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact Costa Rica Breeze Leisure Hub | Kampala",
@@ -18,8 +20,12 @@ export default async function ContactPage() {
     <main className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="text-4xl font-bold tracking-tight">Contact</h1>
       <p className="mt-4 text-lg text-surface-charcoal/80">
-        General enquiries and reservation requests may be sent using the form. Telephone contact is available at +256 740 517 889; WhatsApp enquiries can be sent directly to Costa Rica Breeze Leisure Hub.
+        General enquiries and reservation requests may be sent using the form. Telephone contact is available at {BUSINESS.phoneDisplay}; WhatsApp enquiries can be sent directly to Costa Rica Breeze Leisure Hub. {BUSINESS.hoursDisplay}.
       </p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <a className="inline-flex min-h-11 items-center bg-brand-emerald px-5 py-3 text-sm font-semibold text-white" href={getTelLink()}>Call {BUSINESS.phoneDisplay}</a>
+        <a className="inline-flex min-h-11 items-center border border-brand-emerald px-5 py-3 text-sm font-semibold text-brand-emerald" href={getWhatsAppLink("General")} target="_blank" rel="noopener noreferrer">WhatsApp {BUSINESS.whatsappDisplay}</a>
+      </div>
       <div className="mt-8 max-w-2xl">
         <ContactForm />
       </div>

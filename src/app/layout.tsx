@@ -3,6 +3,7 @@ import "./globals.css";
 import { JsonLd } from "@/components/json-ld";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { SiteHeader } from "@/components/layout/site-header";
+import { BUSINESS } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
   authors: [{ name: "Amiine Faisal", url: "https://www.instagram.com/fizokratelity/" }],
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Costa Rica Breeze Leisure Hub",
   description:
     "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda, with dining, bar and nightlife, wellness, personal care, car washing, and event enquiries.",
-  metadataBase: new URL("https://costa-rica-breeze.vercel.app"),
+  metadataBase: new URL(BUSINESS.canonicalBaseUrl),
   verification: {
     google: "wmYiK5BuwAv0k87_aNhGMKtkuJ7v5uvJLVg1H-esTHY",
     other: {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Costa Rica Breeze Leisure Hub",
     description: "A multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.",
-    url: "https://costa-rica-breeze.vercel.app",
+    url: BUSINESS.canonicalBaseUrl,
     siteName: "Costa Rica Breeze",
     images: [{ url: "/images/brand/costa-rica-breeze-logo.jpg", width: 1080, height: 1080 }],
     locale: "en_UG",

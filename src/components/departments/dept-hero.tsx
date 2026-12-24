@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTelLink, getWhatsAppLink } from "@/lib/whatsapp";
 import { PLACEHOLDER_IMAGES } from "@/lib/images";
+import { BUSINESS } from "@/lib/site-settings";
 
 type DeptHeroProps = {
   name: string;
@@ -36,7 +37,7 @@ export function DeptHero({ name, description, department }: DeptHeroProps) {
             href={getTelLink()}
             className="rounded bg-accent-gold px-5 py-2.5 text-sm font-medium text-brand-emerald hover:bg-accent-amber"
           >
-            Call +256 740 517 889
+            Call {BUSINESS.phoneDisplay}
           </a>
           <a
             href={getWhatsAppLink(department)}
@@ -48,7 +49,7 @@ export function DeptHero({ name, description, department }: DeptHeroProps) {
           </a>
         </div>
         <p className="mt-6 text-sm text-surface-ivory/60">
-          Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda
+          {BUSINESS.addressFull} · {BUSINESS.hoursDisplay}
         </p>
       </div>
     </section>

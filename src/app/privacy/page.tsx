@@ -1,28 +1,60 @@
+// DRAFT — prepared for management review; obtain Ugandan legal review before publishing.
 import { DpoLink } from "@/components/dpo-link";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { BUSINESS } from "@/lib/site-settings";
+
+export const metadata = {
+  title: "Privacy Notice | Costa Rica Breeze Leisure Hub",
+  description: "How Costa Rica Breeze Leisure Hub handles information submitted through its website.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   return (
     <>
-      <main className="mx-auto max-w-3xl px-6 py-16">
-        <h1 className="text-3xl font-semibold tracking-tight">Privacy Policy</h1>
-        <p className="mt-4 text-surface-charcoal/80">
-          The full policy is being finalised. For data protection enquiries, please
-          contact us at +256 740 517 889.
+      <main className="mx-auto max-w-3xl px-6 py-16 leading-7">
+        <h1 className="text-3xl font-semibold tracking-tight">Privacy Notice</h1>
+        <p className="mt-3 text-sm text-surface-charcoal/70">Costa Rica Breeze Leisure Hub · Last updated: 24 December 2026</p>
+        <p className="mt-6 text-surface-charcoal/80">
+          This notice describes information processed when you use our website or submit an enquiry or booking request. We handle personal data in accordance with the Uganda Data Protection and Privacy Act, 2019 and applicable regulations.
         </p>
-        <section
-          className="mt-10 border-t border-surface-charcoal/10 pt-8"
-          aria-labelledby="data-protection-heading"
-        >
-          <h2 id="data-protection-heading" className="text-xl font-semibold tracking-tight">
-            Data Protection
-          </h2>
-          <p className="mt-3 text-surface-charcoal/80">
-            For data protection enquiries, contact our Data Protection Officer.
-          </p>
-          <p className="mt-3">
-            <DpoLink />
-          </p>
+
+        <section className="mt-8 space-y-3">
+          <h2 className="text-xl font-semibold">Information we receive</h2>
+          <p>Our enquiry form asks for your name, telephone number and message; email is optional. It can also include the service department and subject. A booking request can include your name, telephone number, optional email, requested date and time, party size, booking type, department and message. The forms include an automated abuse prevention field. Our API also derives a one-way hash from the request IP address for enquiry and booking processing; the raw IP is not placed in that record by our application.</p>
+          <p>Our hosting and database providers may process technical request information in their infrastructure logs. The site does not require an account for public enquiries.</p>
+        </section>
+
+        <section className="mt-8 space-y-3">
+          <h2 className="text-xl font-semibold">How we use it</h2>
+          <p>We use submitted details to receive, review and respond to enquiries and booking requests, contact you about the request, protect the forms from abuse, and meet legal obligations. A submitted request is not itself a confirmed reservation. We do not use website form data for marketing unless you separately agree.</p>
+          <p>Processing is based on your request and consent when you submit a form, our legitimate interests in handling enquiries and maintaining site security, and any legal obligations that apply.</p>
+        </section>
+
+        <section className="mt-8 space-y-3">
+          <h2 className="text-xl font-semibold">Service providers and other sharing</h2>
+          <p>Website form records are submitted to Supabase for storage where the service is configured. Vercel hosts the website and may process infrastructure and request logs. If you choose to open WhatsApp, Meta processes that conversation under its own terms and privacy information. We do not sell personal information. We may disclose information when required by law or to protect rights and security.</p>
+        </section>
+
+        <section className="mt-8 space-y-3">
+          <h2 className="text-xl font-semibold">Retention and security</h2>
+          <p>We keep enquiry and booking information for the time needed to handle the request and for any applicable legal or business record requirements. Specific retention period: <strong>[Retention period to be confirmed by management]</strong>. We use reasonable safeguards for information handled by the website and restrict access to authorised users, but no online service can promise absolute security.</p>
+        </section>
+
+        <section className="mt-8 space-y-3">
+          <h2 className="text-xl font-semibold">Your choices and rights</h2>
+          <p>Subject to applicable law, you may request access to or correction of personal information, ask for deletion, object to or restrict processing, or withdraw consent where processing relies on consent. You may also complain to Uganda’s Personal Data Protection Office. Contact our Data Protection Officer to make a request; we will respond within the period required by applicable law.</p>
+        </section>
+
+        <section className="mt-8 space-y-3">
+          <h2 className="text-xl font-semibold">Cookies and analytics</h2>
+          <p>We have not identified a public analytics or advertising cookie deployment in the current site code. Authenticated administration may use technical session mechanisms. Providers may use necessary infrastructure technologies to operate and secure their services.</p>
+        </section>
+
+        <section className="mt-8 space-y-3">
+          <h2 className="text-xl font-semibold">Contact</h2>
+          <p>{BUSINESS.addressFull}</p>
+          <p>Data Protection Officer: <DpoLink /></p>
         </section>
       </main>
       <SiteFooter />

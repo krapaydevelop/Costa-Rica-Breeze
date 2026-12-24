@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { DepartmentExperienceConfig } from "@/components/department-experience-page";
 import { getOwnerPhoto } from "@/lib/owner-photos";
+import { BUSINESS } from "@/lib/site-settings";
 
 export const departmentPages = {
   restaurant: {
@@ -8,13 +9,13 @@ export const departmentPages = {
     eyebrow: "Dining / Makerere Kavule",
     title: "Restaurant and dining",
     description:
-      "The restaurant at Costa Rica Breeze Leisure Hub serves Ugandan and Continental cuisine, with indoor and outdoor seating in Makerere Kavule, Kampala. The venue's published hours are 24 hours a day.",
+      `The restaurant at Costa Rica Breeze Leisure Hub serves Ugandan and Continental cuisine, with indoor and outdoor seating in Makerere Kavule, Kampala. ${BUSINESS.hoursDisplay}.`,
     image: getOwnerPhoto("restaurant")?.src,
     imageAlt: getOwnerPhoto("restaurant")?.alt,
     imageLabel: "Restaurant",
     detailHeading: "Hospitality and dining",
     detail:
-      "Dining forms part of the venue's wider hospitality and leisure offering on Bombo Road. Its published opening hours are 24 hours daily.",
+      `Dining forms part of the venue's wider hospitality and leisure offering on Bombo Road. ${BUSINESS.hoursDisplay}.`,
     pendingLabel: "Menu and prices / owner update pending",
     pendingCopy: "Current menu details and prices should be confirmed directly with the venue.",
     related: [
@@ -107,10 +108,10 @@ export const departmentPages = {
     eyebrow: "Gatherings / Makerere Kavule",
     title: "Events and venue enquiries",
     description:
-      "Discover the live entertainment poster and ask Costa Rica Breeze Leisure Hub about current event dates, availability and arrangements in Makerere Kavule, Kampala.",
-    image: "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.jpg",
-    imageAlt: "Free Style Night event poster featuring Shirtless Boss and Tendo Fad at Costa Rica Breeze in Makerere Kavule, Kampala",
-    imageLabel: "Free Style Night",
+      "Ask Costa Rica Breeze Leisure Hub about event dates, availability and arrangements in Makerere Kavule, Kampala.",
+    image: getOwnerPhoto("events")?.src,
+    imageAlt: getOwnerPhoto("events")?.alt,
+    imageLabel: "Events and celebrations",
     imageFit: "contain",
     detailHeading: "Event information",
     detail:

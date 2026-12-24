@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { DpoLink } from "@/components/dpo-link";
 import { getOwnerPhoto } from "@/lib/owner-photos";
-import { getSiteSettings } from "@/lib/site-settings";
+import { getSiteSettings } from "@/lib/site-content";
+import { BUSINESS } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
   title: "About Costa Rica Breeze Leisure Hub | Makerere, Kampala",
@@ -71,12 +72,7 @@ export default async function AboutPage() {
         </div>
         <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {experiences.map((item) => {
-            const photo = item.group === "events"
-              ? {
-                  src: "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.jpg",
-                  alt: "Free Style Night entertainment poster at Costa Rica Breeze",
-                }
-              : getOwnerPhoto(item.group);
+            const photo = getOwnerPhoto(item.group);
             return (
               <li key={item.href}>
                 <Link href={item.href} className="group block h-full overflow-hidden rounded-sm border border-surface-charcoal/10 bg-white transition hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-emerald">
@@ -104,9 +100,9 @@ export default async function AboutPage() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-forest">Easy to find</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-brand-emerald">Your Leisure Hub in Makerere Kavule</h2>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-surface-charcoal/75">After Bombo Road Roundabout, next to Tosha Petrol Station, Makerere Kavule, Kampala, Uganda.</p>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-surface-charcoal/75">{BUSINESS.addressFull}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center border border-brand-forest px-4 py-2 text-sm font-semibold text-brand-forest hover:bg-brand-forest hover:text-white">Call {settings.phone}</a>
+              <a href={BUSINESS.phoneUri} className="inline-flex min-h-11 items-center border border-brand-forest px-4 py-2 text-sm font-semibold text-brand-forest hover:bg-brand-forest hover:text-white">Call {BUSINESS.phoneDisplay}</a>
               <Link href="/contact" className="inline-flex min-h-11 items-center bg-brand-forest px-4 py-2 text-sm font-semibold text-white hover:bg-brand-emerald">Contact & directions</Link>
             </div>
           </div>

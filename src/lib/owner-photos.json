@@ -260,54 +260,6 @@
     "source": "TripAdvisor-Write-A-Review-www.tripadvisor.com_UserReviewEdit-d34681960_m=68676.png"
   },
   {
-    "group": "sauna",
-    "src": "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.jpg",
-    "alt": "Sauna and steam promotional poster for Costa Rica Breeze in Makerere Kavule, Kampala",
-    "width": 957,
-    "height": 1280,
-    "source": "68543.jpg",
-    "bytes": 234831,
-    "section": "Sauna and steam poster",
-    "caption": "Sauna and steam offer poster. Contact the venue to confirm current details.",
-    "fit": "contain"
-  },
-  {
-    "group": "events",
-    "src": "/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.jpg",
-    "alt": "Live-music poster featuring Bizzy Band and DJ Beats at Costa Rica Breeze in Kampala",
-    "width": 1109,
-    "height": 1419,
-    "source": "70500.png",
-    "bytes": 306178,
-    "section": "Live music poster",
-    "caption": "Bizzy Band and DJ Beats poster. Contact the venue to confirm upcoming listings.",
-    "fit": "contain"
-  },
-  {
-    "group": "events",
-    "src": "/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.jpg",
-    "alt": "Saturday live-band poster for Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala",
-    "width": 1055,
-    "height": 1491,
-    "source": "70504.png",
-    "bytes": 308911,
-    "section": "Live music poster",
-    "caption": "Saturday live-band poster. Contact the venue to confirm the current lineup.",
-    "fit": "contain"
-  },
-  {
-    "group": "events",
-    "src": "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.jpg",
-    "alt": "Free Style Night poster with live entertainment at Costa Rica Breeze in Makerere Kavule, Kampala",
-    "width": 1080,
-    "height": 1350,
-    "source": "80693.png",
-    "bytes": 212850,
-    "section": "Free Style Night poster",
-    "caption": "Free Style Night poster. Contact the venue to confirm current event details.",
-    "fit": "contain"
-  },
-  {
     "group": "bar",
     "src": "/images/gallery/recent/cocktails-in-the-lounge.jpg",
     "alt": "Cold cocktails served in the warm evening light of a bar",

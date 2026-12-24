@@ -14,7 +14,7 @@ export function TikTokSection() {
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {tiktokVideoIds.map((id) => (
             <div key={id} className="aspect-[9/16]">
-              <blockquote className="tiktok-embed" cite={`https://www.tiktok.com/@costa.rica.breeze/video/${id}`} data-video-id={id}></blockquote>
+              <blockquote className="tiktok-embed" cite={`${BUSINESS.social.tiktok}/video/${id}`} data-video-id={id}></blockquote>
             </div>
           ))}
         </div>
@@ -23,3 +23,4 @@ export function TikTokSection() {
     </section>
   );
 }
+import { BUSINESS } from "@/lib/site-settings";

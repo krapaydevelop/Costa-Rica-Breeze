@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/departments/empty-state";
+import { BUSINESS } from "@/lib/site-settings";
 import { getGalleryImages } from "@/lib/content/gallery";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import Link from "next/link";
@@ -10,7 +11,7 @@ export async function GalleryPreview() {
       <div className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="text-3xl font-semibold tracking-tight">Gallery</h2>
         {items.length === 0 ? (
-          <EmptyState>Photographs coming soon. Call +256 740 517 889 to arrange a visit.</EmptyState>
+          <EmptyState>Photographs coming soon. Call {BUSINESS.phoneDisplay} to arrange a visit.</EmptyState>
         ) : (
           <GalleryGrid items={items} />
         )}

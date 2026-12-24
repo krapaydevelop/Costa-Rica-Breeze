@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { BUSINESS } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
   title: "Terms of Use — Costa Rica Breeze",
   description:
     "Website Use Policy and Acceptable Use Policy for the Costa Rica Breeze Leisure Restaurant & Bar official website.",
 };
-
-// The custom domain is not yet purchased; use the currently deployed site URL until it is configured.
 
 const sections = [
   {
@@ -91,8 +90,7 @@ const sections = [
       "Personal information collected through the website and associated business communication channels will be handled under applicable Ugandan data protection legislation.",
       "Visitors should consult the separate Costa Rica Breeze Privacy Notice for information regarding personal data collection, processing, disclosure, retention and individual rights.",
       "Privacy-related enquiries may be directed to:",
-      "Email: manager@costaricabreezeleisurehub.com",
-      "The designated data protection contact will be identified in the Privacy Notice.",
+      "Privacy-related enquiries may be directed to the Data Protection Officer at infofizokratel@gmail.com.",
     ],
   },
   {
@@ -124,7 +122,7 @@ const sections = [
     paragraphs: [
       "This policy may be updated to reflect changes in legislation, technology, business operations and website functionality.",
       "The current version will be published at the official website:",
-      "https://costa-rica-breeze.vercel.app",
+      BUSINESS.canonicalBaseUrl,
       "The effective date will be displayed on the applicable policy version.",
     ],
   },
@@ -138,12 +136,11 @@ const sections = [
   {
     title: "17. Official Business Contact",
     paragraphs: [
-      "Business Name: Costa Rica Breeze Leisure Restaurant & Bar",
-      "Official Website: https://costa-rica-breeze.vercel.app",
-      "Management Email: manager@costaricabreezeleisurehub.com",
-      "Telephone: +256 740 517 889. WhatsApp: +256 702 422 156.",
-      "Physical Location: Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda.",
-      "Registered Legal Entity: Costa Rica Breeze Leisure Hubs",
+      `Business Name: ${BUSINESS.name}`,
+      `Official Website: ${BUSINESS.canonicalBaseUrl}`,
+      `Privacy contact: ${BUSINESS.dpoEmail}`,
+      `Telephone: ${BUSINESS.phoneDisplay}. WhatsApp: ${BUSINESS.whatsappDisplay}.`,
+      `Physical Location: ${BUSINESS.addressFull}.`,
     ],
   },
   {
@@ -172,12 +169,11 @@ export default function TermsPage() {
           <div className="mt-6 space-y-1 text-sm text-surface-charcoal/80">
             <p><strong>Effective Date:</strong> 1 December 2026</p>
             <p><strong>Version:</strong> 1.0</p>
-            <p><strong>Business:</strong> Costa Rica Breeze Leisure Restaurant &amp; Bar</p>
-            <p><strong>Official Website:</strong> https://costa-rica-breeze.vercel.app</p>
-            <p><strong>Official Management Email:</strong> manager@costaricabreezeleisurehub.com</p>
+            <p><strong>Business:</strong> {BUSINESS.name}</p>
+            <p><strong>Official Website:</strong> {BUSINESS.canonicalBaseUrl}</p>
+            <p><strong>Privacy contact:</strong> {BUSINESS.dpoEmail}</p>
             <p>
-              <strong>Location:</strong> Makerere Kavule, Bombo Road, next to Tosha Petrol
-              Station, Kampala, Uganda.
+              <strong>Location:</strong> {BUSINESS.addressFull}.
             </p>
           </div>
           <p className="mt-5 leading-7 text-surface-charcoal/80">
@@ -200,7 +196,7 @@ export default function TermsPage() {
               {section.title === "18. Final Declaration" && (
                 <>
                   <p className="mt-5 font-semibold uppercase tracking-wide text-brand-emerald">
-                    COSTA RICA BREEZE LEISURE RESTAURANT &amp; BAR
+                    {BUSINESS.name}
                   </p>
                   <p className="mt-1 italic">EAT. UNWIND. CELEBRATE.</p>
                 </>

@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
-
-const BASE = "https://costa-rica-breeze.vercel.app";
+import { BUSINESS, getCanonicalUrl } from "@/lib/site-settings";
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const isStaging = siteUrl.includes("netlify.app") || siteUrl.startsWith("http://localhost");
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || BUSINESS.canonicalBaseUrl;
+  const vercelEnvironment = process.env.VERCEL_ENV;
+  const isStaging =
+    siteUrl.includes("netlify.app") ||
+    siteUrl.startsWith("http://localhost") ||
+    (Boolean(vercelEnvironment) && vercelEnvironment !== "production");
   if (isStaging) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
@@ -15,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "CCBot", disallow: "/" },
       { userAgent: "Google-Extended", disallow: "/" },
     ],
-    sitemap: `${BASE}/sitemap.xml`,
-    host: BASE,
+    sitemap: getCanonicalUrl("/sitemap.xml"),
+    host: BUSINESS.canonicalBaseUrl,
   };
 }

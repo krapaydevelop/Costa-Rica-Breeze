@@ -1,3 +1,5 @@
+import { BUSINESS } from "@/lib/site-settings";
+
 export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "x" | "youtube";
 
 export type SocialLinks = {
@@ -10,8 +12,8 @@ export type SocialLinks = {
 
 export const socialLinks: SocialLinks = {
   facebook: null,
-  instagram: "https://www.instagram.com/costaricabreezerestaurant/",
-  tiktok: "https://www.tiktok.com/@costa.rica.breeze",
+  instagram: BUSINESS.social.instagram,
+  tiktok: BUSINESS.social.tiktok,
   x: null,
   youtube: null,
 };

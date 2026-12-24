@@ -3,6 +3,7 @@ import { z } from "zod";
 import { createHash } from "node:crypto";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { BUSINESS } from "@/lib/site-settings";
 
 const schema = z.object({
   customer_name: z.string().trim().min(2).max(100),
@@ -58,7 +59,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Booking system not yet configured. Please call +256 740 517 889.",
+          `Booking system not yet configured. Please call ${BUSINESS.phoneDisplay}.`,
       },
       { status: 503 }
     );
@@ -82,7 +83,7 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     return NextResponse.json(
-      { error: "Unable to save booking. Please call +256 740 517 889." },
+      { error: `Unable to save booking. Please call ${BUSINESS.phoneDisplay}.` },
       { status: 500 }
     );
   }

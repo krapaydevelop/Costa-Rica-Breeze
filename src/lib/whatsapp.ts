@@ -1,6 +1,8 @@
-export const PRIMARY_PHONE = "+256 740 517 889";
-export const WHATSAPP_NUMBER = "256702422156";
-export const TEL_LINK = "tel:+256740517889";
+import { BUSINESS, getCallUri, getWhatsAppUri } from "@/lib/site-settings";
+
+export const PRIMARY_PHONE = BUSINESS.phoneDisplay;
+export const WHATSAPP_NUMBER = BUSINESS.whatsappE164;
+export const TEL_LINK = getCallUri();
 
 export type Department =
   | "Restaurant"
@@ -33,7 +35,7 @@ export function getWhatsAppLink(
 ): string {
   const base = messages[department];
   const text = context ? `${base} ${context}` : base;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  return getWhatsAppUri(text);
 }
 
 export function getTelLink(): string {

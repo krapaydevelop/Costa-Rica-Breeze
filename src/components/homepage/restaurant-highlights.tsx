@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/site-settings";
 import { EmptyState } from "@/components/departments/empty-state";
 import { getMenuItems } from "@/lib/content/menu";
 import { MenuList } from "@/components/menu/menu-list";
@@ -10,7 +11,7 @@ export async function RestaurantHighlights() {
         <h2 className="text-3xl font-semibold tracking-tight">Restaurant Highlights</h2>
         {items.length === 0 ? (
           <EmptyState>
-            Signature dishes will appear here soon. Call +256 740 517 889 to ask about
+            Signature dishes will appear here soon. Call {BUSINESS.phoneDisplay} to ask about
             today&apos;s specials.
           </EmptyState>
         ) : (

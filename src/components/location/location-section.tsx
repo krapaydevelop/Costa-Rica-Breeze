@@ -1,3 +1,5 @@
+import { BUSINESS } from "@/lib/site-settings";
+
 const GOOGLE_MAPS_LISTING = "https://maps.app.goo.gl/FnsnfMLjBdUXVHpg7";
 const GOOGLE_MAPS_EMBED =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63836.14142983001!2d32.52568711426622!3d0.31286044800438767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb4a129be98b%3A0xddf33a0a2aa740e1!2sCosta%20Rica%20Breeze%20Restaurant%20%26%20Bar!5e0!3m2!1sen!2sug!4v1796980451521!5m2!1sen!2sug";
@@ -38,21 +40,13 @@ export function LocationSection() {
         </div>
 
         <div className="mt-6 flex flex-col gap-5 text-sm sm:flex-row sm:items-end sm:justify-between">
-          <address className="not-italic leading-6 text-surface-charcoal/80">
-            Makerere Kavule
-            <br />
-            After Bombo Road Roundabout
-            <br />
-            Next to Tosha Petrol Station
-            <br />
-            Kampala, Uganda
-          </address>
+          <address className="not-italic leading-6 text-surface-charcoal/80">{BUSINESS.addressFull}<br />{BUSINESS.hoursDisplay}</address>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="tel:+256740517889"
+              href={BUSINESS.phoneUri}
               className="font-semibold text-brand-emerald underline underline-offset-4"
             >
-              +256 740 517 889
+              {BUSINESS.phoneDisplay}
             </a>
             <a
               href={GOOGLE_MAPS_LISTING}

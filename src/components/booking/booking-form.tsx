@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { BUSINESS } from "@/lib/site-settings";
 
 type Result =
   | { kind: "idle" }
@@ -48,7 +49,7 @@ export function BookingForm() {
           kind: "error",
           message:
             data.error ??
-            "Booking system not yet configured. Please call +256 740 517 889.",
+            `Booking system not yet configured. Please call ${BUSINESS.phoneDisplay}.`,
         });
       } else {
         setResult({
@@ -60,7 +61,7 @@ export function BookingForm() {
     } catch {
       setResult({
         kind: "error",
-        message: "Network error. Please call +256 740 517 889.",
+        message: `Network error. Please call ${BUSINESS.phoneDisplay}.`,
       });
     } finally {
       setSubmitting(false);

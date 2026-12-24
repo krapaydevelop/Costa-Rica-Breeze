@@ -1,0 +1,42 @@
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/env";
+import { BUSINESS } from "@/lib/site-settings";
+
+export type SiteSettings = {
+  display_name: string;
+  description: string;
+  phone: string;
+  whatsapp: string;
+  address: string;
+  hero_heading: string;
+  hero_description: string;
+};
+
+const FALLBACK: SiteSettings = {
+  display_name: BUSINESS.name,
+  description: "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda. Its services include dining, bar and nightlife, wellness, personal care, car washing, and event enquiries.",
+  phone: BUSINESS.phoneDisplay,
+  whatsapp: BUSINESS.whatsappE164,
+  address: BUSINESS.addressFull,
+  hero_heading: "Hospitality, leisure and entertainment.",
+  hero_description: "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.",
+};
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  if (!isSupabaseConfigured()) return FALLBACK;
+  try {
+    const supabase = createServerSupabaseClient();
+    const { data, error } = await supabase.from("site_settings_public").select("*").eq("id", 1).maybeSingle();
+    if (error || !data) return FALLBACK;
+    // Identity and contact facts remain management-confirmed constants; the CMS
+    // continues to own the editable descriptive copy.
+    return {
+      ...FALLBACK,
+      description: data.description ?? FALLBACK.description,
+      hero_heading: data.hero_heading ?? FALLBACK.hero_heading,
+      hero_description: data.hero_description ?? FALLBACK.hero_description,
+    };
+  } catch {
+    return FALLBACK;
+  }
+}

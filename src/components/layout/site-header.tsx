@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MobileDrawer } from "@/components/layout/mobile-drawer";
 import { tokens } from "@/lib/tokens";
+import { BUSINESS } from "@/lib/site-settings";
 
 const nav = [
   { label: "Home", href: "/" },
@@ -41,7 +42,7 @@ export function SiteHeader() {
           <Link href="/contact" className="rounded px-3 py-2 text-sm text-white" style={{ backgroundColor: tokens.colors.gold }}>
             Book Now
           </Link>
-          <a href="tel:+256740517889" className="hidden rounded px-3 py-2 text-sm text-white sm:inline-flex">
+          <a href={BUSINESS.phoneUri} className="hidden rounded px-3 py-2 text-sm text-white sm:inline-flex">
             Call
           </a>
         </div>

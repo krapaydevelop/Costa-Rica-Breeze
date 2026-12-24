@@ -2,6 +2,7 @@ import Link from "next/link";
 import { NAV_LINKS } from "@/lib/nav-links";
 import { getTelLink, getWhatsAppLink } from "@/lib/whatsapp";
 import { activeSocialLinks } from "@/lib/social";
+import { BUSINESS } from "@/lib/site-settings";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -10,10 +11,10 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-4">
         <div>
           <p className="text-lg font-semibold tracking-tight">
-            Costa Rica Breeze
+            {BUSINESS.name}
           </p>
           <p className="mt-2 text-sm text-surface-ivory/70">
-            Multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.
+            Multi-service hospitality and leisure hub in {BUSINESS.addressLine2}.
           </p>
         </div>
         <div>
@@ -49,10 +50,11 @@ export function SiteFooter() {
             Contact
           </p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li>Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda</li>
+            <li>{BUSINESS.addressFull}</li>
+            <li>{BUSINESS.hoursDisplay}</li>
             <li>
               <a href={getTelLink()} className="hover:text-accent-gold">
-                +256 740 517 889
+                {BUSINESS.phoneDisplay}
               </a>
             </li>
             <li>

@@ -1,49 +1,46 @@
-import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/env";
+/** Public business facts confirmed by management. Keep shared contact values here. */
+export const BUSINESS = {
+  name: "Costa Rica Breeze Leisure Hub",
+  longName: "Costa Rica Breeze Leisure Hub — Restaurant, Bar, Sauna, Salon & Car Wash",
+  addressLine1: "Makerere Kavule, Bombo Road, next to Tosha Petrol Station",
+  addressLine2: "Kampala, Uganda",
+  addressFull: "Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda",
+  addressShort: "Makerere Kavule, Bombo Road, Kampala",
+  phoneDisplay: "+256 740 517889",
+  phoneE164: "+256740517889",
+  phoneUri: "tel:+256740517889",
+  whatsappDisplay: "+256 702 422 156",
+  whatsappE164: "+256702422156",
+  whatsappUri: "https://wa.me/256702422156",
+  hoursDisplay: "Open 24 hours, every day",
+  isOpen24Hours: true,
+  openingHoursSchema: [
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" },
+  ],
+  dpoEmail: "infofizokratel@gmail.com",
+  dpoMailto: "mailto:infofizokratel@gmail.com",
+  social: {
+    instagram: "https://www.instagram.com/costaricabreezerestaurant/",
+    tiktok: "https://www.tiktok.com/@costaricabreezeleisure",
+  },
+  primaryDomain: "https://www.costaricabreeze.club",
+  canonicalBaseUrl: "https://www.costaricabreeze.club",
+} as const;
 
-export type SiteSettings = {
-  display_name: string;
-  description: string;
-  phone: string;
-  whatsapp: string;
-  address: string;
-  hero_heading: string;
-  hero_description: string;
-};
+export function getCanonicalUrl(path = ""): string {
+  return new URL(path.replace(/^\/?/, "/"), `${BUSINESS.canonicalBaseUrl}/`).toString();
+}
 
-const FALLBACK: SiteSettings = {
-  display_name: "Costa Rica Breeze Leisure Hub",
-  description:
-    "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda. Its services include dining, bar and nightlife, wellness, personal care, car washing, and event enquiries.",
-  phone: "+256 740 517 889",
-  whatsapp: "256702422156",
-  address:
-    "Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda",
-  hero_heading: "Hospitality, leisure and entertainment.",
-  hero_description:
-    "Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.",
-};
+export function getWhatsAppUri(message?: string): string {
+  return message
+    ? `${BUSINESS.whatsappUri}?text=${encodeURIComponent(message)}`
+    : BUSINESS.whatsappUri;
+}
 
-export async function getSiteSettings(): Promise<SiteSettings> {
-  if (!isSupabaseConfigured()) return FALLBACK;
-  try {
-    const supabase = createServerSupabaseClient();
-    const { data, error } = await supabase
-      .from("site_settings_public")
-      .select("*")
-      .eq("id", 1)
-      .maybeSingle();
-    if (error || !data) return FALLBACK;
-    return {
-      display_name: data.display_name ?? FALLBACK.display_name,
-      description: data.description ?? FALLBACK.description,
-      phone: data.phone ?? FALLBACK.phone,
-      whatsapp: data.whatsapp ?? FALLBACK.whatsapp,
-      address: data.address ?? FALLBACK.address,
-      hero_heading: data.hero_heading ?? FALLBACK.hero_heading,
-      hero_description: data.hero_description ?? FALLBACK.hero_description,
-    };
-  } catch {
-    return FALLBACK;
-  }
+export function getCallUri(): string {
+  return BUSINESS.phoneUri;
+}
+
+export function getDpoMailto(): string {
+  return BUSINESS.dpoMailto;
 }

@@ -1,6 +1,7 @@
 import { EmptyState } from "@/components/departments/empty-state";
 import { getUpcomingEvents } from "@/lib/content/events";
 import { EventGrid } from "@/components/events/event-grid";
+import { BUSINESS } from "@/lib/site-settings";
 
 export async function UpcomingEvents() {
   const items = (await getUpcomingEvents()).slice(0, 3);
@@ -11,7 +12,7 @@ export async function UpcomingEvents() {
         {items.length === 0 ? (
           <EmptyState>
             <span className="text-surface-ivory/70">
-              No events currently scheduled. Call +256 740 517 889.
+              No events currently scheduled. Call {BUSINESS.phoneDisplay}.
             </span>
           </EmptyState>
         ) : (

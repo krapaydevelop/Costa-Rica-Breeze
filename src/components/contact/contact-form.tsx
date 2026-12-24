@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { BUSINESS } from "@/lib/site-settings";
 
 const DEPARTMENTS = [
   { slug: "restaurant", name: "Restaurant" },
@@ -54,7 +55,7 @@ export function ContactForm() {
           kind: "error",
           message:
             data.error ??
-            "Enquiry system not yet configured. Please call +256 740 517 889.",
+            `Enquiry system not yet configured. Please call ${BUSINESS.phoneDisplay}.`,
         });
       } else {
         setResult({
@@ -65,7 +66,7 @@ export function ContactForm() {
     } catch {
       setResult({
         kind: "error",
-        message: "Network error. Please call +256 740 517 889.",
+        message: `Network error. Please call ${BUSINESS.phoneDisplay}.`,
       });
     } finally {
       setSubmitting(false);

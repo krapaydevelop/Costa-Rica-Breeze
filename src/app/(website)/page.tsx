@@ -4,6 +4,7 @@ import Link from "next/link";
 import { TikTokSection } from "@/components/homepage/tiktok-section";
 import { LocationSection } from "@/components/location/location-section";
 import { getOwnerPhoto, OWNER_PHOTOS } from "@/lib/owner-photos";
+import { BUSINESS } from "@/lib/site-settings";
 
 const homeTitle = "Costa Rica Breeze Leisure Hub | Makerere Kavule, Kampala";
 const homeDescription =
@@ -80,7 +81,7 @@ export default function HomePage() {
                 View services
               </Link>
             </div>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-surface-ivory/60">Contact the venue to confirm today’s hours</p>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-surface-ivory/80">{BUSINESS.hoursDisplay}</p>
           </div>
           <figure className="relative min-h-[340px] sm:min-h-[470px] md:min-h-[540px]">
             <div className="absolute inset-0 translate-x-3 translate-y-3 border border-accent-gold/50 sm:translate-x-5 sm:translate-y-5" />
@@ -98,7 +99,7 @@ export default function HomePage() {
       <section className="border-b border-surface-charcoal/10 bg-surface-ivory">
         <div className="mx-auto grid max-w-7xl gap-5 px-5 py-6 sm:px-8 md:grid-cols-3 md:gap-8">
           <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Location</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Makerere Kavule · Bombo Road</p></div>
-          <div className="md:border-x md:border-surface-charcoal/10 md:px-8"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Hours</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Contact us to confirm today’s schedule</p></div>
+          <div className="md:border-x md:border-surface-charcoal/10 md:px-8"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Hours</p><p className="mt-1 text-sm font-semibold text-brand-emerald">{BUSINESS.hoursDisplay}</p></div>
           <div className="flex items-center justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest/60">Contact</p><p className="mt-1 text-sm font-semibold text-brand-emerald">Reservations and general enquiries</p></div><Link href="/contact" className="text-sm font-bold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Contact details ↗</Link></div>
         </div>
       </section>

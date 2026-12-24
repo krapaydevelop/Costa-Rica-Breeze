@@ -6,6 +6,7 @@ import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
+import { BUSINESS } from "@/lib/site-settings";
 
 const TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTRIBUTION = "&copy; OpenStreetMap contributors";
@@ -34,13 +35,11 @@ export function VenueMap() {
         <TileLayer attribution={TILE_ATTRIBUTION} url={TILE_URL} />
         <Marker position={VENUE_COORDINATES}>
           <Popup>
-            Costa Rica Breeze Leisure Restaurant &amp; Bar
+            {BUSINESS.name}
             <br />
-            Makerere Kavule, After Bombo Road Roundabout,
+            {BUSINESS.addressFull}
             <br />
-            Next to Tosha Petrol Station, Kampala
-            <br />
-            +256 740 517 889
+            {BUSINESS.phoneDisplay}
           </Popup>
         </Marker>
       </MapContainer>
