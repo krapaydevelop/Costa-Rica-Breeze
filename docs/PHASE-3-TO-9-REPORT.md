@@ -1,8 +1,8 @@
-# Phase 3–10 completion report — 24 December 2026
+# Phase 3–9 completion report — 24 December 2026
 
 ## Outcome
 
-The Costa Rica Breeze public website has been updated on the isolated task branch, and its Vercel Web Analytics project setting is enabled. The production deployment and post-deployment verification will be added after the final build is committed and deployed.
+The Costa Rica Breeze public website has been updated on the isolated task branch, Vercel Web Analytics is enabled, and the production deployment is Ready. Deployment ID: `dpl_GHkG24pFQCFga9Zu1519HMmTcCTU`; live domain: `https://www.costaricabreeze.club/`. See `docs/DEPLOYMENT-RECORD-2026-12-24.md` for route-by-route post-deployment evidence.
 
 ## Phase 3 — analytics
 
@@ -28,7 +28,7 @@ The Costa Rica Breeze public website has been updated on the isolated task branc
 
 - Existing gallery keyboard controls, responsive layouts, semantics, contrast and admin/mobile fixes remain. No public image was edited or removed.
 - Build shared first-load JavaScript is about 103 kB; public page first-load sizes are mostly 105–114 kB. The Edge Runtime/static-generation warning remains.
-- `npx playwright test`: 38 passed across mobile and desktop accessibility/responsive checks.
+- `npx playwright test --workers=2 --timeout=60000`: 38 passed across mobile and desktop accessibility/responsive checks. The default worker run had 12 mobile axe scans hit its 30-second test timeout; the lower-load rerun passed all checks.
 
 ## Phase 7 — final QA
 
@@ -52,7 +52,7 @@ The Costa Rica Breeze public website has been updated on the isolated task branc
 
 ## Phase 10 — monitoring and handoff
 
-- Vercel Analytics page views are enabled. After deployment, the site was visited using a JavaScript-enabled browser and the resulting page-view request/dashboard state is recorded only if directly observed in the deployment record.
+- Vercel Analytics is enabled and the generated script loaded with HTTP 200. Headless Chromium is detected by the Vercel script and does not produce an eligible visitor event. The dashboard could not be read through the team-scoped MCP connection (HTTP 403); page-view counts remain unverified.
 - Owner follow-ups: verify Analytics dashboard data; handle the Search Console sitemap correction; review external listings/profiles; confirm privacy retention and legal wording; review older promotional artwork before external reuse.
 
 ## Files and assets

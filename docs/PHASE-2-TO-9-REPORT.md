@@ -1,4 +1,6 @@
-﻿# Phase 2–9 Run Report
+> Historical snapshot; current status is superseded by `docs/DEPLOYMENT-RECORD-2026-12-24.md` and `docs/PHASE-3-TO-9-REPORT.md`.
+
+# Phase 2–9 Run Report
 
 ## Current status
 
@@ -27,7 +29,7 @@
 - `npm run lint`: PASS.
 - `npm test`: BLOCKED by the test environment guard: `Refusing to run tests: set CRB_TEST_ENVIRONMENT=isolated in .env.test after configuring a dedicated Supabase test project or branch.` No production test configuration was used and the guard was not bypassed.
 - Local HTTP checks: `/`, `/about`, `/restaurant`, `/bar-nightclub`, `/sauna-steam`, `/salon-barbershop`, `/car-wash`, `/events`, `/gallery`, `/contact`, `/privacy`, `/terms` all returned 200. Sitemap returned 200 `application/xml`; robots returned 200 `text/plain`.
-- `rg -n '774|313.?967|vercel\.app' src`: no matches.
+- `rg -n '774|313.967|vercel\.app' src`: no matches.
 - Computer-use browser host was unavailable; screenshots were captured via local Playwright CLI for the homepage hero at 1440×900 and 390×844. Mobile screenshot showed no horizontal overflow and both CTAs visible.
 
 ## Phase 4 — SEO and owner runbooks

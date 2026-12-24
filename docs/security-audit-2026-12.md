@@ -1,3 +1,5 @@
+> Historical snapshot; current status is superseded by `docs/DEPLOYMENT-RECORD-2026-12-24.md` and `docs/PHASE-3-TO-9-REPORT.md`.
+
 # Security and asset audit — December 2026
 
 ## Application and source maps

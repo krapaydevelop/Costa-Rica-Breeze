@@ -1,6 +1,6 @@
 # Vercel agent setup — 24 December 2026
 
-The requested [Vercel agent setup playbook](https://vercel.com/get-started.md?team=krapay) was fetched and followed as far as this Codex workspace supports it.
+The requested [Vercel agent setup playbook](https://vercel.com/get-started.mdteam=krapay) was fetched and followed as far as this Codex workspace supports it.
 
 ## Verified setup
 
@@ -17,4 +17,4 @@ The requested [Vercel agent setup playbook](https://vercel.com/get-started.md?te
 
 ## Result
 
-Project setup and production deployment can proceed through the verified local CLI. Shared Vercel MCP and plugin setup are not complete in this workspace; a separate Codex CLI install/login or team-level connector authorization would be needed to complete those agent-wide features.
+The project was set up and deployed to production through the verified local CLI; see `docs/DEPLOYMENT-RECORD-2026-12-24.md`. Shared Vercel MCP and plugin setup remain unavailable in this workspace and are not required for the live site.

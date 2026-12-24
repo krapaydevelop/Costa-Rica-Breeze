@@ -1,3 +1,5 @@
+> Historical snapshot; current status is superseded by `docs/DEPLOYMENT-RECORD-2026-12-24.md` and `docs/PHASE-3-TO-9-REPORT.md`.
+
 # Vercel Environment Variable Checklist — costa-rica-breeze
 
 **Status:** No env vars configured in any Vercel environment (verified 2026-11-29 via `vercel env ls`). Production deploy (Gate A) is blocked until the Owner supplies the vars below. This document lists **names only** — never paste values into tickets, chat, or this file.

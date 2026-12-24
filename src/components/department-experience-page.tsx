@@ -152,6 +152,9 @@ export function DepartmentExperiencePage({
         >
           <p id="owner-pending-heading" className="text-xs font-bold uppercase tracking-[0.16em] text-brand-emerald">Need details?</p>
           <p className="mt-3 text-sm leading-6 text-surface-charcoal/80">Contact the team for current prices, availability and arrangements for {experience.department.toLowerCase()}. The venue is open 24 hours every day.</p>
+          <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded border border-brand-emerald px-4 py-2 text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4 hover:bg-brand-emerald hover:text-white">
+            Contact the team
+          </Link>
         </aside>
       </section>
 

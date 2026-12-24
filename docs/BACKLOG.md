@@ -19,6 +19,7 @@
 ## Engineering
 
 - Confirm Vercel Analytics page-view requests arrive in the dashboard after the production deployment; this run enables basic page views only and adds no custom events.
+- Decide whether custom Vercel Analytics events are needed; the dashboard indicates the Events feature requires a Pro team. No plan change is included in this run.
 - Add durable, distributed rate limiting if the public form volume or abuse profile warrants it; current in-memory limits are per serverless instance.
 - Review `npm audit` results after the Next.js and Sharp security update and plan remaining dependency work.
 - Add an isolated Supabase test environment so the existing Vitest suite can run safely.

@@ -19,4 +19,4 @@ The public privacy notice describes this processing. Vercel's current details ar
 3. Visit the production site and navigate between a few pages. A browser content blocker can prevent collection.
 4. In browser developer tools, verify that the Web Analytics script loads and a page-view request succeeds. Then check the Vercel Analytics dashboard. Do not report data as received until it is visible there.
 
-Custom events require a separate implementation and may depend on the Vercel plan. They are outside the current basic page-view integration.
+The Vercel dashboard for this project indicates that custom Events require a Pro team. No plan change was made and no custom event helper or click/form/gallery/service event instrumentation was deployed. Basic page views are enabled; custom-event tracking is an owner decision after any plan change.

@@ -1,4 +1,6 @@
-﻿# Costa Rica Breeze website audit
+> Historical snapshot; current status is superseded by `docs/DEPLOYMENT-RECORD-2026-12-24.md` and `docs/PHASE-3-TO-9-REPORT.md`.
+
+# Costa Rica Breeze website audit
 
 **Audit date:** 16 December 2026
 **Scope:** Current Next.js source, supplied image archives, local production build, automated checks, and publicly indexed business information.

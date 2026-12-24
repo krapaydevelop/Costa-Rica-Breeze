@@ -15,16 +15,16 @@
 - `npm run lint`: passed; Next reports that `next lint` is deprecated for a future Next major.
 - `npm run typecheck`: passed.
 - `npm audit --omit=dev`: passed, zero production dependency vulnerabilities.
-- `npx playwright test`: passed, 38 tests across mobile and desktop accessibility/responsive cases.
+- `npx playwright test --workers=2 --timeout=60000`: passed, 38 tests across mobile and desktop accessibility/responsive cases. The default worker run had 12 mobile axe scans hit the 30-second test timeout; the lower-load rerun passed all checks.
 - `npm test`: the Vitest global setup stopped before collecting/running tests because `CRB_TEST_ENVIRONMENT=isolated` and a dedicated non-production Supabase project are not configured. The guard was not bypassed and no test was pointed at production.
 - Full dependency audit: 8 development-tool findings (1 low, 3 moderate, 4 critical); no automatic upgrades were applied to the test toolchain.
 
 ## Post-deploy checks
 
-- Check all 12 public routes on the custom domain for HTTP 200.
-- Check `/sitemap.xml` returns valid XML containing the 12 custom-domain public routes, and `/robots.txt` points to it.
-- Check page metadata, JSON-LD, DPO mailbox, 24-hour hours, contact numbers, nine verified massage prices, and absence of the retired phone number.
-- Open the homepage and several public routes in a JavaScript-enabled browser. Check console errors and verify the Vercel Analytics page-view request succeeds; then check the Vercel Analytics dashboard. Analytics has been enabled for this project. A local or curl visit does not prove analytics ingestion.
+- All 12 public routes returned HTTP 200 on the custom domain; Playwright found titles and H1s on each and no page exceptions.
+- `/sitemap.xml` returned valid XML with 12 custom-domain public URLs and no Vercel host. `/robots.txt` returned 200 and referenced the custom-domain sitemap.
+- Live checks passed for the correct site contacts, DPO mailbox, 24-hour opening, nine massage treatments, and absence of the retired number on the homepage/contact page.
+- Vercel's generated Analytics script loaded with HTTP 200. The automated browser was identified as a bot and did not produce an eligible visitor event; dashboard counts were not verified. The dashboard requires valid team access for this owner check.
 - In Search Console, remove the submitted homepage URL as a sitemap and retain `sitemap.xml` only after the live response has been verified.
 
 ## Rollback
