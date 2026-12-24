@@ -15,6 +15,7 @@ export function OwnerGallery() {
   const [selected, setSelected] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const touchX = useRef<number | null>(null);
   const photos = useMemo(() => OWNER_PHOTOS.filter((photo) => photo.group !== "trust"), []);
   const visible = useMemo(() => photos.filter((photo) => {
@@ -32,7 +33,14 @@ export function OwnerGallery() {
       if (event.key === "Escape") setSelected(null);
       if (event.key === "ArrowRight") setSelected((i) => i === null ? null : (i + 1) % visible.length);
       if (event.key === "ArrowLeft") setSelected((i) => i === null ? null : (i - 1 + visible.length) % visible.length);
-      if (event.key === "Tab") { event.preventDefault(); closeRef.current?.focus(); }
+      if (event.key === "Tab") {
+        const controls = dialogRef.current?.querySelectorAll<HTMLElement>("button:not([disabled])");
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -50,7 +58,7 @@ export function OwnerGallery() {
       </button>
     </li>)}</ul> : <p className="mt-8 text-surface-charcoal/70">No photos are currently listed in this category.</p>}
     {selected !== null && visible[selected] && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={() => setSelected(null)}>
-      <div className="flex max-h-full w-full max-w-6xl flex-col items-center" onClick={(event) => event.stopPropagation()}>
+      <div ref={dialogRef} className="flex max-h-full w-full max-w-6xl flex-col items-center" onClick={(event) => event.stopPropagation()}>
         <button ref={closeRef} type="button" onClick={() => setSelected(null)} className="mb-3 min-h-11 self-end rounded bg-white px-4 font-semibold text-black">Close photo</button>
         <Image src={visible[selected].src} alt={visible[selected].alt} width={visible[selected].width} height={visible[selected].height} className="max-h-[75vh] w-auto max-w-full object-contain" onTouchStart={(event) => { touchX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => { const x = event.changedTouches[0]?.clientX; if (x !== undefined && touchX.current !== null && Math.abs(x-touchX.current)>48) setSelected((i) => i === null ? null : (i + (x < touchX.current! ? 1 : visible.length - 1)) % visible.length); touchX.current = null; }} />
         <p className="mt-3 text-center text-white">{visible[selected].alt}</p>
