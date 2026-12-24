@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { BUSINESS } from "@/lib/site-settings";
+import { BUSINESS, getWhatsAppUri } from "@/lib/site-settings";
 
 type Result =
   | { kind: "idle" }
@@ -141,14 +141,17 @@ export function BookingForm() {
             </p>
             <p>
               Your reference is <strong>{result.reference}</strong>. Our team
-              will contact you to confirm.
+              will review your request and contact you. Your booking is not confirmed until the team replies.
             </p>
           </div>
         )}
         {result.kind === "error" && (
-          <p className="text-red-600" role="alert">
-            {result.message}
-          </p>
+          <div><p className="text-red-600" role="alert">{result.message}</p>
+            <div className="mt-2 flex flex-wrap gap-4">
+              <a className="font-semibold text-brand-emerald underline" href={BUSINESS.phoneUri}>Call {BUSINESS.phoneDisplay}</a>
+              <a className="font-semibold text-brand-emerald underline" href={getWhatsAppUri("Hello Costa Rica Breeze, I need help with a booking request.")} target="_blank" rel="noopener noreferrer">WhatsApp the team</a>
+            </div>
+          </div>
         )}
       </div>
     </form>
