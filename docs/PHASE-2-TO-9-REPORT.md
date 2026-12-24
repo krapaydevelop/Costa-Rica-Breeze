@@ -40,3 +40,21 @@
 - Phase 8: deployment checklist and rollback documentation.
 - Phase 9: safe migration snapshot/rollback, deployment credentials/settings confirmation, push/deploy and live verification. No migration or deployment until all safety gates pass.
 - Analytics remains uninstalled due dependency resolution and must be disclosed.
+
+## Phase 4 — SEO and owner runbooks
+
+- Existing metadata, canonical URLs, shared organization/restaurant/site JSON-LD, sitemap and robots implementation were inspected. Local sitemap and robots checks passed. A complete validator/browser inspection of every metadata field remains pending.
+- Added manual owner runbooks for Google Business Profile, Tripadvisor, Instagram/TikTok, and Search Console. No external platform was changed.
+
+## Phase 5 — security review
+
+- `next.config.mjs` has CSP and security headers. No CSP change was made because analytics was not installed and no tested justification for broadening the policy was established.
+- `npm audit --omit=dev` found 3 vulnerabilities (2 high, 1 critical) in production dependency tree. npm recommends breaking upgrades (`next@16.5.3`, `sharp@0.35.6`); no upgrade was applied.
+- Admin/data access remains on existing Supabase session and role code. No schema or auth changes were made.
+- Vercel CLI linked the exact project locally and confirmed production environment variable names. It created a generated local `.env.local`; the file was removed without printing values or committing it. The local `.vercel` project link is ignored by Git.
+
+## Deployment and remote status
+
+- Vercel CLI authenticated as the existing account; `vercel --scope krapay project inspect costa-rica-breeze` confirmed project `prj_aOExCOpj6IRwIVyk8231lQUBVh5u`, repo `krapaydevelop/Costa-Rica-Breeze`, production branch `main`.
+- Task branch push succeeded. Remote ref was verified equal to local SHA `7879eba7feafa631abe8116b44b0f330a2c63973` at that check.
+- No production deployment or database migration was performed. Isolated tests, exact database snapshot/rollback proof, and post-deploy checks remain gates.

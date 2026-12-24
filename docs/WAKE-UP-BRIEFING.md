@@ -22,3 +22,7 @@ This run has not deployed to production. The task branch contains the Phase 2 ga
 ## Rollback
 
 No production deployment or database migration has occurred, so this run has nothing to roll back in production. Local commits are on `phase-2-to-9-complete-site-run`.
+
+## Latest follow-up
+
+The task branch has been pushed and the remote ref was verified at commit `7879eba`. The Vercel CLI confirms the project and Git repository, but the Vercel MCP connector returned a 403 for the `krapay` team scope. No deployment occurred. Project environment variable values were not saved or exposed in Git; the CLI-generated `.env.local` was removed.
