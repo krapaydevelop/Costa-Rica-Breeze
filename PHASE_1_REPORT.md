@@ -25,6 +25,7 @@
 - Local production server: all 12 requested pages returned HTTP 200 (`/`, `/about`, `/restaurant`, `/bar-nightclub`, `/sauna-steam`, `/salon-barbershop`, `/car-wash`, `/events`, `/gallery`, `/contact`, `/privacy`, `/terms`).
 - Local `/sitemap.xml`: HTTP 200, `application/xml`, valid XML with all 12 custom-domain route URLs.
 - Local `/robots.txt`: disallows crawling in the local environment as expected for non-production.
+- Playwright browser check on local `/`, `/contact` and `/restaurant`: all returned HTTP 200 with no console errors or uncaught page errors.
 - `npm test`: blocked by `tests/test-environment-guard.ts`, because `.env.local` points `NEXT_PUBLIC_SUPABASE_URL` at the production Supabase project. No attempt was made to bypass the guard.
 - `git diff --check`: no whitespace errors after final cleanup.
 
@@ -33,7 +34,7 @@
 - `https://www.costaricabreeze.club/`: HTTP 200, HTML, Vercel cache HIT.
 - `https://www.costaricabreeze.club/sitemap.xml` requested with a Googlebot user agent: HTTP 200, `application/xml`, Vercel cache HIT.
 - The live sitemap still contains only nine URLs and points to `https://costa-rica-breeze.vercel.app`; the Phase 1 commit is not reflected in production. No deployment or cache purge was performed.
-- Browser-side client exception was not verified in a real browser during this pass. The live HTML response alone does not establish whether client hydration is healthy.
+- Live browser-side exception was not checked against production in this pass. The local Playwright check did not reproduce it; live HTML alone does not establish whether production hydration is healthy.
 
 ## Sliders and supplied content
 
@@ -45,7 +46,7 @@
 
 - Production deployment is required before the live sitemap can reflect the committed domain and route updates. Deployment remains outside the completed work.
 - Tests need to be run with an isolated non-production Supabase test environment.
-- A real-browser check is still needed to verify the client-side exception status on `/`, `/contact` and `/restaurant`.
+- A real-browser check against production is still needed to verify the client-side exception status on `/`, `/contact` and `/restaurant`.
 - Management must confirm the data retention period before replacing the marked placeholder in the privacy notice.
 - Phase 2 has not started. Its pasted command requests confirmation of migration status, client exception results and whether a verified food menu exists before proceeding.
 
