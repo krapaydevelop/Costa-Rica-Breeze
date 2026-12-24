@@ -9,13 +9,13 @@ export const departmentPages = {
     eyebrow: "Dining / Makerere Kavule",
     title: "Restaurant and dining",
     description:
-      `The restaurant at Costa Rica Breeze Leisure Hub serves Ugandan and Continental cuisine, with indoor and outdoor seating in Makerere Kavule, Kampala. ${BUSINESS.hoursDisplay}.`,
+      `Visit the restaurant at Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala. ${BUSINESS.hoursDisplay}. Contact the team for current menu and price information.`,
     image: getOwnerPhoto("restaurant")?.src,
     imageAlt: getOwnerPhoto("restaurant")?.alt,
     imageLabel: "Restaurant",
     detailHeading: "Hospitality and dining",
     detail:
-      `Dining forms part of the venue's wider hospitality and leisure offering on Bombo Road. ${BUSINESS.hoursDisplay}.`,
+      `The restaurant is part of Costa Rica Breeze Leisure Hub on Bombo Road. Ask the team for today's dishes and current prices. ${BUSINESS.hoursDisplay}.`,
     pendingLabel: "Menu and prices / owner update pending",
     pendingCopy: "Current menu details and prices should be confirmed directly with the venue.",
     related: [
@@ -28,13 +28,13 @@ export const departmentPages = {
     eyebrow: "Bar and nightlife / Makerere Kavule",
     title: "Bar and nightlife",
     description:
-      "The Makerere Kavule venue includes bar and nightlife services, live entertainment and sports screenings. Current schedules and service details should be confirmed directly.",
+      `Costa Rica Breeze Leisure Hub offers bar and nightlife experiences in Makerere Kavule. ${BUSINESS.hoursDisplay}. Contact the team for current service information and schedules.`,
     image: getOwnerPhoto("bar")?.src,
     imageAlt: getOwnerPhoto("bar")?.alt,
     imageLabel: "Warmly lit bar counter",
     detailHeading: "Drinks, entertainment and sports",
     detail:
-      "Bar services form part of Costa Rica Breeze Leisure Hub's hospitality offering. Live entertainment and sports screenings are also listed among the venue's activities.",
+      "Contact the team directly for current bar service details, entertainment information and schedules.",
     pendingLabel: "Drinks and event details / owner update pending",
     pendingCopy:
       "Current drinks information, event schedules and availability should be confirmed directly with the venue.",

@@ -1,6 +1,4 @@
-﻿import { getGalleryImages } from "@/lib/content/gallery";
-import { GalleryGrid } from "@/components/gallery/gallery-grid";
-import { OwnerGallery } from "@/components/gallery/owner-gallery";
+﻿import { OwnerGallery } from "@/components/gallery/owner-gallery";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -11,19 +9,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gallery" },
 };
 
-export default async function GalleryPage() {
-  const images = await getGalleryImages();
+export default function GalleryPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="text-4xl font-bold tracking-tight">Gallery</h1>
-      {images.length === 0 ? (
-        <>
-          <h2 className="mt-8 text-2xl font-semibold tracking-tight">Photos by experience</h2>
-          <OwnerGallery />
-        </>
-      ) : (
-        <GalleryGrid items={images} />
-      )}
+      <OwnerGallery />
     </main>
   );
 }

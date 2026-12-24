@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getTelLink, getWhatsAppLink, type Department } from "@/lib/whatsapp";
 import { tokens } from "@/lib/tokens";
 import { OwnerPhotoGallery } from "@/components/owner-photo-gallery";
-import { BUSINESS } from "@/lib/site-settings";
+import { BUSINESS, getWhatsAppUri } from "@/lib/site-settings";
 
 export type DepartmentExperienceConfig = {
   department: Department;
@@ -127,6 +127,7 @@ export function DepartmentExperiencePage({
               <p className="mt-2 text-sm leading-6 text-surface-ivory/75">{description}</p>
             </div>)}
           </dl>
+          <a href={getWhatsAppUri("Hello Costa Rica Breeze, I would like to enquire about booking a massage. Please share current availability.")} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center justify-center bg-accent-gold px-5 py-3 text-sm font-bold text-brand-emerald hover:bg-accent-amber">Ask about massage on WhatsApp</a>
         </div>
       </section>}
 
@@ -147,15 +148,8 @@ export function DepartmentExperiencePage({
           style={{ borderColor: colors.gold }}
           aria-labelledby="owner-pending-heading"
         >
-          <p
-            id="owner-pending-heading"
-            className="text-xs font-bold uppercase tracking-[0.16em] text-brand-emerald"
-          >
-            {experience.pendingLabel}
-          </p>
-          <p className="mt-3 text-sm leading-6 text-surface-charcoal/80" data-owner-pending="true">
-            <strong>Owner update pending:</strong> {experience.pendingCopy}
-          </p>
+          <p id="owner-pending-heading" className="text-xs font-bold uppercase tracking-[0.16em] text-brand-emerald">Need details?</p>
+          <p className="mt-3 text-sm leading-6 text-surface-charcoal/80">Contact the team for current prices, availability and arrangements for {experience.department.toLowerCase()}. The venue is open 24 hours every day.</p>
         </aside>
       </section>
 

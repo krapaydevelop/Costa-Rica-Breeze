@@ -60,39 +60,48 @@ const reviewPhoto = OWNER_PHOTOS.find((photo) => photo.group === "trust");
 export default function HomePage() {
   return (
     <main className="overflow-hidden">
-      <section className="relative isolate bg-brand-forest text-surface-ivory">
-        <div className="pointer-events-none absolute -right-32 -top-40 h-[34rem] w-[34rem] rounded-full border border-accent-gold/20" />
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14 md:grid-cols-[0.88fr_1.12fr] md:items-center md:gap-12 md:py-20">
-          <div className="relative z-10">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold">
-              <span className="h-px w-8 bg-accent-gold" /> Makerere Kavule · Bombo Road · Kampala
-            </p>
-            <h1 className="mt-7 max-w-2xl text-5xl font-semibold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
-              A multi-service<br /><span className="font-normal italic text-accent-gold">leisure</span><br />destination.
-            </h1>
-            <p className="mt-6 max-w-lg text-base leading-7 text-surface-ivory/80 sm:text-lg">
-              Costa Rica Breeze Leisure Hub is a multi-service hospitality and leisure destination in Makerere Kavule, Kampala. It brings together dining, bar services, wellness, personal care, vehicle care and entertainment in one location.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="inline-flex min-h-12 items-center justify-center bg-accent-gold px-6 py-3 text-sm font-bold text-brand-emerald transition-colors hover:bg-accent-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-forest">
-                Reservations and enquiries <span aria-hidden="true" className="ml-3">↗</span>
-              </Link>
-              <Link href="#experiences" className="inline-flex min-h-12 items-center justify-center border border-white/35 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold">
-                View services
-              </Link>
-            </div>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-surface-ivory/80">{BUSINESS.hoursDisplay}</p>
+      <section className="relative isolate flex min-h-[calc(100svh-64px)] items-end overflow-hidden bg-brand-forest text-surface-ivory sm:min-h-[calc(100svh-72px)]">
+        <Image
+          src={heroPhoto.src}
+          alt={heroPhoto.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[62%_54%] sm:object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(90deg, rgba(3, 34, 27, .92) 0%, rgba(3, 34, 27, .78) 36%, rgba(3, 34, 27, .30) 72%, rgba(3, 34, 27, .18) 100%)" }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(0deg, rgba(3, 34, 27, .76) 0%, rgba(3, 34, 27, .08) 42%, rgba(3, 34, 27, .15) 100%)" }}
+        />
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-20 sm:px-8 sm:pb-20 md:pb-24">
+          <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-gold sm:text-xs">
+            <span aria-hidden="true" className="h-px w-8 bg-accent-gold" /> Makerere Kavule · Bombo Road · Kampala
+          </p>
+          <h1 className="mt-6 max-w-5xl text-[clamp(2.7rem,8vw,7.5rem)] font-semibold uppercase leading-[.88] tracking-[-0.055em] text-white">
+            Costa Rica Breeze
+            <span className="mt-3 block font-serif text-[clamp(1.7rem,4vw,3.25rem)] font-normal italic uppercase leading-none tracking-[0.08em] text-accent-gold">Leisure Hub</span>
+          </h1>
+          <p className="mt-7 max-w-2xl font-serif text-2xl italic leading-tight text-surface-ivory sm:text-3xl md:text-4xl">
+            Where Leisure Meets Experience.
+          </p>
+          <p className="mt-4 max-w-2xl text-xs font-semibold uppercase leading-6 tracking-[0.15em] text-white/85 sm:text-sm sm:tracking-[0.19em]">
+            Restaurant <span className="px-1.5 text-accent-gold" aria-hidden="true">•</span> Bar <span className="px-1.5 text-accent-gold" aria-hidden="true">•</span> Wellness <span className="px-1.5 text-accent-gold" aria-hidden="true">•</span> Personal Care <span className="px-1.5 text-accent-gold" aria-hidden="true">•</span> Entertainment
+          </p>
+          <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
+            <Link href="#experiences" className="inline-flex min-h-12 items-center justify-center border border-accent-gold bg-accent-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-brand-emerald transition-colors hover:bg-accent-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-forest">
+              Explore Our Services <span aria-hidden="true" className="ml-4">↗</span>
+            </Link>
+            <Link href="/contact" className="inline-flex min-h-12 items-center justify-center border border-white/70 bg-brand-forest/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold">
+              Make a Reservation
+            </Link>
           </div>
-          <figure className="relative min-h-[340px] sm:min-h-[470px] md:min-h-[540px]">
-            <div className="absolute inset-0 translate-x-3 translate-y-3 border border-accent-gold/50 sm:translate-x-5 sm:translate-y-5" />
-            <Image src={heroPhoto.src} alt={heroPhoto.alt} fill priority sizes="(max-width: 768px) 100vw, 56vw" className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-forest/60 via-transparent to-black/10" />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 pr-20 sm:p-7">
-              <span className="max-w-xs text-xs font-semibold uppercase leading-5 tracking-[0.15em] text-white sm:text-sm">Bar interior at Costa Rica Breeze Leisure Hub</span>
-              <span className="hidden shrink-0 text-xs text-white/75 sm:inline">Makerere Kavule, Kampala</span>
-            </figcaption>
-            <span className="absolute -left-3 top-8 hidden -rotate-90 text-[10px] font-semibold uppercase tracking-[0.25em] text-accent-gold md:block">Costa Rica Breeze · Kampala</span>
-          </figure>
+          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.17em] text-white/80">{BUSINESS.hoursDisplay}</p>
         </div>
       </section>
 
