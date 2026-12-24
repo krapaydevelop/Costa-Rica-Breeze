@@ -32,7 +32,7 @@
 
 ## Phase 4 — SEO and owner runbooks
 
-- Existing metadata, canonical URLs, shared organization/restaurant/site JSON-LD, sitemap and robots implementation were inspected. Local sitemap and robots checks passed. A complete validator/browser inspection of every metadata field remains pending.
+- Added route-specific canonical, OpenGraph and Twitter metadata across the public routes. Added LocalBusiness/Organization/WebSite home graph, service-specific schema for all six departments, and WebPage/BreadcrumbList data for About, Gallery, Contact, Privacy and Terms. Browser verification found the expected titles, descriptions, canonical URLs, social titles and valid JSON-LD on all 12 public routes. Sitemap and robots checks passed. External rich-results validation was not performed.
 - Added manual owner runbooks for Google Business Profile, Tripadvisor, Instagram/TikTok, and Search Console. No external platform was changed.
 
 ## Phase 5 — security review
@@ -51,7 +51,7 @@
 ## Remaining work and gates
 
 - Analytics (Phase 3) remains uninstalled: npm returned `ERESOLVE` on the compatible dependency tree. No force install, analytics code, or telemetry claim was made.
-- SEO (Phase 4): unique page titles/descriptions, canonical URLs, inherited OpenGraph/Twitter metadata, sitemap and robots exist. A full rich-result validator pass was not completed, and the per-department specific schema variants from the master command were not added. The existing shared Restaurant/Organization/WebSite JSON-LD is intact.
+- SEO (Phase 4): route-specific titles/descriptions, canonicals, OpenGraph/Twitter metadata, shared home graph, per-department business schemas, and page/breadcrumb schemas are present and browser-verified. No external rich-results tool was used.
 - Security (Phase 5): production dependency audit has 3 findings (2 high, 1 critical); npm's suggested automatic fix crosses to breaking Next/sharp versions and was not applied. No auth or database schema change was made.
 - Accessibility (Phase 6): shared booking/WhatsApp contrast, DPO link naming, massage-list semantics, hidden honeypot fields, homepage text contrast and closed mobile drawer focusability were corrected. Final Playwright/axe pass after the latest hidden-drawer change is pending.
 - QA (Phase 7): twelve public routes plus sitemap and robots returned 200 locally before the last small accessibility markup change. `npm test` is blocked by the safe Supabase isolation guard. Do not set the flag or point tests at production; configure a dedicated Supabase test project first.
@@ -66,4 +66,5 @@ The user's authorization to commit, push and deploy was recorded. This does not 
 - All 12 public routes returned HTTP 200 locally; `/sitemap.xml` returned `application/xml` and `/robots.txt` returned `text/plain`.
 - Playwright + axe at mobile 390×844 reported zero WCAG 2.1 A/AA findings and no horizontal overflow on `/`, `/gallery`, `/contact`, `/restaurant`, and `/sauna-steam`. There were no client page exceptions on those routes. Gallery open/Escape-close and mobile drawer open/hide were verified.
 - Read-only live-site check returned 200 for `/`, `/sitemap.xml`, and `/robots.txt`. The deployed homepage loaded without a browser page exception. These are checks of the current production deployment; this task branch has not been deployed.
+- All 12 public routes were checked in Playwright for page status, unique metadata values, canonical/OG URLs, Twitter title and parseable structured data; all returned 200 without page exceptions.
 - `git diff 77adc5a8f84f07853ca1f5bd4ae51a54fabc80cc -- public` contained no changed public assets.

@@ -25,6 +25,12 @@ export const metadata: Metadata = {
       alt: "Bar counter and guest seating at Costa Rica Breeze in Makerere Kavule, Kampala",
     }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeDescription,
+    images: ["/images/venue/costa-rica-breeze-bar-counter-welcome-makerere-kampala.jpg"],
+  },
 };
 
 type Experience = {

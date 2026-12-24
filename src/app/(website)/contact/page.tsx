@@ -6,18 +6,21 @@ import { DpoLink } from "@/components/dpo-link";
 import type { Metadata } from "next";
 import { BUSINESS } from "@/lib/site-settings";
 import { getTelLink, getWhatsAppLink } from "@/lib/whatsapp";
+import { getPublicPageMetadata } from "@/lib/seo/metadata";
+import { PageJsonLd } from "@/components/page-json-ld";
 
-export const metadata: Metadata = {
-  title: "Contact Costa Rica Breeze Leisure Hub | Kampala",
-  description:
-    "Telephone, WhatsApp, reservation and general enquiry details for Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala.",
-  alternates: { canonical: "/contact" },
-};
+const contactTitle = "Contact Costa Rica Breeze Leisure Hub | Kampala";
+export const metadata: Metadata = getPublicPageMetadata({
+  title: contactTitle,
+  description: "Telephone, WhatsApp, reservation and general enquiry details for Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala.",
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const faqs = await getFaqs();
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
+      <PageJsonLd title={contactTitle} path="/contact" />
       <h1 className="text-4xl font-bold tracking-tight">Contact</h1>
       <p className="mt-4 text-lg text-surface-charcoal/80">
         General enquiries and reservation requests may be sent using the form. Telephone contact is available at {BUSINESS.phoneDisplay}; WhatsApp enquiries can be sent directly to Costa Rica Breeze Leisure Hub. {BUSINESS.hoursDisplay}.

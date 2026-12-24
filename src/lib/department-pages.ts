@@ -169,5 +169,11 @@ export function getDepartmentMetadata(
           }
         : {}),
     },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: experience.description,
+      images: [experience.image ?? "/images/brand/costa-rica-breeze-logo.jpg"],
+    },
   };
 }

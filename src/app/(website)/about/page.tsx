@@ -5,13 +5,17 @@ import { DpoLink } from "@/components/dpo-link";
 import { getOwnerPhoto } from "@/lib/owner-photos";
 import { getSiteSettings } from "@/lib/site-content";
 import { BUSINESS } from "@/lib/site-settings";
+import { getPublicPageMetadata } from "@/lib/seo/metadata";
+import { PageJsonLd } from "@/components/page-json-ld";
 
-export const metadata: Metadata = {
-  title: "About Costa Rica Breeze Leisure Hub | Makerere, Kampala",
-  description:
-    "Get to know Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala: dining, nightlife, wellness, personal care, vehicle care and event enquiries.",
-  alternates: { canonical: "/about" },
-};
+const aboutTitle = "About Costa Rica Breeze Leisure Hub | Makerere, Kampala";
+export const metadata: Metadata = getPublicPageMetadata({
+  title: aboutTitle,
+  description: "Get to know Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala: dining, nightlife, wellness, personal care, vehicle care and event enquiries.",
+  path: "/about",
+  image: getOwnerPhoto("bar")?.src,
+  imageAlt: getOwnerPhoto("bar")?.alt,
+});
 
 const experiences = [
   { name: "Restaurant & dining", href: "/restaurant", group: "restaurant" as const, note: "Ugandan and Continental dining" },
@@ -28,6 +32,7 @@ export default async function AboutPage() {
 
   return (
     <main className="overflow-hidden bg-surface-ivory">
+      <PageJsonLd title={aboutTitle} path="/about" />
       <section className="bg-brand-forest text-surface-ivory">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_0.92fr] md:items-center md:gap-14 md:py-20">
           <div className="max-w-2xl">

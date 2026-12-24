@@ -2,16 +2,20 @@
 import { DpoLink } from "@/components/dpo-link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BUSINESS } from "@/lib/site-settings";
+import { getPublicPageMetadata } from "@/lib/seo/metadata";
+import { PageJsonLd } from "@/components/page-json-ld";
 
-export const metadata = {
-  title: "Privacy Notice | Costa Rica Breeze Leisure Hub",
-  description: "How Costa Rica Breeze Leisure Hub handles information submitted through its website.",
-  alternates: { canonical: "/privacy" },
-};
+const privacyTitle = "Privacy Notice | Costa Rica Breeze, Kampala, Uganda";
+export const metadata = getPublicPageMetadata({
+  title: privacyTitle,
+  description: "How Costa Rica Breeze Leisure Hub handles personal information submitted through its website and enquiry or booking forms.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <>
+      <PageJsonLd title={privacyTitle} path="/privacy" />
       <main className="mx-auto max-w-3xl px-6 py-16 leading-7">
         <h1 className="text-3xl font-semibold tracking-tight">Privacy Notice</h1>
         <p className="mt-3 text-sm text-surface-charcoal/70">Costa Rica Breeze Leisure Hub · Last updated: 24 December 2026</p>

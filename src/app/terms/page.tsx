@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BUSINESS } from "@/lib/site-settings";
+import { getPublicPageMetadata } from "@/lib/seo/metadata";
+import { PageJsonLd } from "@/components/page-json-ld";
 
-export const metadata: Metadata = {
-  title: "Terms of Use — Costa Rica Breeze",
-  description:
-    "Website Use Policy and Acceptable Use Policy for the Costa Rica Breeze Leisure Restaurant & Bar official website.",
-};
+const termsTitle = "Website Terms | Costa Rica Breeze Leisure Hub, Kampala";
+export const metadata: Metadata = getPublicPageMetadata({
+  title: termsTitle,
+  description: "Terms for using the official Costa Rica Breeze Leisure Hub website, requesting reservations and enquiries, and accessing linked third-party services.",
+  path: "/terms",
+});
 
 const sections = [
   {
@@ -155,6 +158,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
+      <PageJsonLd title={termsTitle} path="/terms" />
       <main className="mx-auto max-w-3xl px-6 py-16">
         <header className="border-b border-surface-charcoal/10 pb-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-forest">

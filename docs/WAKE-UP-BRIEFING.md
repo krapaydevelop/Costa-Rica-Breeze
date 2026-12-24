@@ -17,7 +17,7 @@ This run has not deployed to production. The task branch contains the Phase 2 ga
 1. Provide/configure isolated Supabase test credentials without sharing secrets in source or chat.
 2. Review older artwork for outdated phone labels or unverified event dates before it is published.
 3. Use `docs/GOOGLE-BUSINESS-PROFILE.md`, `docs/TRIPADVISOR.md`, `docs/SOCIAL-MEDIA.md`, and `docs/SEARCH-CONSOLE.md` for manual platform checks. No external profile was changed by this run.
-4. Verify the live sitemap from the custom domain and remove the homepage root from Search Console's sitemap submissions.
+4. The live sitemap currently returns 200 XML. In Search Console, remove the homepage root from sitemap submissions and keep `sitemap.xml` only.
 
 ## Rollback
 
@@ -29,8 +29,9 @@ The task branch is pushed and verified at `ed0b8886c30a017f68b02a49372eb1053cea1
 
 ## Latest QA follow-up
 
-- Production build, lint and typecheck passed after the accessibility fixes. Build retains the known Edge Runtime static-generation warning.
+- Production build, lint and typecheck passed after the SEO and accessibility updates. Build retains the known Edge Runtime static-generation warning.
 - Playwright + axe mobile checks at 390×844 passed with zero violations and no horizontal overflow on `/`, `/gallery`, `/contact`, `/restaurant`, and `/sauna-steam`; no client page exceptions were recorded.
 - Gallery lightbox opened and Escape closed it. Mobile navigation opened and was removed from view after close.
 - `npm test` remains blocked by the isolated Supabase guard; no test database credentials or safety bypass were used.
 - Read-only check of the current live site returned 200 for `/`, `/sitemap.xml`, and `/robots.txt`; the homepage loaded without a browser page exception. This reflects the currently deployed site, not these branch changes.
+- All 12 public routes were browser-checked for metadata and parseable structured data. The service routes return their department schema; the homepage emits LocalBusiness, Organization and WebSite schemas.

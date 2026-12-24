@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTelLink, getWhatsAppLink, type Department } from "@/lib/whatsapp";
 import { tokens } from "@/lib/tokens";
 import { OwnerPhotoGallery } from "@/components/owner-photo-gallery";
+import { DepartmentJsonLd } from "@/components/department-json-ld";
 import { BUSINESS, getWhatsAppUri } from "@/lib/site-settings";
 
 export type DepartmentExperienceConfig = {
@@ -30,6 +31,7 @@ export function DepartmentExperiencePage({
 }) {
   return (
     <main className="overflow-hidden">
+      <DepartmentJsonLd experience={experience} />
       <section
         className="text-surface-ivory"
         style={{ backgroundColor: colors.forest, color: colors.ivory }}
