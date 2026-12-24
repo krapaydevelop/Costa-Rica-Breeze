@@ -54,7 +54,7 @@
 ## Phase 8–9 — deployment and data gate
 
 - The production identity migration has not been applied. No secure pre-migration snapshot of `site_settings_public` and no exact-row rollback proof are available.
-- Production deployment has not been run. The new implementation has not yet been committed or pushed.
+- Implementation commit `6ff2992` was pushed to `full-run-phases-3-to-10`; `main` was not changed. Production deployment has not been run.
 - The live production deployment therefore still serves the previous code. Its current route/contact state must be checked again after the release gate is cleared.
 - No production deployment is authorized by this report while the isolated test suite and migration snapshot conditions remain unmet, even though deployment was requested. This follows the project command's explicit stop conditions.
 

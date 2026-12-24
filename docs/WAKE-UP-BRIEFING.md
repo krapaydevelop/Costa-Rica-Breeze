@@ -8,7 +8,7 @@ The supplied nightlife and wellness images are optimized for site use. The Bizzy
 
 ## Release status
 
-The implementation has not been committed, pushed or deployed yet. The live site remains on the prior production deployment recorded in `docs/DEPLOYMENT-RECORD-2026-12-24.md`; a fresh read-only check confirms the old mailbox and Bizzy poster are still live there.
+Implementation commit `6ff2992` is pushed to `full-run-phases-3-to-10`; `main` was untouched. No new production deployment has been run. The live site remains on the prior deployment recorded in `docs/DEPLOYMENT-RECORD-2026-12-24.md`; a fresh read-only check confirms the old mailbox and Bizzy poster are still live there.
 
 The deployment gate is blocked by the missing dedicated non-production Supabase project/branch required by `npm test`. The suite stopped at its configured safety guard. Production credentials were not used for unit tests and the guard was not bypassed. The identity migration also remains unapplied because a secure snapshot of the current production row and a proven exact rollback are not available.
 
