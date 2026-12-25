@@ -14,6 +14,6 @@ describe("seo metadata", () => {
   });
   it("emits no OG images when no image", () => {
     const m = buildMetadata({ title: "T", description: "D", canonical: "https://example.com/x" });
-    expect(m.openGraph).toBeUndefined();
+    expect(m.openGraph?.images).toEqual([]);
   });
 });

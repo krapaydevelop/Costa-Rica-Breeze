@@ -23,4 +23,3 @@ begin
       );
   end if;
 end $$;
-EOF

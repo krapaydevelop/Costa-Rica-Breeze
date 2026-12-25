@@ -7,8 +7,9 @@ describe("seo sitemap", () => {
     const sm = sitemap();
     const urls = sm.map((s: any) => s.url);
     expect(urls.some((u) => u.includes("/admin"))).toBe(false);
-    expect(urls).toContain("https://costa-rica-breeze.vercel.app");
-    expect(urls).toHaveLength(9);
+    expect(urls).toContain("https://www.costaricabreeze.club/");
+    expect(urls).toHaveLength(12);
+    expect(urls.every((url: string) => url.startsWith("https://www.costaricabreeze.club/"))).toBe(true);
   });
   it("robots disallows admin and api", () => {
     const orig = process.env.NEXT_PUBLIC_SITE_URL;

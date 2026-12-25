@@ -46,5 +46,3 @@ do $$ begin
   alter table public.faqs add column if not exists noindex boolean not null default false;
 exception when others then null;
 end $$;
-EOF
-echo "done"

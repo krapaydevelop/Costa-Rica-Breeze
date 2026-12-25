@@ -56,4 +56,3 @@ alter table public.enquiries alter column internal_notes set not null;
 alter table public.profiles
   add column if not exists last_seen_bookings_at timestamptz,
   add column if not exists last_seen_enquiries_at timestamptz;
-EOF
