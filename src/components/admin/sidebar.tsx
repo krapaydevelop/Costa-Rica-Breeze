@@ -12,6 +12,7 @@ const allLinks = [
   { href: "/admin/faqs", label: "FAQs" },
   { href: "/admin/gallery", label: "Gallery" },
   { href: "/admin/promotions", label: "Promotions" },
+  { href: "/admin/updates", label: "Updates" },
   { href: "/admin/settings", label: "Site settings" },
   { href: "/admin/users", label: "Users" },
   { href: "/admin/reports", label: "Reports" },
@@ -29,6 +30,7 @@ const deptStaffLinks = new Set([
   "/admin/faqs",
   "/admin/gallery",
   "/admin/promotions",
+  "/admin/updates",
 ]);
 
 export async function Sidebar() {

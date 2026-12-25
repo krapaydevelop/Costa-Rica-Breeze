@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/sauna-steam", changeFrequency: "monthly", priority: 0.7 },
     { path: "/gallery", changeFrequency: "monthly", priority: 0.6 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
+    { path: "/updates", changeFrequency: "weekly", priority: 0.7 },
   ];
   const now = new Date();
   return staticRoutes.map(({ path, changeFrequency, priority }) => ({

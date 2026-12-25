@@ -51,10 +51,10 @@ export function ContactForm() {
       const data = await res.json().catch(() => ({}));
       if (res.status === 201 && data.reference) {
         trackEvent("form_submit_success", { form: "contact" });
-        setResult({ kind: "success", reference: data.reference, followUp });
+        setResult({ kind: "success", reference: data.reference, followUp: data.whatsappFallbackUrl ?? followUp });
       } else if (res.status === 409 && data.reference) {
         trackEvent("form_submit_success", { form: "contact" });
-        setResult({ kind: "success", reference: data.reference, followUp });
+        setResult({ kind: "success", reference: data.reference, followUp: data.whatsappFallbackUrl ?? followUp });
       } else if (res.status === 503) {
         trackEvent("form_submit_error", { form: "contact", reason: "unavailable" });
         setResult({

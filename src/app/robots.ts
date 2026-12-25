@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "CCBot", disallow: "/" },
       { userAgent: "Google-Extended", disallow: "/" },
     ],
-    sitemap: getCanonicalUrl("/sitemap.xml"),
+    sitemap: [getCanonicalUrl("/sitemap.xml"), getCanonicalUrl("/updates/sitemap.xml")],
     host: BUSINESS.canonicalBaseUrl,
   };
 }

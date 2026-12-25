@@ -2,17 +2,17 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { signInAs, createAdminClient, getDepartmentId } from "./helpers";
 
 describe("enquiries RLS", () => {
-  let staffClient: ReturnType<typeof signInAs>;
-  let barClient: ReturnType<typeof signInAs>;
-  let superClient: ReturnType<typeof signInAs>;
+  let staffClient: Awaited<ReturnType<typeof signInAs>>;
+  let barClient: Awaited<ReturnType<typeof signInAs>>;
+  let superClient: Awaited<ReturnType<typeof signInAs>>;
   let restaurantDeptId: string;
   let barDeptId: string;
 
   beforeAll(async () => {
-    staffClient = signInAs("test-staff-restaurant@costa-rica-breeze.test");
-    barClient = signInAs("test-staff-bar@costa-rica-breeze.test");
-    superClient = signInAs("test-super@costa-rica-breeze.test");
-    [restaurantDeptId, barDeptId] = await Promise.all([
+    [staffClient, barClient, superClient, restaurantDeptId, barDeptId] = await Promise.all([
+      signInAs("test-staff-restaurant@costa-rica-breeze.test"),
+      signInAs("test-staff-bar@costa-rica-breeze.test"),
+      signInAs("test-super@costa-rica-breeze.test"),
       getDepartmentId("restaurant"),
       getDepartmentId("bar-nightclub"),
     ]);

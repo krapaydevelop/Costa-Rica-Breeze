@@ -10,7 +10,7 @@ import { trackEvent } from "@/lib/analytics/events";
 
 type Result =
   | { kind: "idle" }
-  | { kind: "success"; reference: string; duplicate: boolean }
+  | { kind: "success"; reference: string; duplicate: boolean; followUp?: string }
   | { kind: "error"; message: string };
 
 export function BookingForm() {
@@ -46,6 +46,7 @@ export function BookingForm() {
           kind: "success",
           reference: data.reference ?? "—",
           duplicate: res.status === 409,
+          followUp: data.whatsappFallbackUrl,
         });
       } else if (res.status === 503) {
         trackEvent("form_submit_error", { form: "booking", reason: "unavailable" });
@@ -146,6 +147,7 @@ export function BookingForm() {
               Your reference is <strong>{result.reference}</strong>. Our team
               will review your request and contact you. Your booking is not confirmed until the team replies.
             </p>
+            {result.followUp && <WhatsAppLink location="form_fallback" href={result.followUp} className="mt-3 inline-flex min-h-11 items-center border border-brand-emerald px-4 py-2 font-semibold text-brand-emerald">Follow up on WhatsApp</WhatsAppLink>}
           </div>
         )}
         {result.kind === "error" && (

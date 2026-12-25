@@ -67,11 +67,6 @@ export function SiteFooter() {
                 WhatsApp us
               </WhatsAppLink>
             </li>
-            <li>
-              <a href={BUSINESS.emailMailto} className="break-all hover:text-accent-gold">
-                {BUSINESS.email}
-              </a>
-            </li>
             {activeSocialLinks().map((s) => (
               <li key={s.platform}>
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-accent-gold">

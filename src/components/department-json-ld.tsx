@@ -29,7 +29,6 @@ export function DepartmentJsonLd({ experience }: { experience: DepartmentExperie
     url: getCanonicalUrl(paths[experience.department]),
     ...(experience.image ? { image: getCanonicalUrl(experience.image) } : {}),
     telephone: BUSINESS.phoneE164,
-    email: BUSINESS.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS.addressLine1,

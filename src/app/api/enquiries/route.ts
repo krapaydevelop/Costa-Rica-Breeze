@@ -6,6 +6,8 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { applyDepartmentPrefix } from "@/lib/enquiry-utils";
 import { BUSINESS } from "@/lib/site-settings";
 import { isRateLimited, rateLimitResponse } from "@/lib/rate-limit";
+import { notifyLead } from "@/lib/whatsapp/lead-notifications";
+import { buildWaMeLink } from "@/lib/whatsapp/client";
 
 const schema = z.object({
   customer_name: z.string().trim().min(2).max(100),
@@ -79,7 +81,19 @@ export async function POST(req: NextRequest) {
   }
 
   const result = data as { reference: string; duplicate: boolean };
-  return NextResponse.json(result, {
+  let whatsappDelivered = false;
+  let whatsappFallbackUrl: string | undefined = buildWaMeLink(BUSINESS.whatsappE164, `Hello Costa Rica Breeze, I submitted an enquiry. Reference: ${result.reference}.`);
+  if (!result.duplicate) {
+    try {
+      const notification = await notifyLead("enquiry", result.reference);
+      whatsappDelivered = notification.delivered;
+      whatsappFallbackUrl = notification.fallbackUrl;
+    } catch {
+      // Enquiry receipt remains successful even when notification configuration is unavailable.
+    }
+  }
+  return NextResponse.json({ ...result, whatsappDelivered, whatsappFallbackUrl }, {
     status: result.duplicate ? 409 : 201,
+    headers: { "Cache-Control": "no-store, private" },
   });
 }

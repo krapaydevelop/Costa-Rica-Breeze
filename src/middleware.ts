@@ -23,10 +23,10 @@ export async function middleware(request: NextRequest) {
   if (retiredPromoArtwork.has(pathname)) {
     return new NextResponse(null, { status: 410 });
   }
-  if (pathname === "/admin/login") {
-    return NextResponse.next();
-  }
-  if (!pathname.startsWith("/admin")) return NextResponse.next();
+  const isAdminPage = pathname.startsWith("/admin");
+  const isAdminApi = pathname.startsWith("/api/admin");
+  if (!isAdminPage && !isAdminApi) return NextResponse.next();
+  if (pathname === "/admin/login" || isAdminApi) return addAdminHeaders(NextResponse.next());
 
   // Session refresh needs a Supabase client; guard first so a missing env
   // throws the named error before any client is built.
@@ -52,14 +52,22 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/admin/login";
     url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
+    return addAdminHeaders(NextResponse.redirect(url));
   }
+  return addAdminHeaders(response);
+}
+
+function addAdminHeaders(response: NextResponse) {
+  response.headers.set("Cache-Control", "no-store, private");
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  response.headers.set("X-Frame-Options", "DENY");
   return response;
 }
 
 export const config = {
   matcher: [
     "/admin/:path*",
+    "/api/admin/:path*",
     "/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.jpg",
     "/images/events/costa-rica-breeze-bizzy-band-live-music-poster-kampala.webp",
     "/images/events/costa-rica-breeze-saturday-live-band-poster-kampala.jpg",

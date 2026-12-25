@@ -1,5 +1,4 @@
 // DRAFT — prepared for management review; obtain Ugandan legal review before publishing.
-import { DpoLink } from "@/components/dpo-link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BUSINESS } from "@/lib/site-settings";
 import { getPublicPageMetadata } from "@/lib/seo/metadata";
@@ -58,7 +57,7 @@ export default function PrivacyPage() {
         <section className="mt-8 space-y-3">
           <h2 className="text-xl font-semibold">Contact</h2>
           <p>{BUSINESS.addressFull}</p>
-          <p>Data Protection Officer: <DpoLink /></p>
+          <p>For privacy requests, use the contact form or telephone and WhatsApp details on our contact page.</p>
         </section>
       </main>
       <SiteFooter />

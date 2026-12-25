@@ -23,7 +23,6 @@ export function JsonLd() {
         },
         hasMap: "https://maps.app.goo.gl/FnsnfMLjBdUXVHpg7",
         telephone: BUSINESS.phoneE164,
-        email: BUSINESS.email,
         geo: {
           "@type": "GeoCoordinates",
           latitude: 0.3444968,
@@ -38,8 +37,15 @@ export function JsonLd() {
           { "@type": "LocationFeatureSpecification", name: "Sports screenings" },
         ],
         sameAs: socialSameAs(),
+        contactPoint: [{
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: BUSINESS.phoneE164,
+          url: BUSINESS.whatsappUri,
+          availableLanguage: ["en"],
+        }],
       },
-      { "@type": "Organization", name: BUSINESS.name, url, logo, email: BUSINESS.email, sameAs: socialSameAs() },
+      { "@type": "Organization", name: BUSINESS.name, url, logo, sameAs: socialSameAs() },
       { "@type": "WebSite", name: BUSINESS.name, alternateName: "Costa Rica Breeze", url },
     ],
   };

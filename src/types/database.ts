@@ -14,6 +14,12 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_audit_logs: {
+        Row: { action: string; actor_email: string | null; actor_user_id: string | null; created_at: string; entity_id: string | null; entity_type: string | null; id: string; ip_hash: string | null; metadata: Json }
+        Insert: { action: string; actor_email?: string | null; actor_user_id?: string | null; created_at?: string; entity_id?: string | null; entity_type?: string | null; id?: string; ip_hash?: string | null; metadata?: Json }
+        Update: { action?: string; actor_email?: string | null; actor_user_id?: string | null; created_at?: string; entity_id?: string | null; entity_type?: string | null; id?: string; ip_hash?: string | null; metadata?: Json }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
@@ -45,6 +51,30 @@ export type Database = {
           old_values?: Json | null
           user_id?: string | null
         }
+        Relationships: []
+      }
+      login_attempts: {
+        Row: { created_at: string; email_hash: string; id: number; ip_hash: string; success: boolean; user_agent: string | null }
+        Insert: { created_at?: string; email_hash: string; id?: number; ip_hash: string; success?: boolean; user_agent?: string | null }
+        Update: { created_at?: string; email_hash?: string; id?: number; ip_hash?: string; success?: boolean; user_agent?: string | null }
+        Relationships: []
+      }
+      login_locks: {
+        Row: { fail_count: number; ip_hash: string; locked_until: string | null; updated_at: string; window_started_at: string }
+        Insert: { fail_count?: number; ip_hash: string; locked_until?: string | null; updated_at?: string; window_started_at?: string }
+        Update: { fail_count?: number; ip_hash?: string; locked_until?: string | null; updated_at?: string; window_started_at?: string }
+        Relationships: []
+      }
+      whatsapp_outbox: {
+        Row: { attempts: number; created_at: string; id: string; idempotency_key: string; last_error: string | null; message_body: string; next_attempt_at: string; provider_message_id: string | null; recipient_phone: string; status: string; updated_at: string }
+        Insert: { attempts?: number; created_at?: string; id?: string; idempotency_key: string; last_error?: string | null; message_body: string; next_attempt_at?: string; provider_message_id?: string | null; recipient_phone: string; status?: string; updated_at?: string }
+        Update: { attempts?: number; created_at?: string; id?: string; idempotency_key?: string; last_error?: string | null; message_body?: string; next_attempt_at?: string; provider_message_id?: string | null; recipient_phone?: string; status?: string; updated_at?: string }
+        Relationships: []
+      }
+      updates: {
+        Row: { author_user_id: string | null; body: string; category: string; cover_image: string | null; created_at: string; excerpt: string | null; expires_at: string | null; id: string; pinned: boolean; published_at: string | null; slug: string; status: string; title: string; updated_at: string }
+        Insert: { author_user_id?: string | null; body: string; category?: string; cover_image?: string | null; created_at?: string; excerpt?: string | null; expires_at?: string | null; id?: string; pinned?: boolean; published_at?: string | null; slug: string; status?: string; title: string; updated_at?: string }
+        Update: { author_user_id?: string | null; body?: string; category?: string; cover_image?: string | null; created_at?: string; excerpt?: string | null; expires_at?: string | null; id?: string; pinned?: boolean; published_at?: string | null; slug?: string; status?: string; title?: string; updated_at?: string }
         Relationships: []
       }
       bookings: {
@@ -841,12 +871,19 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      admin_unified_pipeline: {
+        Row: { assigned_to: string | null; created_at: string; department_id: string | null; email: string | null; id: string; message: string | null; name: string; notes: string | null; party_size: string | null; phone: string; preferred_date: string | null; preferred_time: string | null; record_type: string; service: string; status: string; updated_at: string }
+        Relationships: []
+      }
     }
     Functions: {
+      check_login_allowed: { Args: { p_email_hash: string; p_ip_hash: string }; Returns: Json }
+      claim_whatsapp_outbox: { Args: { p_id?: string | null; p_limit?: number }; Returns: Database["public"]["Tables"]["whatsapp_outbox"]["Row"][] }
       create_booking: { Args: { payload: Json }; Returns: Json }
       create_enquiry: { Args: { payload: Json }; Returns: Json }
       current_user_role: { Args: never; Returns: string }
+      record_login_failure: { Args: { p_email_hash: string; p_ip_hash: string; p_user_agent?: string | null }; Returns: Json }
+      record_login_success: { Args: { p_email_hash: string; p_ip_hash: string; p_user_agent?: string | null }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

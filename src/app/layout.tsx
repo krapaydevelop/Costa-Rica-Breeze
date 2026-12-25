@@ -7,13 +7,13 @@ import { BUSINESS } from "@/lib/site-settings";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
-  authors: [{ name: "Amiine Faisal", url: "https://www.instagram.com/fizokratelity/" }],
-  creator: "Amiine Faisal",
-  publisher: "Amiine Faisal",
-  title: "Costa Rica Breeze Leisure Hub",
+  title: {
+    default: "Costa Rica Breeze Leisure Hub | Restaurant, Bar, Sauna & Salon in Kampala",
+    template: "%s | Costa Rica Breeze Leisure Hub",
+  },
   applicationName: "Costa Rica Breeze Leisure Hub",
   description:
-    "Discover Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala: restaurant, bar and nightlife, wellness, salon, car wash and event enquiries.",
+    "Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala: restaurant, bar, sauna, salon, car wash and events. Call +256 740 517 889 or WhatsApp +256 702 422 156.",
   metadataBase: new URL(BUSINESS.canonicalBaseUrl),
   verification: {
     google: "wmYiK5BuwAv0k87_aNhGMKtkuJ7v5uvJLVg1H-esTHY",
@@ -21,6 +21,8 @@ export const metadata: Metadata = {
       "msvalidate.01": "4F4809BCF9329104820B894A42C8DB35",
     },
   },
+  alternates: { canonical: BUSINESS.canonicalBaseUrl },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Costa Rica Breeze Leisure Hub",
     description: "A multi-service hospitality and leisure hub in Makerere Kavule, Kampala, Uganda.",

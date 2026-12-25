@@ -8,6 +8,7 @@ const routes = [
   "/salon-barbershop",
   "/car-wash",
   "/events",
+  "/updates",
 ];
 
 const viewportWidths = [320, 360, 375, 390, 430, 768, 1024, 1440];

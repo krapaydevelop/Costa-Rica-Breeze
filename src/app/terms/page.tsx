@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BUSINESS } from "@/lib/site-settings";
-import { DpoLink } from "@/components/dpo-link";
 import { getPublicPageMetadata } from "@/lib/seo/metadata";
 import { PageJsonLd } from "@/components/page-json-ld";
 
@@ -141,7 +140,6 @@ const sections = [
     paragraphs: [
       `Business Name: ${BUSINESS.name}`,
       `Official Website: ${BUSINESS.canonicalBaseUrl}`,
-      `Privacy contact: ${BUSINESS.dpoEmail}`,
       `Telephone: ${BUSINESS.phoneDisplay}. WhatsApp: ${BUSINESS.whatsappDisplay}.`,
       `Physical Location: ${BUSINESS.addressFull}.`,
     ],
@@ -175,7 +173,6 @@ export default function TermsPage() {
             <p><strong>Version:</strong> 1.0</p>
             <p><strong>Business:</strong> {BUSINESS.name}</p>
             <p><strong>Official Website:</strong> {BUSINESS.canonicalBaseUrl}</p>
-            <p><strong>Privacy contact:</strong> {BUSINESS.dpoEmail}</p>
             <p>
               <strong>Location:</strong> {BUSINESS.addressFull}.
             </p>
@@ -196,7 +193,6 @@ export default function TermsPage() {
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-                {section.title === "11. Privacy and Personal Information" && <p><DpoLink /></p>}
               </div>
               {section.title === "18. Final Declaration" && (
                 <>

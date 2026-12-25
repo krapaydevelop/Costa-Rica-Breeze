@@ -6,6 +6,7 @@ import { LocationSection } from "@/components/location/location-section";
 import { getOwnerPhoto, OWNER_PHOTOS } from "@/lib/owner-photos";
 import { BUSINESS } from "@/lib/site-settings";
 import { getPublicPageMetadata } from "@/lib/seo/metadata";
+import { getPublishedUpdates } from "@/lib/updates/queries";
 
 const homeTitle = "Costa Rica Breeze Leisure Hub | Makerere Kavule, Kampala";
 const homeDescription =
@@ -49,7 +50,8 @@ const barPhoto = {
 const foodPhoto = getOwnerPhoto("restaurant");
 const reviewPhoto = OWNER_PHOTOS.find((photo) => photo.group === "trust");
 
-export default function HomePage() {
+export default async function HomePage() {
+  const latestUpdates = await getPublishedUpdates({ limit: 3 });
   return (
     <main className="overflow-hidden">
       <section className="relative isolate flex min-h-[calc(100svh-64px)] items-end overflow-hidden bg-brand-forest text-surface-ivory sm:min-h-[calc(100svh-72px)]">
@@ -144,6 +146,8 @@ export default function HomePage() {
             {foodPhoto && <div className="hidden md:block md:col-span-2"><div className="flex items-center gap-5 border-t border-surface-charcoal/10 pt-6"><span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-forest">From the kitchen</span><Image src={foodPhoto.src} alt={foodPhoto.alt} width={96} height={128} sizes="96px" className="h-20 w-16 rounded object-cover"/><span className="max-w-sm text-sm leading-6 text-surface-charcoal/70">Fresh flavours and relaxed dining are part of the Costa Rica Breeze experience.</span><Link href="/restaurant" className="ml-auto text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">Explore dining ↗</Link></div></div>}
         </div>
       </section>
+
+      {latestUpdates.length > 0 && <section className="bg-surface-ivory py-14 sm:py-20"><div className="mx-auto max-w-7xl px-5 sm:px-8"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-forest">News from the hub</p><h2 className="mt-2 text-3xl font-semibold text-brand-emerald sm:text-4xl">Latest updates</h2></div><Link href="/updates" className="text-sm font-semibold text-brand-emerald underline decoration-accent-gold decoration-2 underline-offset-4">All updates →</Link></div><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{latestUpdates.map((update) => <article key={update.id} className="overflow-hidden border border-surface-charcoal/10 bg-white">{update.cover_image && <div className="relative aspect-[4/3] bg-brand-forest/5"><Image src={update.cover_image} alt={`${update.title} cover`} fill unoptimized sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-contain" loading="lazy" /></div>}<div className="p-5"><p className="text-xs font-bold uppercase tracking-wider text-brand-forest">{update.category.replaceAll("_", " ")}</p><h3 className="mt-2 text-xl font-semibold text-brand-emerald"><Link href={`/updates/${update.slug}`} className="hover:underline">{update.title}</Link></h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-surface-charcoal/75">{update.excerpt || update.body}</p></div></article>)}</div></div></section>}
 
       <TikTokSection />
       <LocationSection />

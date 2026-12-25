@@ -1,7 +1,5 @@
 import { loadEnv } from "vite";
 import { createClient } from "@supabase/supabase-js";
-import { writeFileSync, unlinkSync } from "node:fs";
-import { testTokensPath } from "./rls/token-path";
 import { assertIsolatedTestEnvironment } from "./test-environment-guard";
 
 const env = loadEnv("test", process.cwd(), "");
@@ -19,15 +17,12 @@ const USERS = [
   "test-manager@costa-rica-breeze.test",
 ];
 
-async function signInWithRetry(email: string, maxAttempts = 3): Promise<{ access_token: string; refresh_token: string }> {
+async function signInWithRetry(email: string, maxAttempts = 3): Promise<void> {
   const c = createClient(url, anonKey);
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const { data, error } = await c.auth.signInWithPassword({ email, password });
     if (!error && data.session) {
-      return {
-        access_token: data.session.access_token,
-        refresh_token: data.session.refresh_token,
-      };
+      return;
     }
     if (attempt < maxAttempts - 1) {
       const delay = [250, 1000, 3000][attempt] ?? 3000;
@@ -45,12 +40,7 @@ export default async function globalSetup() {
     serviceRoleKey: serviceKey,
     testUserPassword: password,
   });
-  const tokens: Record<string, { access_token: string; refresh_token: string }> = {};
   for (const email of USERS) {
-    tokens[email] = await signInWithRetry(email);
+    await signInWithRetry(email);
   }
-  writeFileSync(testTokensPath, JSON.stringify(tokens), { mode: 0o600 });
-  return async () => {
-    try { unlinkSync(testTokensPath); } catch {}
-  };
 }

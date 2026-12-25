@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { DpoLink } from "@/components/dpo-link";
 import { getOwnerPhoto } from "@/lib/owner-photos";
 import { getSiteSettings } from "@/lib/site-content";
 import { BUSINESS } from "@/lib/site-settings";
@@ -115,7 +114,7 @@ export default async function AboutPage() {
           <aside className="border-l-4 border-accent-gold bg-surface-ivory p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-forest">Costa Rica Breeze Leisure Hub</p>
             <p className="mt-3 text-lg font-medium leading-7 text-brand-emerald">Good food, good company and more ways to unwind—all in one place.</p>
-            <p className="mt-5 text-sm"><DpoLink /></p>
+            <p className="mt-5 text-sm"><Link className="underline" href="/contact">Privacy questions? Contact us.</Link></p>
           </aside>
         </div>
       </section>

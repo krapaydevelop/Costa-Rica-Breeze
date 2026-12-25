@@ -1,26 +1,15 @@
 import { createClient } from "@supabase/supabase-js";
-import { readFileSync } from "node:fs";
-import { testTokensPath } from "./token-path";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
-interface Tokens {
-  [email: string]: { access_token: string; refresh_token: string };
-}
-
-function loadTokens(): Tokens {
-  return JSON.parse(readFileSync(testTokensPath, "utf-8"));
-}
-
-export function signInAs(email: string) {
-  const tokens = loadTokens();
-  const token = tokens[email];
-  if (!token) throw new Error(`No token for ${email}`);
-  const c = createClient(url, anonKey, {
-    global: { headers: { Authorization: `Bearer ${token.access_token}` } },
-  });
+export async function signInAs(email: string) {
+  const c = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const password = process.env.TEST_USER_PASSWORD;
+  if (!password) throw new Error("TEST_USER_PASSWORD not set");
+  const { error } = await c.auth.signInWithPassword({ email, password });
+  if (error) throw new Error(`Unable to sign in test account: ${email}`);
   return c;
 }
 

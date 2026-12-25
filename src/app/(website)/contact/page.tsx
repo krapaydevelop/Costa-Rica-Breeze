@@ -2,7 +2,6 @@ export const dynamic = "force-dynamic";
 import { ContactForm } from "@/components/contact/contact-form";
 import { getFaqs } from "@/lib/content/faqs";
 import { FaqList } from "@/components/faqs/faq-list";
-import { DpoLink } from "@/components/dpo-link";
 import type { Metadata } from "next";
 import { BUSINESS } from "@/lib/site-settings";
 import { getTelLink, getWhatsAppLink } from "@/lib/whatsapp";
@@ -32,10 +31,6 @@ export default async function ContactPage() {
       </div>
       <address className="mt-6 grid gap-4 not-italic sm:grid-cols-2">
         <div className="border-l-2 border-accent-gold pl-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-emerald">Email</p>
-          <a className="mt-1 inline-block break-all font-semibold text-brand-emerald underline decoration-accent-gold underline-offset-4" href={BUSINESS.emailMailto}>{BUSINESS.email}</a>
-        </div>
-        <div className="border-l-2 border-accent-gold pl-4">
           <p className="text-xs font-bold uppercase tracking-wider text-brand-emerald">Visit</p>
           <p className="mt-1 text-sm leading-6 text-surface-charcoal/80">{BUSINESS.addressFull}</p>
         </div>
@@ -49,7 +44,6 @@ export default async function ContactPage() {
           <FaqList items={faqs} />
         </section>
       )}
-      <p className="mt-4"><DpoLink /></p>
     </main>
   );
 }

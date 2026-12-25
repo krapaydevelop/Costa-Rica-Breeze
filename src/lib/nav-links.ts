@@ -6,6 +6,7 @@ export const NAV_LINKS = [
   { label: "Salon & Barbershop", href: "/salon-barbershop" },
   { label: "Car Wash", href: "/car-wash" },
   { label: "Events", href: "/events" },
+  { label: "Updates", href: "/updates" },
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
