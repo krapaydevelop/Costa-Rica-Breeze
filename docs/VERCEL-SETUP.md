@@ -15,6 +15,10 @@ The requested [Vercel agent setup playbook](https://vercel.com/get-started.mdtea
 - The guide's standalone skills fallback was attempted. Its security audit blocked the entire pack because `vercel-optimize` and `writing-guidelines` had critical findings. The audit bypass was not used, and no skill pack was installed.
 - A Vercel MCP connector is exposed in this workspace, but the project team request returned 403. The connector's team-authorization call returned 404 for the known team ID, so no consent link was issued. Project deployment and inspection remain available through the authenticated CLI.
 
+## Hobby cron schedule
+
+Vercel rejected the previous every-minute WhatsApp outbox schedule because this project is on the Hobby plan, which permits only one cron run per day. The route now runs at 03:00 UTC (06:00 Kampala time) and keeps its bearer-secret check. New lead messages still attempt immediate delivery; the scheduled job is a retry sweep for queued messages. Upgrade the Vercel plan before restoring a more frequent retry cadence.
+
 ## Result
 
 The project was set up and deployed to production through the verified local CLI; see `docs/DEPLOYMENT-RECORD-2026-12-24.md`. Shared Vercel MCP and plugin setup remain unavailable in this workspace and are not required for the live site.
