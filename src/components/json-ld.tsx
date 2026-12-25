@@ -40,7 +40,7 @@ export function JsonLd() {
         sameAs: socialSameAs(),
       },
       { "@type": "Organization", name: BUSINESS.name, url, logo, email: BUSINESS.email, sameAs: socialSameAs() },
-      { "@type": "WebSite", name: BUSINESS.name, url },
+      { "@type": "WebSite", name: BUSINESS.name, alternateName: "Costa Rica Breeze", url },
     ],
   };
   return (

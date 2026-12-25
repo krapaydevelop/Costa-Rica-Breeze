@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   creator: "Amiine Faisal",
   publisher: "Amiine Faisal",
   title: "Costa Rica Breeze Leisure Hub",
+  applicationName: "Costa Rica Breeze Leisure Hub",
   description:
     "Discover Costa Rica Breeze Leisure Hub in Makerere Kavule, Kampala: restaurant, bar and nightlife, wellness, salon, car wash and event enquiries.",
   metadataBase: new URL(BUSINESS.canonicalBaseUrl),
