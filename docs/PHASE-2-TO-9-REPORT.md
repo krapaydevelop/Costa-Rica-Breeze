@@ -65,3 +65,13 @@ Exact files are available through `git status --short` before commit. Changes co
 ## Remaining action
 
 Provide an isolated non-production Supabase target and credentials through the normal local configuration process; then rerun `npm test`. If the identity migration is required, make a secure local-only production-row snapshot and prove an exact restore before applying it. Only after the checks pass should the task branch be pushed and deployed, followed by live route/content/artwork and browser checks.
+
+## Final follow-up — 25 December 2026
+
+- Isolated Supabase Free Preview resource provisioned through Vercel; it is connected to Preview only. Production variables and database were not changed.
+- Removed literal `EOF` / `echo "done"` shell artifacts from three migrations after the isolated database exposed syntax errors. Migrations then applied successfully to the isolated test DB.
+- Provisioned four isolated role test accounts with an ignored local `.env.test` file. No credentials or environment values were committed.
+- Updated stale SEO assertions. Final `npm test`: 37 files / 188 tests passed. Final Playwright: 46 passed. Lint, typecheck, build and `npm audit --omit=dev` passed.
+- Deployed code commit `ce17e271bb435a3cd3d137807d6ab0ab3ea44e78` to Production as `dpl_4qXR6CbdnM8QxNq4RGTkj9rgy2Cw`; all live checks are in `docs/DEPLOYMENT-RECORD-2026-12-25.md`.
+- Documentation-only commit `33aa0c5` followed the production deployment and is pushed to the same task branch.
+- Analytics ingestion remains unverified. The user should revoke/rotate the Supabase access token pasted into chat.

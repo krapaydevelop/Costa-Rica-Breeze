@@ -60,3 +60,7 @@ The Costa Rica Breeze public website is deployed to production with Vercel Web A
 - Modified areas include dependency manifests, Next.js app layout/privacy text, security/configuration, async server/admin code compatibility, public booking/enquiry request handling, and project runbooks.
 - Reused existing site assets and page content. No file under `public/` was modified, deleted or renamed by this run.
 - No database credentials, environment values, or user-submitted form data were committed.
+
+## Production follow-up — 25 December 2026
+
+The previously recorded 24 December deployment is superseded by production deployment `dpl_4qXR6CbdnM8QxNq4RGTkj9rgy2Cw`, deployed from code SHA `ce17e271bb435a3cd3d137807d6ab0ab3ea44e78`. See `docs/DEPLOYMENT-RECORD-2026-12-25.md` for current post-deploy results. A dedicated Free Supabase resource was connected to Preview only, enabling the 188-test guarded suite. The Production identity migration remains unapplied; no Production database changes were made.
