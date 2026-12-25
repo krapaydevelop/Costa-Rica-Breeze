@@ -93,6 +93,7 @@ export const UPDATE_MEDIA: Poster[] = [
   poster("Bucket Night - Bring the Whole Squad", "A portrait group-photo poster promotes Thursday Bucket Night, five beers for UGX 28,000, and the printed RSVP contact.", "Costa Rica Breeze Bucket Night poster inviting the whole squad and advertising five beers for UGX 28,000.", "/images/updates/posters/bucket-night-bring-the-whole-squad.png", "Nightlife"),
   poster("Christmas Bucket and Beats", "A Christmas-themed Bucket & Beats card features a Santa illustration, five beers for UGX 23,000, music by DJ Beats and a Friday 25 December event date.", "Costa Rica Breeze Christmas Bucket and Beats poster with Santa, beer offer and DJ Beats.", "/images/updates/posters/christmas-bucket-and-beats.png", "Events"),
   poster("Christmas - Tonight's on Ice", "A Christmas Day nightlife poster promotes five beers for UGX 23,000 and DJ Beats on the decks; the artwork is dated Friday 25 December.", "Costa Rica Breeze Christmas Day poster promoting five beers and DJ Beats on the decks.", "/images/updates/posters/christmas-tonights-on-ice.png", "Events"),
+  poster("Restaurant & Bar — Supplied Wide Artwork", "A wide promotional design presents the Restaurant & Bar and lists fine dining, cocktails, sports and entertainment among its offerings.", "Wide Costa Rica Breeze Restaurant & Bar artwork with a bar interior, dining and entertainment copy.", "/images/updates/posters/restaurant-bar-interior-banner.png", "Restaurant"),
 ];
 
 type SlideSource = readonly [title: string, caption: string, file: string];

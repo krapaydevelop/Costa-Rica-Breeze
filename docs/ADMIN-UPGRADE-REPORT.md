@@ -9,11 +9,11 @@
 
 ## Updates media
 
-- 53 poster and menu designs are listed with titles, captions, and alt text.
+- 54 poster and menu designs are listed with titles, captions, and alt text.
 - 23 massage slides are grouped into portrait, square, and alternate sets with per-slide captions and controls.
 - Four supplied source files are available to download: the print PDF, portrait and square slide ZIPs, and editable PowerPoint template.
-- Production `/updates` returned HTTP 200 and advertised all 53 posters and 23 slides.
-- Production HEAD checks returned HTTP 200 for all 80 poster, slide, and download paths.
+- Production `/updates` returned HTTP 200 and advertised all 54 posters and 23 slides.
+- Production HEAD checks returned HTTP 200 for all 81 poster, slide, and download paths.
 
 ## Database migrations
 

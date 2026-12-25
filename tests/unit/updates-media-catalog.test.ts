@@ -7,7 +7,7 @@ const publicFile = (urlPath: string) => path.join(process.cwd(), "public", urlPa
 
 describe("Updates media catalog", () => {
   it("contains the complete poster and slide inventory with readable captions", () => {
-    expect(UPDATE_MEDIA).toHaveLength(53);
+    expect(UPDATE_MEDIA).toHaveLength(54);
     expect(UPDATE_SLIDE_COUNT).toBe(23);
     for (const item of UPDATE_MEDIA) {
       expect(item.title.trim()).not.toBe("");
