@@ -15,6 +15,7 @@ const retiredPromoArtwork = new Set([
   "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp",
   "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.jpg",
   "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.webp",
+  "/images/car-wash/car-wash-services-bombo-road.png",
 ]);
 
 export async function middleware(request: NextRequest) {
@@ -67,5 +68,6 @@ export const config = {
     "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp",
     "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.jpg",
     "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.webp",
+    "/images/car-wash/car-wash-services-bombo-road.png",
   ],
 };

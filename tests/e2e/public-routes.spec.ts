@@ -74,6 +74,7 @@ test("sitemap and retired promotional artwork safeguards work", async ({ request
     "/images/events/costa-rica-breeze-free-style-night-shirtless-boss-poster-kampala.webp",
     "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.jpg",
     "/images/sauna/costa-rica-breeze-sauna-steam-offer-poster-makerere.webp",
+    "/images/car-wash/car-wash-services-bombo-road.png",
   ];
   for (const path of retiredArtworkPaths) {
     const response = await request.get(path);
@@ -82,4 +83,19 @@ test("sitemap and retired promotional artwork safeguards work", async ({ request
 
   const correctedPoster = await request.get("/images/events/costa-rica-breeze-bizzy-band-live-music-poster-corrected.webp");
   expect(correctedPoster.status()).toBe(200);
+});
+
+test("car-wash page uses only mapped car-wash photos and keeps bar service imagery on the bar page", async ({ request }) => {
+  const carWash = await request.get("/car-wash");
+  expect(carWash.status()).toBe(200);
+  const carWashHtml = await carWash.text();
+  expect(carWashHtml).toContain("car-wash-vehicle-being-washed-outdoors-bombo-road.jpg");
+  expect(carWashHtml).toContain("car-wash-car-being-washed-at-a-wash-bay-bombo-road.jpg");
+  expect(carWashHtml).not.toContain("car-wash-vehicle-wash-in-progress-bombo-road.jpg");
+  expect(carWashHtml).not.toContain("car-wash-services-bombo-road.png");
+  expect(carWashHtml).not.toMatch(/774[\s-]?313[\s-]?967/);
+
+  const bar = await request.get("/bar-nightclub");
+  expect(bar.status()).toBe(200);
+  expect(await bar.text()).toContain("bar-ice-bucket-bottle-service-kampala.jpg");
 });

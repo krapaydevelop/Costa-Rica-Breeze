@@ -1,6 +1,8 @@
 # Image asset map
 
-Images were copied unchanged from the owner supplied folder; source originals remain in place.
+Active images were copied unchanged from the owner supplied folder. Retired car-wash source images are preserved in the repository archive outside `public/`.
+
+The car-wash entries below are the currently published service photos. See `CARWASH-IMAGE-FIX-REPORT.md` and `assets/archive/car-wash/README.md` for retired public assets preserved outside `public/`.
 
 | Original name | SEO filename | Destination |
 |---|---|---|
@@ -37,6 +39,7 @@ Images were copied unchanged from the owner supplied folder; source originals re
 | download (42).jpg | bar-nightclub-drinks-served-at-a-table-kampala.jpg | `public/images/bar-nightclub/bar-nightclub-drinks-served-at-a-table-kampala.jpg` |
 | Nights out.jpg | bar-nightclub-nightlife-gathering-with-drinks-kampala.jpg | `public/images/bar-nightclub/bar-nightclub-nightlife-gathering-with-drinks-kampala.jpg` |
 | Saturday night vibes.jpg | bar-nightclub-nightclub-bar-with-colorful-lights-kampala.jpg | `public/images/bar-nightclub/bar-nightclub-nightclub-bar-with-colorful-lights-kampala.jpg` |
+| 930274866795981196.jpg | bar-ice-bucket-bottle-service-kampala.jpg | `public/images/bar-nightclub/nightlife/bar-ice-bucket-bottle-service-kampala.jpg` |
 | watch a football match.jpg | bar-nightclub-football-match-playing-in-a-bar-kampala.jpg | `public/images/bar-nightclub/bar-nightclub-football-match-playing-in-a-bar-kampala.jpg` |
 | Wine.jpg | bar-nightclub-wine-and-drinks-on-display-kampala.jpg | `public/images/bar-nightclub/bar-nightclub-wine-and-drinks-on-display-kampala.jpg` |
 | 1129207306690391817.jpg | sauna-relaxation-room-with-massage-beds-kampala.jpg | `public/images/sauna/sauna-relaxation-room-with-massage-beds-kampala.jpg` |
@@ -49,12 +52,6 @@ Images were copied unchanged from the owner supplied folder; source originals re
 | Salon Interior.jpg | salon-interior-styling-makerere.jpg | `public/images/salon/salon-interior-styling-makerere.jpg` |
 | 1149754979893708984.jpg | car-wash-vehicle-being-washed-outdoors-bombo-road.jpg | `public/images/car-wash/car-wash-vehicle-being-washed-outdoors-bombo-road.jpg` |
 | 882987070716671079.jpg | car-wash-car-being-washed-at-a-wash-bay-bombo-road.jpg | `public/images/car-wash/car-wash-car-being-washed-at-a-wash-bay-bombo-road.jpg` |
-| 930274866795981196.jpg | car-wash-vehicle-wash-in-progress-bombo-road.jpg | `public/images/car-wash/car-wash-vehicle-wash-in-progress-bombo-road.jpg` |
-| carwash.png | car-wash-services-bombo-road.png | `public/images/car-wash/car-wash-services-bombo-road.png` |
-| How to Wash Your Car Like a Professional at Home.jpg | car-wash-car-being-cleaned-with-a-wash-mitt-bombo-road.jpg | `public/images/car-wash/car-wash-car-being-cleaned-with-a-wash-mitt-bombo-road.jpg` |
-| Meguiars Gold car wash_ Good clean fun___.jpg | car-wash-products-beside-a-vehicle-bombo-road.jpg | `public/images/car-wash/car-wash-products-beside-a-vehicle-bombo-road.jpg` |
-| Mercedes.jpg | car-wash-mercedes-detailing-kampala.jpg | `public/images/car-wash/car-wash-mercedes-detailing-kampala.jpg` |
-| We wash the car after the rain.jpg | car-wash-car-being-washed-after-rain-bombo-road.jpg | `public/images/car-wash/car-wash-car-being-washed-after-rain-bombo-road.jpg` |
 | Dinner w_ friends🍽️❤️.jpg | restaurant-dinner-with-friends-and-shared-dishes-makerere.jpg | `public/images/restaurant/restaurant-dinner-with-friends-and-shared-dishes-makerere.jpg` |
 | It’s time to BarBQ.jpg | restaurant-barbecue-being-prepared-on-a-grill-makerere.jpg | `public/images/restaurant/restaurant-barbecue-being-prepared-on-a-grill-makerere.jpg` |
 | Lunch date_❤️.jpg | restaurant-lunch-served-at-a-table-makerere.jpg | `public/images/restaurant/restaurant-lunch-served-at-a-table-makerere.jpg` |

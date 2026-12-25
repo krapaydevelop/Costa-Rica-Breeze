@@ -170,60 +170,6 @@
     "bytes": 232948
   },
   {
-    "group": "carWash",
-    "src": "/images/car-wash/car-wash-vehicle-wash-in-progress-bombo-road.jpg",
-    "alt": "Vehicle wash in progress at Costa Rica Breeze Bombo Road, Kampala",
-    "width": 736,
-    "height": 981,
-    "source": "930274866795981196.jpg",
-    "bytes": 146212
-  },
-  {
-    "group": "carWash",
-    "src": "/images/car-wash/car-wash-services-bombo-road.png",
-    "alt": "Car wash service poster at Costa Rica Breeze Bombo Road, Kampala",
-    "width": 1086,
-    "height": 1448,
-    "source": "carwash.png",
-    "bytes": 2881282
-  },
-  {
-    "group": "carWash",
-    "src": "/images/car-wash/car-wash-car-being-cleaned-with-a-wash-mitt-bombo-road.jpg",
-    "alt": "Car being cleaned with a wash mitt at Costa Rica Breeze Bombo Road, Kampala",
-    "width": 736,
-    "height": 1104,
-    "source": "How to Wash Your Car Like a Professional at Home.jpg",
-    "bytes": 179052
-  },
-  {
-    "group": "carWash",
-    "src": "/images/car-wash/car-wash-products-beside-a-vehicle-bombo-road.jpg",
-    "alt": "Car wash products beside a vehicle at Costa Rica Breeze Bombo Road, Kampala",
-    "width": 300,
-    "height": 450,
-    "source": "Meguiars Gold car wash_ Good clean fun___.jpg",
-    "bytes": 29192
-  },
-  {
-    "group": "carWash",
-    "src": "/images/car-wash/car-wash-mercedes-detailing-kampala.jpg",
-    "alt": "Mercedes being washed at a car wash at Costa Rica Breeze Bombo Road, Kampala",
-    "width": 736,
-    "height": 981,
-    "source": "Mercedes.jpg",
-    "bytes": 156442
-  },
-  {
-    "group": "carWash",
-    "src": "/images/car-wash/car-wash-car-being-washed-after-rain-bombo-road.jpg",
-    "alt": "Car being washed after rain at Costa Rica Breeze Bombo Road, Kampala",
-    "width": 720,
-    "height": 1280,
-    "source": "We wash the car after the rain.jpg",
-    "bytes": 221984
-  },
-  {
     "group": "sauna",
     "src": "/images/sauna/sauna-wooden-sauna-interior-kampala-2.jpg",
     "alt": "Wooden sauna interior at Costa Rica Breeze Kavule, Kampala",
@@ -269,6 +215,16 @@
     "source": "Saturday night vibes.jpg",
     "bytes": 174928,
     "section": "Bar and nightlife"
+  },
+  {
+    "group": "bar",
+    "src": "/images/bar-nightclub/nightlife/bar-ice-bucket-bottle-service-kampala.jpg",
+    "alt": "Bottled drinks chilled for bar service at Costa Rica Breeze",
+    "width": 736,
+    "height": 981,
+    "source": "930274866795981196.jpg",
+    "bytes": 146212,
+    "section": "Drinks and nightlife"
   },
   {
     "group": "restaurant",
