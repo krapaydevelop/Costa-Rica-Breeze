@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updateEvent } from "../actions";
 import Link from "next/link";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 export default async function EditEventPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -17,7 +18,7 @@ export default async function EditEventPage({ params }: { params: Promise<{ id: 
         <div><label className="block text-sm font-medium">Title</label><input name="title" defaultValue={item.title} className="mt-1 w-full rounded border px-3 py-2" required /></div>
         <div><label className="block text-sm font-medium">Slug</label><input name="slug" defaultValue={item.slug} className="mt-1 w-full rounded border px-3 py-2" required /></div>
         <div><label className="block text-sm font-medium">Description</label><textarea name="description" defaultValue={item.description ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
-        <div><label className="block text-sm font-medium">Poster URL</label><input name="poster_url" defaultValue={item.poster_url ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
+        <ImageUploadField name="poster_url" label="Poster" kind="event-poster" defaultValue={item.poster_url ?? ""} />
         <div><label className="block text-sm font-medium">Category</label><input name="category" defaultValue={item.category ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
         <div><label className="block text-sm font-medium">Venue details</label><textarea name="venue_details" defaultValue={item.venue_details ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
         <div><label className="block text-sm font-medium">Event date</label><input name="event_date" type="date" defaultValue={item.event_date} className="mt-1 w-full rounded border px-3 py-2" required /></div>

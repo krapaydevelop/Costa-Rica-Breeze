@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updateGalleryImage } from "../actions";
 import Link from "next/link";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 export default async function EditGalleryImagePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -16,7 +17,7 @@ export default async function EditGalleryImagePage({ params }: { params: Promise
       <form action={action} className="mt-6 space-y-4">
         <div><label className="block text-sm font-medium">Title</label><input name="title" defaultValue={item.title ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
         <div><label className="block text-sm font-medium">Description</label><textarea name="description" defaultValue={item.description ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
-        <div><label className="block text-sm font-medium">Image URL</label><input name="image_url" defaultValue={item.image_url} className="mt-1 w-full rounded border px-3 py-2" required /></div>
+        <ImageUploadField name="image_url" label="Image" kind="gallery" defaultValue={item.image_url} required />
         <div><label className="block text-sm font-medium">Alt text</label><input name="alt_text" defaultValue={item.alt_text} className="mt-1 w-full rounded border px-3 py-2" required /></div>
         <div><label className="block text-sm font-medium">Department (optional)</label><select name="department_id" defaultValue={item.department_id ?? ""} className="mt-1 w-full rounded border px-3 py-2"><option value="">General venue</option>{departments?.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></div>
         <div><label className="block text-sm font-medium">Display order</label><input name="display_order" type="number" defaultValue={item.display_order} className="mt-1 w-full rounded border px-3 py-2" /></div>

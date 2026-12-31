@@ -28,6 +28,7 @@ export default async function ContactPage() {
       <div className="mt-5 flex flex-wrap gap-3">
         <a className="inline-flex min-h-11 items-center bg-brand-emerald px-5 py-3 text-sm font-semibold text-white" href={getTelLink()}>Call {BUSINESS.phoneDisplay}</a>
         <a className="inline-flex min-h-11 items-center border border-brand-emerald px-5 py-3 text-sm font-semibold text-brand-emerald" href={getWhatsAppLink("General")} target="_blank" rel="noopener noreferrer">WhatsApp {BUSINESS.whatsappDisplay}</a>
+        <a className="inline-flex min-h-11 items-center border border-brand-emerald px-5 py-3 text-sm font-semibold text-brand-emerald" href={BUSINESS.contactMailto}>Email {BUSINESS.contactEmail}</a>
       </div>
       <div className="mt-8 max-w-2xl">
         <ContactForm />
@@ -38,7 +39,7 @@ export default async function ContactPage() {
           <FaqList items={faqs} />
         </section>
       )}
-      <p className="mt-4"><DpoLink /></p>
+      <p className="mt-4">Data Protection Officer: <DpoLink /></p>
     </main>
   );
 }

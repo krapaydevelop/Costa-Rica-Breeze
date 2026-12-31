@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updatePromotion } from "../actions";
 import Link from "next/link";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 export default async function EditPromotionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -17,7 +18,7 @@ export default async function EditPromotionPage({ params }: { params: Promise<{ 
       <form action={action} className="mt-6 space-y-4">
         <div><label className="block text-sm font-medium">Title</label><input name="title" defaultValue={item.title} className="mt-1 w-full rounded border px-3 py-2" required /></div>
         <div><label className="block text-sm font-medium">Description</label><textarea name="description" defaultValue={item.description ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
-        <div><label className="block text-sm font-medium">Image URL</label><input name="image_url" defaultValue={item.image_url ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
+        <ImageUploadField name="image_url" label="Image" kind="promotion" defaultValue={item.image_url ?? ""} />
         <div><label className="block text-sm font-medium">Department (optional)</label><select name="department_id" defaultValue={item.department_id ?? ""} className="mt-1 w-full rounded border px-3 py-2"><option value="">All</option>{departments?.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></div>
         <div><label className="block text-sm font-medium">Start date</label><input name="start_date" type="date" defaultValue={item.start_date} className="mt-1 w-full rounded border px-3 py-2" required /></div>
         <div><label className="block text-sm font-medium">End date (optional)</label><input name="end_date" type="date" defaultValue={item.end_date ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>

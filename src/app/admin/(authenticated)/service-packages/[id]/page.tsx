@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { updateServicePackage } from "../actions";
 import Link from "next/link";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 export default async function EditServicePackagePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -20,7 +21,7 @@ export default async function EditServicePackagePage({ params }: { params: Promi
         <div><label className="block text-sm font-medium">Description</label><textarea name="description" defaultValue={item.description ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
         <div><label className="block text-sm font-medium">Price</label><input name="price" type="number" step="0.01" defaultValue={item.price} className="mt-1 w-full rounded border px-3 py-2" required /></div>
         <div><label className="block text-sm font-medium">Duration (min)</label><input name="duration_minutes" type="number" defaultValue={item.duration_minutes ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
-        <div><label className="block text-sm font-medium">Image URL</label><input name="image_url" defaultValue={item.image_url ?? ""} className="mt-1 w-full rounded border px-3 py-2" /></div>
+        <ImageUploadField name="image_url" label="Image" kind="service-package" defaultValue={item.image_url ?? ""} />
         <div className="flex gap-4">
           <label><input type="checkbox" name="available" defaultChecked={item.available} /> Available</label>
           <label><input type="checkbox" name="published" defaultChecked={item.published} /> Published</label>

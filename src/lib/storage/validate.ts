@@ -7,14 +7,22 @@ export class InvalidImageSignature extends Error {
 
 export class ImageTooLarge extends Error {
   constructor() {
-    super("Image exceeds 10 MB pre-encode cap");
+    super("Image exceeds the 5 MB limit");
     this.name = "ImageTooLarge";
   }
 }
 
-const MAX_BYTES = 10 * 1024 * 1024;
+export class EmptyImage extends Error {
+  constructor() {
+    super("Image file is empty");
+    this.name = "EmptyImage";
+  }
+}
 
-const ACCEPTED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
+export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = MAX_IMAGE_BYTES;
+
+export const ACCEPTED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 function checkMagicBytes(buf: Buffer): boolean {
   if (buf.length < 3) return false;
@@ -36,10 +44,13 @@ export interface ValidateResult {
 
 export interface ValidateError {
   ok: false;
-  error: InvalidImageSignature | ImageTooLarge;
+  error: InvalidImageSignature | ImageTooLarge | EmptyImage;
 }
 
 export function validateImage(buffer: Buffer, mimeType: string): ValidateResult | ValidateError {
+  if (buffer.length === 0) {
+    return { ok: false, error: new EmptyImage() };
+  }
   if (buffer.length > MAX_BYTES) {
     return { ok: false, error: new ImageTooLarge() };
   }

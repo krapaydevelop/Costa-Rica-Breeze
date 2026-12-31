@@ -92,8 +92,7 @@ const sections = [
     paragraphs: [
       "Personal information collected through the website and associated business communication channels will be handled under applicable Ugandan data protection legislation.",
       "Visitors should consult the separate Costa Rica Breeze Privacy Notice for information regarding personal data collection, processing, disclosure, retention and individual rights.",
-      "Privacy-related enquiries may be directed to:",
-      "Privacy-related enquiries may be directed to the Data Protection Officer at infofizokratel@gmail.com.",
+      `Privacy-related enquiries may be directed to the Data Protection Officer at ${BUSINESS.dpoEmail}.`,
     ],
   },
   {
@@ -141,6 +140,7 @@ const sections = [
     paragraphs: [
       `Business Name: ${BUSINESS.name}`,
       `Official Website: ${BUSINESS.canonicalBaseUrl}`,
+      `General enquiries: ${BUSINESS.contactEmail}`,
       `Privacy contact: ${BUSINESS.dpoEmail}`,
       `Telephone: ${BUSINESS.phoneDisplay}. WhatsApp: ${BUSINESS.whatsappDisplay}.`,
       `Physical Location: ${BUSINESS.addressFull}.`,
