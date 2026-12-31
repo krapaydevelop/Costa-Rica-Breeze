@@ -6,6 +6,10 @@ export const BUSINESS = {
   addressLine2: "Kampala, Uganda",
   addressFull: "Makerere Kavule, Bombo Road, next to Tosha Petrol Station, Kampala, Uganda",
   addressShort: "Makerere Kavule, Bombo Road, Kampala",
+  email: "manager@costaricabreeze.club",
+  emailMailto: "mailto:manager@costaricabreeze.club",
+  contactEmail: "manager@costaricabreeze.club",
+  contactMailto: "mailto:manager@costaricabreeze.club",
   phoneDisplay: "+256 740 517889",
   phoneE164: "+256740517889",
   phoneUri: "tel:+256740517889",
@@ -17,8 +21,6 @@ export const BUSINESS = {
   openingHoursSchema: [
     { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" },
   ],
-  contactEmail: "manager@costaricabreeze.club",
-  contactMailto: "mailto:manager@costaricabreeze.club",
   dpoEmail: "fizo@costaricabreeze.club",
   dpoMailto: "mailto:fizo@costaricabreeze.club",
   social: {

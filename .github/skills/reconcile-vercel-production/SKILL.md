@@ -1,10 +1,9 @@
 ---
-description: Reconcile repository history and deploy a clean, verified Production release to Vercel without secret or infrastructure mutations
-name: Reconcile Vercel Production
+name: reconcile-vercel-production
+description: "Reconcile repository history and deploy a clean, verified Production release to Vercel without secret or infrastructure mutations"
+disable-model-invocation: true
 argument-hint: "Provide deployed URL, deployed SHA, and production alias"
-agent: agent
 ---
-
 # Reconcile Vercel Production
 
 Execute a careful repository and Vercel reconciliation for this workspace. Treat commands that mutate repository history, dependencies, environment variables, domains, protection, DNS, or Vercel project settings as controlled by this prompt.
