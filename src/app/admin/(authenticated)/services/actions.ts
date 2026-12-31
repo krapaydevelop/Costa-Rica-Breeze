@@ -4,6 +4,7 @@ import { assertDepartmentOwnership } from "@/lib/auth/department-guard";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
+import { removeImageIfUnreferenced } from "@/lib/storage/cleanup";
 
 import { schema } from "./schema";
 
@@ -33,6 +34,7 @@ export async function updateService(id: string, formData: FormData) {
   assertDepartmentOwnership(profile.role, profile.department_id, old?.department_id ?? parsed.department_id);
   const { error } = await supabase.from("services").update(parsed).eq("id", id);
   if (error) throw new Error(error.message);
+  if (old?.image_url !== parsed.image_url) await removeImageIfUnreferenced(old?.image_url);
   const admin = createAdminSupabaseClient();
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
   await (admin.from("audit_logs") as any).insert({ user_id: user.id, action: "update", entity_type: "services", entity_id: id, old_values: old, new_values: parsed });

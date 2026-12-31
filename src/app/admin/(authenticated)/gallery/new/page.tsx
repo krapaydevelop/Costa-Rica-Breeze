@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createGalleryImage } from "../actions";
 import Link from "next/link";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 export default async function NewGalleryImagePage() {
   const supabase = await createServerSupabaseClient();
@@ -13,7 +14,7 @@ export default async function NewGalleryImagePage() {
       <form action={createGalleryImage} className="mt-6 space-y-4">
         <div><label className="block text-sm font-medium">Title</label><input name="title" className="mt-1 w-full rounded border px-3 py-2" /></div>
         <div><label className="block text-sm font-medium">Description</label><textarea name="description" className="mt-1 w-full rounded border px-3 py-2" /></div>
-        <div><label className="block text-sm font-medium">Image URL</label><input name="image_url" className="mt-1 w-full rounded border px-3 py-2" required /></div>
+        <ImageUploadField name="image_url" label="Image" kind="gallery" required />
         <div><label className="block text-sm font-medium">Alt text</label><input name="alt_text" className="mt-1 w-full rounded border px-3 py-2" required /></div>
         <div><label className="block text-sm font-medium">Department (optional)</label><select name="department_id" className="mt-1 w-full rounded border px-3 py-2"><option value="">General venue</option>{departments?.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></div>
         <div><label className="block text-sm font-medium">Display order</label><input name="display_order" type="number" defaultValue="0" className="mt-1 w-full rounded border px-3 py-2" /></div>

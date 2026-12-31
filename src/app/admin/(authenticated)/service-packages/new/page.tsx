@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServicePackage } from "../actions";
 import Link from "next/link";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 export default async function NewServicePackagePage() {
   const supabase = await createServerSupabaseClient();
@@ -16,7 +17,7 @@ export default async function NewServicePackagePage() {
         <div><label className="block text-sm font-medium">Description</label><textarea name="description" className="mt-1 w-full rounded border px-3 py-2" /></div>
         <div><label className="block text-sm font-medium">Price</label><input name="price" type="number" step="0.01" className="mt-1 w-full rounded border px-3 py-2" required /></div>
         <div><label className="block text-sm font-medium">Duration (min)</label><input name="duration_minutes" type="number" className="mt-1 w-full rounded border px-3 py-2" /></div>
-        <div><label className="block text-sm font-medium">Image URL</label><input name="image_url" className="mt-1 w-full rounded border px-3 py-2" /></div>
+        <ImageUploadField name="image_url" label="Image" kind="service-package" />
         <div className="flex gap-4">
           <label><input type="checkbox" name="available" defaultChecked /> Available</label>
           <label><input type="checkbox" name="published" /> Published</label>
