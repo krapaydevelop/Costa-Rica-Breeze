@@ -58,6 +58,11 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
+              <a href={BUSINESS.contactMailto} className="hover:text-accent-gold">
+                {BUSINESS.contactEmail}
+              </a>
+            </li>
+            <li>
               <a
                 href={getWhatsAppLink("General")}
                 target="_blank"

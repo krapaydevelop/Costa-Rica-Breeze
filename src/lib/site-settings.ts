@@ -17,8 +17,10 @@ export const BUSINESS = {
   openingHoursSchema: [
     { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" },
   ],
-  dpoEmail: "infofizokratel@gmail.com",
-  dpoMailto: "mailto:infofizokratel@gmail.com",
+  contactEmail: "manager@costaricabreeze.club",
+  contactMailto: "mailto:manager@costaricabreeze.club",
+  dpoEmail: "fizo@costaricabreeze.club",
+  dpoMailto: "mailto:fizo@costaricabreeze.club",
   social: {
     instagram: "https://www.instagram.com/costaricabreezerestaurant/",
     tiktok: "https://www.tiktok.com/@costaricabreezeleisure",

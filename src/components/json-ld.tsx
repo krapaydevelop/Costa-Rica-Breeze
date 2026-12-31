@@ -23,6 +23,7 @@ export function JsonLd() {
         },
         hasMap: "https://maps.app.goo.gl/FnsnfMLjBdUXVHpg7",
         telephone: BUSINESS.phoneE164,
+        email: BUSINESS.contactEmail,
         geo: {
           "@type": "GeoCoordinates",
           latitude: 0.3444968,
