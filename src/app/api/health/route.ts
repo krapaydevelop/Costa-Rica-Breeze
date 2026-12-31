@@ -1,15 +1,16 @@
 import { NextResponse } from "next/server";
 
 /**
- * Health endpoint. Reports env readiness as booleans only — never values.
- * Returns 503 when a required var is missing so the deploy pipeline can
- * detect a missing-env deploy loudly instead of at admin-route request time.
+ * Health endpoint. Reports readiness as a single boolean — never which env vars
+ * are set. Returns 503 when required Supabase env vars are missing so the
+ * deploy pipeline can detect a misconfigured deploy loudly. No per-var
+ * disclosure: uptime monitors check status 200 / ok:true only.
  */
 export async function GET() {
   const supabaseUrl = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const supabaseAnonKey = Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
   );
   const serviceKey = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
 
@@ -18,13 +19,6 @@ export async function GET() {
   return NextResponse.json(
     {
       ok,
-      version: process.env.npm_package_version ?? "0.1.0",
-      env: {
-        supabaseUrl,
-        supabaseAnonKey,
-        serviceKey,
-      },
-      node_env: process.env.NODE_ENV ?? "unknown",
     },
     { status: ok ? 200 : 503 }
   );
